@@ -509,7 +509,7 @@ export function transferTest(D, base) {
       label: 'conditional envelope. Assumes regular use is a subset of previous week use',
     },
     japan: 'different outcome (subjective productivity over AI of all kinds). Left out of the comparison',
-    denmark: { humlum: G.denmark_humlum_saving.value, reference: G.denmark_us_reference_saving.value, ratio: G.denmark_humlum_saving.value / G.denmark_us_reference_saving.value, flag: '11 exposed occupations, 2023 to 2024', verification: 'unverified, relayed through secondary research notes' },
+    denmark: { humlum: G.denmark_humlum_saving.value, reference: G.denmark_us_reference_saving.value, ratio: G.denmark_humlum_saving.value / G.denmark_us_reference_saving.value, flag: '11 exposed occupations, 2023 to 2024', verification: 'unverified, a figure we could not check at source' },
     m_band: [G.m_band.low, G.m_band.high],
   };
 }
