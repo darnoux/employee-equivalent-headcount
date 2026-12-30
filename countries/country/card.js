@@ -159,7 +159,7 @@ function build(){
  // priority order: lead, claims, flag lines, claim 18, robots. On a fixed size capture the drop is strict:
  // once one line drops, every later line drops too. On the web page the card grows to fit.
  const lines=[lead(),...claimIds().map(id=>claimText(id,{noNote:true})).filter(Boolean),...flagLines(),...tailIds().map(id=>claimText(id,{noNote:true})).filter(Boolean)];
- if(c.robots&&c.robots.stock_2024!=null)lines.push(`${c.robots.stock_2024.toLocaleString('en-US')} industrial robots were in operation in 2024 (IFR, relayed figure).`);
+ if(c.robots&&c.robots.stock_2024!=null)lines.push(`${c.robots.stock_2024.toLocaleString('en-US')} industrial robots were in operation in 2024 (IFR, a figure we could not check at source).`);
  else if(claimText(24))lines.push(claimText(24));
  const maxY=K.CAPTURE?H-K.FOOT_H-(TALL?14:4):1e9,lh=TALL?25:21;let dropped=[];
  for(const ln of lines){const pp=para(X0+22,y,ln,X1-X0-22,{size:TALL?18:16,lh});

@@ -39,6 +39,10 @@ const vstat = g => g.verification && g.verification.status ? g.verification.stat
 const pc3 = v => (v * 100).toFixed(3) + '%';
 const MA = X.mass_accounting, HF = D.diagnostics && D.diagnostics.hours_filled, HG = D.diagnostics && D.diagnostics.holdout_with_gdp_candidates;
 const KEYN = { s_auto: 'Base key, geometric mean of capped OpenRouter and the usage and revenue key, renormalised', or_capped: 'OpenRouter agentic spend after the hub cap, renormalised', s_rec: 'Allocation key from usage and revenue data', alt_key: 'Second allocation key, built separately', outkey: 'AI science and code output', hub_unalloc: 'Hub mass left unallocated', compute: 'Where the servers run', owner: 'Where the model owner sits' };
+const med = a => { a = a.slice().sort((x, y) => x - y); const n = a.length; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; };
+const sig2k = x => x >= 1e6 ? (x / 1e6).toPrecision(2) + 'M' : String(Math.round(Number((x / 1e3).toPrecision(2)))) + 'k';
+const MED_TOTAL = sig2k(med(D.countries.filter(c => c.kind === 'estimate').map(c => c.eeh.mid)));
+const MED_AGENTS = String(+Number(D.exhibits.quadrant.median_y).toPrecision(2));
 const est = (D.order?.rank24 || D.countries.filter(c => c.kind === 'estimate').sort((a, b) => a.rank24 - b.rank24).map(c => c.iso3)).map(i => byIso[i]);
 const rng = (D.order?.range_alpha || D.countries.filter(c => c.kind === 'range').sort((a, b) => a.name.localeCompare(b.name)).map(c => c.iso3)).map(i => byIso[i]);
 const showFig = c => !(c.card_show_figure === false || c.adoption_status === 'no national adoption data');
@@ -145,6 +149,8 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <h1>How many <u>AI employees</u> does your country have? The method</h1>
 <p class="lede">${esc(L.subtitle)} This page says how each number is made, where every input comes from, what I tested, what failed and what is still open.</p>
 <p class="basis">${esc(L.basis)}<br>${esc(L.unit)}</p>
+<p>Assisted work comes from the time people say they save with AI. Autonomous work is a spend scenario, so read it as an order of magnitude. The data is Q2 2026 for savings, 2025 for employment and 2026 for agent spend.</p>
+<div class="box"><b>Download the model.</b> Everything is open source. If you find a mistake, send a pull request.<ul><li><a href="https://github.com/darnoux/employee-equivalent-headcount/blob/main/countries/data/inputs.json">inputs.json</a>, every input with its period and status, including the allocation weights</li><li><a href="https://github.com/darnoux/employee-equivalent-headcount/blob/main/countries/data/source-register.json">source-register.json</a>, where each input comes from</li><li><a href="https://github.com/darnoux/employee-equivalent-headcount/blob/main/countries/data/countries-eeh.json">countries-eeh.json</a>, the results with the worker denominators and the plot medians</li><li><a href="https://github.com/darnoux/employee-equivalent-headcount/blob/main/countries/compute.mjs">compute.mjs</a>, the whole calculation. Run it with node.</li><li><a href="https://github.com/darnoux/employee-equivalent-headcount/archive/refs/heads/main.zip">The whole repository as a zip</a></li></ul></div>
 <nav><a href="ranking/card.html">Ranking</a><a href="ranking-per-worker/card.html">Per worker</a><a href="quadrant/card.html">The 2x2</a><a href="country/index.html">One page per economy</a></nav>
 
 <div class="box"><div class="big">${hd('sum24_mid', H.sum24.mid)}</div><p>${esc(L.total)} The ${esc(L.sum24)}, low ${hd('sum24_low', H.sum24.low)} to high ${hd('sum24_high', H.sum24.high)}. Assisted work ${hd('sum24_P', H.sum24.P)}. Agents working on their own ${hd('sum24_A', H.sum24.A)} (${hd('sum24_A_low', H.sum24.A_low)} to ${hd('sum24_A_high', H.sum24.A_high)}). Over the 34 scenarios the sum runs from ${hd('sum24_scenario_min', H.sum24.scenario_min)} to ${hd('sum24_scenario_max', H.sum24.scenario_max)}.</p>
@@ -246,7 +252,7 @@ tick_c   = Pmid_c + A_c,  low_c = Plow_c + A_low_c,  high_c = Phigh_c + A_high_c
 
 <h2>8. What was cut and why</h2>
 <ul>
-<li>A fixed per worker order for the top five. It changes under the Q4 savings rate and when savings outside the US double, so the cards print rank spans and one tied group.</li>
+<li>A fixed per worker order for the top five. It changes under the Q4 savings rate and when savings outside the US double, so the cards print the base calculation rank, like #5 of 24. Singapore, the UAE and South Korea show as a tied top 3.</li>
 <li>A fixed fourth and fifth place per worker for the Netherlands and the US. It changes in five scenarios.</li>
 <li>A comparison of China's high end per worker with the US low end. Once China's agent figure is uncapped the two ends cross.</li>
 <li>A fourfold US lead over the next estimate as a scenario claim. It holds in the base calculation only and prints only with that label.</li>
@@ -255,7 +261,7 @@ tick_c   = Pmid_c + A_c,  low_c = Plow_c + A_low_c,  high_c = Phigh_c + A_high_c
 <li>Headlines built on the conditional 36 economy sum, including shares of it. The headline is the sum of the 24 estimates.</li>
 <li>An order of the US and China on autonomous work alone. It flips under two key and cost rows.</li>
 <li>The chip share cap on China's agent figure. Chips sit where they are installed while the method counts work where the establishment is. The cap is the named row <code>CN_A_chipcap</code>.</li>
-<li>A second scale on top of the 2x2. It held only at m = 1 and misplaced the range economies. Each point now carries its own assisted value per 100.</li>
+<li>A second scale on top of the 2x2. It held only at m = 1 and misplaced the range economies.</li>
 <li>Robots. They are part of the definition and are not sized.</li>
 </ul>
 
@@ -263,7 +269,7 @@ tick_c   = Pmid_c + A_c,  low_c = Plow_c + A_low_c,  high_c = Phigh_c + A_high_c
 <ol>
 <li><b>Self reported savings overstate.</b> Reported savings can misstate actual gains. In <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR's early 2025 trial</a>, 16 experienced developers believed AI saved them time even though their tasks took 19% longer. That study covers a narrow setting. The savings input comes from survey responses. I have no general correction for reporting bias. The positive scenario bands do not cover zero or negative net gains. A lower savings rate scales every assisted figure down in proportion. If true savings are half of what workers report, the 24 total falls to about ${((H.sum24.P / 2 + H.sum24.A) / 1e6).toFixed(1)}M.</li>
 <li><b>Danish administrative data show no earnings or hours effect.</b> <a href="https://bfi.uchicago.edu/working-papers/large-language-models-small-labor-market-effects/">Humlum and Vestergaard</a> found no detectable effects on Danish earnings or recorded hours, ruling out effects larger than 2% two years on. Task savings can coexist with stable paid hours. This model leaves their conversion into additional output unresolved. Danish workers in that study reported saving ${pc(G.denmark_humlum_saving.value)} of their hours, about half the US reference figure of ${pc(G.denmark_us_reference_saving.value)} and inside the m band of ${G.m_band.low} to ${G.m_band.high}.</li>
-<li><b>Spend is an input.</b> So A is a conversion of spend into hours. It carries the label of a scenario and an order of magnitude. The vertical axis of the 2x2 uses this spend conversion scenario. Hollow markers identify positions that change in the tested adoption bands or allocation keys. These checks leave the level of accepted agent output unverified.</li>
+<li><b>Spend is an input.</b> So A is a conversion of spend into hours. It carries the label of a scenario and an order of magnitude. The 2x2 puts the total number of AI employees on the vertical axis and autonomous AI employees per 100 full time workers on the horizontal axis. Both axes are log scale. Every economy is a solid flag. The horizontal axis uses this spend conversion scenario. The dashed lines are the medians of the 24 estimates, ${MED_TOTAL} AI employees and ${MED_AGENTS} autonomous AI employees per 100 full time workers. Range economies sit at a scenario value and carry a star. The level of accepted agent output stays unverified.</li>
 <li><b>One US survey rate is carried to 35 other economies.</b> That is the weakest assumption. The m band from ${G.m_band.low} to ${G.m_band.high} prints on every estimate outside the US and the 12 economies where it cannot be checked get ranges.</li>
 <li><b>An hour is counted as an hour across occupations and wages.</b> Each modelled hour receives equal weight. I have not calculated wage weighted results.</li>
 <li><b>Why Q2 when Q4 is out.</b> The adoption inputs are from Q2 2026, so the savings rate comes from the same quarter. The Q4 print is lower, ${(G.q_us_q4.value * 100).toFixed(2)}% against ${(G.q_us.value * 100).toFixed(2)}%. It may be revised. On the Q4 rates the 24 economies add up to ${(D.scenarios.t_q4.sum24 / 1e6).toFixed(1)}M and the US has ${(D.scenarios.t_q4.per_country.USA.eeh / 1e6).toFixed(1)}M. The US low end already uses Q4.</li>
@@ -290,6 +296,6 @@ tick_c   = Pmid_c + A_c,  low_c = Plow_c + A_low_c,  high_c = Phigh_c + A_high_c
 <footer>${esc(L.footer)} Method ${esc(D.meta.method)}, data built ${esc(D.meta.built)}.</footer>
 </main></body></html>
 `;
-let out = html;
+let out = html.replace(/relayed figures, primary report paid/g, 'figures we could not check at source, the primary report is paid');
 fs.writeFileSync(path.join(DIR, 'method.html'), out);
 console.log('wrote method.html', html.length, 'bytes');

@@ -68,7 +68,8 @@ function build(){
  s+=T(PX0,PY1+64,'← Fewer agents',{size:21,w:800});
  s+=T(PX1,PY1+64,'More agents →',{size:21,w:800,anchor:'end'});
  s+=T((PX0+PX1)/2,PY1+64,'autonomous AI employees per 100 full time workers, log scale',{size:16,w:600,fill:GREY,anchor:'middle'});
- const mxT='median 0.0640',myT='median '+fmtSig(MY);
+ // both lines are medians of the 24 estimates, read from the model (agents: exhibits.quadrant.median_y, totals: eeh.mid)
+ const mxT='median of 24, '+(+MX.toPrecision(2)),myT='median of 24, '+fmtSig(MY);
  s+=T(cx+8,PY0+6,mxT,{size:16,w:600,fill:GREY});
  s+=T(PX1,cy-8,myT,{size:16,w:600,fill:GREY,anchor:'end'});
  const B=[];
