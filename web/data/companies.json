@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "method": "C",
+  "label": "Revenue efficiency multiple, method C",
+  "title": "Company benchmarks",
+  "by": "David Arnoux",
+  "url": "https://heyarnoux.com",
+  "built": "2026-12-19",
+  "formula": "revenue efficiency multiple = company revenue per employee / median revenue per employee of private B2B SaaS.",
+  "benchmark": {
+   "value": 141125,
+   "unit": "USD revenue per employee",
+   "label": "SaaS Capital 2026, median revenue per employee of private B2B SaaS companies",
+   "src": "https://www.saas-capital.com/blog-posts/revenue-per-employee-benchmarks-for-private-saas-companies/",
+   "note": "Survey of 1,000+ private B2B SaaS companies, completed March 2026, results published 30 July 2026. Prior year 129,724."
+  },
+  "alt_benchmarks": [
+   {
+    "value": 193000,
+    "label": "Aleph and Benchmarkit, ARR per employee, FY2025",
+    "src": "https://www.getaleph.com/answers/arr-per-employee-saas-2026"
+   },
+   {
+    "value": 395000,
+    "label": "Public SaaS median (Benchmarkit SaaS 100, secondhand citation, unverified)",
+    "src": "https://blog.mean.ceo/saas-revenue-per-employee-statistics/"
+   }
+  ],
+  "caveats": [
+   "The multiple measures revenue per employee against the B2B SaaS median. It also reflects sector, pricing power, capital and compute spend. A high multiple says the revenue is large for the team size. Agent use is one possible reason among several.",
+   "Run-rate figures scale the latest month or four weeks up to a year.",
+   "Headcount and revenue dates do not always match. Each card shows both dates.",
+   "Third-party headcount trackers disagree. Where they do, the card shows the range and the multiplier uses the larger headcount, so it leans low. OpenAI uses the 4,500 the FT reported in March 2026, the same figure as the agent chart.",
+   "This method is separate from your scan. Your EEH comes from your own output and sits on its own chart."
+  ],
+  "confidence_rubric": {
+   "basis": "Each figure carries a basis. filing = a regulatory filing or the official results of a listed company (also when a news report quotes them). company = the company's own statement (blog, press release, talk, investor documents). press = unnamed people quoted by the press. tracker = a third-party headcount tracker. estimate = a third-party revenue estimate. none = not published.",
+   "high": "Headcount and revenue both have basis filing. Their dates sit within 6 months of each other.",
+   "medium": "Both figures come from a filing or the company itself, at least one from the company. Their dates sit within 6 months of each other.",
+   "low": "Any figure from a tracker, an estimate, the press or not published, or a headcount range, or dates more than 6 months apart.",
+   "note": "Confidence rates where the figures come from. It says nothing about what drives the multiple. test/data.test.mjs recomputes every label from this rubric."
+  }
+ },
+ "companies": [
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "group": "ai_lab",
+   "sector": "ai_lab",
+   "sector_note": "AI lab, outside B2B SaaS. Most of this ratio is compute sold through an API. Consumption-based revenue was 79 percent of revenue in the nine months to 30 Sep 2026.",
+   "headcount": { "value": 5300, "low": null, "high": null, "date": "2026-09-30", "note": "About 5,300 employees at 30 Sep 2026, from the final prospectus filed with the SEC on 19 Nov 2026.", "src": ["https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"] },
+   "revenue": { "value": 35300000000, "type": "ttm", "date": "2026-09-30", "note": "Trailing twelve months to 30 Sep 2026, the sum of the quarterly revenue Anthropic published (2.0, 4.7, 11.6 and 17.0 billion USD). The prospectus puts TTM revenue per employee at over 6.6 million USD. This conservative basis gives the headline multiple.", "src": ["https://www.sec.gov/Archives/edgar/data/2130357/000162828026072949/anthropicpbc-fwpipowebsi.htm", "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"] },
+   "revenue_alt": { "value": 81000000000, "type": "run-rate", "date": "2026-10-31", "note": "Run-rate of about 81 billion USD at 31 Oct 2026, from the same prospectus. Anthropic defines run-rate as trailing 28 day usage fees times 13 plus monthly subscriptions times 12.", "src": ["https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"] },
+   "ai_share": { "text": "The prospectus says over 90 percent of the contributions to the codebase in September 2026 were written by Claude.", "src": ["https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"] },
+   "basis": { "headcount": "filing", "revenue": "filing" },
+   "confidence": "high",
+   "note": "Both bases come from Anthropic filings with the SEC. Headcount is dated 30 Sep 2026, the run-rate one month later."
+  },
+  {
+   "id": "higgsfield",
+   "name": "Higgsfield",
+   "group": "ai_native",
+   "sector": "consumer_ai",
+   "sector_note": "Consumer AI app that sells generation credits, outside B2B SaaS. Compute cost sits inside the revenue.",
+   "headcount": { "value": 876, "low": 160, "high": 876, "date": "2026-12-14", "note": "Trackers range from 160 to 876. The multiplier uses 876.", "src": ["https://www.tipranks.com/private-companies/pc:hig0z"] },
+   "revenue": { "value": 1500000000, "type": "run-rate", "date": "2026-11", "note": "Company-stated, last four weeks times 13.", "src": ["https://higgsfield.ai/blog/higgsfield-1-5b-annualized-revenue-run-rate", "https://dealroom.co/news/171523-higgsfield-says-its-run-rate-hit-1-35b-in-october-and-is-on-track-for-2b/"] },
+   "basis": { "headcount": "tracker", "revenue": "company" },
+   "confidence": "low",
+   "note": "Headcount is the weak number here."
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": 300, "low": null, "high": null, "date": "2025-11-13", "note": "Over 300 people, from the company Series D post of 13 Nov 2025.", "src": ["https://cursor.com/blog/series-d"] },
+   "revenue": { "value": 1000000000, "type": "ARR", "date": "2025-11-13", "note": "Over 1 billion USD annualized revenue, from the same Series D post. Later reports put revenue at 2 billion USD in March 2026 and 4 billion USD in mid 2026 with no matching headcount.", "src": ["https://cursor.com/blog/series-d", "https://techcrunch.com/2026/03/02/cursor-has-reportedly-surpassed-2b-in-annualized-revenue/", "https://dealroom.co/news/134107-cursor-tops-4b-annualized-revenue/"] },
+   "basis": { "headcount": "company", "revenue": "company" },
+   "confidence": "medium",
+   "note": "Uses the older matched pair on purpose."
+  },
+  {
+   "id": "midjourney",
+   "name": "Midjourney",
+   "group": "ai_native",
+   "sector": "consumer_ai",
+   "sector_note": "Consumer subscription app, outside B2B SaaS. Compute cost sits inside the revenue.",
+   "headcount": { "value": 165, "low": null, "high": null, "date": "2026-06", "note": "Revelio Labs estimate.", "src": ["https://www.reveliolabs.com/companies/midjourney/employees"] },
+   "revenue": { "value": 500000000, "type": "estimate", "date": "2026", "note": "Third-party estimate of 2026 annualized revenue. The same source puts 2025 near 300 million USD. The company has not published revenue.", "src": ["https://valueaddvc.com/blog/how-does-midjourney-make-money-500m-arr-zero-funding-and-the-ai-image-business-model-explained"] },
+   "basis": { "headcount": "tracker", "revenue": "estimate" },
+   "confidence": "low",
+   "note": "No outside funding, so capital does not explain the ratio here."
+  },
+  {
+   "id": "lovable",
+   "name": "Lovable",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": 146, "low": null, "high": null, "date": "2026-02", "note": "Company-stated.", "src": ["https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/"] },
+   "revenue": { "value": 400000000, "type": "ARR", "date": "2026-02", "note": "Company-stated. Reported near 600 million USD in August 2026 with no matching headcount.", "src": ["https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/", "https://aimagazine.com/news/lovable-europes-vibe-coding-platform-crosses-us-600m-arr"] },
+   "basis": { "headcount": "company", "revenue": "company" },
+   "confidence": "medium",
+   "note": "Both numbers from the same company statement, reported by TechCrunch."
+  },
+  {
+   "id": "gamma",
+   "name": "Gamma",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": 50, "low": null, "high": null, "date": "2025-11", "note": "Company-stated.", "src": ["https://gamma.app/insights/how-we-built-a-usd100m-business-differently"] },
+   "revenue": { "value": 100000000, "type": "ARR", "date": "2025-11", "note": "Company-stated, profitable.", "src": ["https://www.businesswire.com/news/home/20251110805751/en"] },
+   "basis": { "headcount": "company", "revenue": "company" },
+   "confidence": "medium",
+   "note": "Profitable, so revenue was not bought with burn."
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": 530, "low": null, "high": null, "date": "2026-05", "note": "Company-stated.", "src": ["https://elevenlabs.io/blog/500m-arr-and-new-investors"] },
+   "revenue": { "value": 500000000, "type": "ARR", "date": "2026-04", "note": "Company-stated.", "src": ["https://elevenlabs.io/blog/500m-arr-and-new-investors"] },
+   "basis": { "headcount": "company", "revenue": "company" },
+   "confidence": "medium",
+   "note": "Both numbers from the same company post."
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "group": "ai_native",
+   "sector": "consumer_ai",
+   "sector_note": "Consumer search subscriptions and an API, outside B2B SaaS.",
+   "headcount": { "value": 1491, "low": null, "high": null, "date": "2026-12-14", "note": "TipRanks tracker.", "src": ["https://www.tipranks.com/private-companies/perplexity"] },
+   "revenue": { "value": 1000000000, "type": "run-rate", "date": "2026-11-16", "note": "CEO statement. He also said headcount grew 10 to 20 percent in 2026 while revenue grew 4 to 5 times.", "src": ["https://dealroom.co/news/173438-perplexity-crosses-1b-annual-run-rate/"] },
+   "basis": { "headcount": "tracker", "revenue": "company" },
+   "confidence": "low",
+   "note": ""
+  },
+  {
+   "id": "replit",
+   "name": "Replit",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": 814, "low": null, "high": null, "date": "2026-12-14", "note": "TipRanks tracker.", "src": ["https://www.tipranks.com/private-companies/replit"] },
+   "revenue": { "value": 525000000, "type": "estimate", "date": "2026-04", "note": "Sacra estimate.", "src": ["https://sacra.com/research/replit"] },
+   "basis": { "headcount": "tracker", "revenue": "estimate" },
+   "confidence": "low",
+   "note": "Revenue is eight months older than the headcount."
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "group": "ai_lab",
+   "sector": "ai_lab",
+   "sector_note": "AI lab, outside B2B SaaS. Revenue mixes consumer subscriptions with compute sold through an API.",
+   "headcount": { "value": 4500, "low": null, "high": null, "date": "2026-03-21", "note": "About 4,500 staff in March 2026 with a plan for about 8,000 by end 2026, as the FT reported (via Bloomberg and Fortune). Trackers disagree (TipRanks 12,767), so this card and the agent chart both use the reported 4,500.", "src": ["https://www.bloomberg.com/news/articles/2026-03-21/openai-plans-to-almost-double-its-headcount-this-year-ft-says", "https://fortune.com/2026/03/21/openai-double-headcount-this-year-sam-altman-anthropic-google/"] },
+   "revenue": { "value": 50000000000, "type": "run-rate", "date": "2026-10", "note": "FT, people familiar.", "src": ["https://news.bloomberglaw.com/states-of-play/openais-annualized-revenue-nears-50-billion-ft-says"] },
+   "basis": { "headcount": "press", "revenue": "press" },
+   "confidence": "low",
+   "note": "Headcount is the FT figure from March 2026. Trackers put it higher."
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "group": "lean_classic",
+   "sector": "consumer_app",
+   "sector_note": "Consumer messaging with ads and subscriptions, outside B2B SaaS.",
+   "headcount": { "value": 30, "low": null, "high": null, "date": "2025-03", "note": "Core full-time staff. Contractors are excluded.", "src": ["https://research.contrary.com/company/telegram/quick-facts"] },
+   "revenue": { "value": 1400000000, "type": "annual", "date": "2024", "note": "2024 revenue from investor documents reported by the FT.", "src": ["https://forbes.ua/news/telegram-vpershe-otrimav-richniy-pributok-u-540-mln-dokhid-syagnuv-14-mlrd-22052025-29939"] },
+   "basis": { "headcount": "company", "revenue": "company" },
+   "confidence": "medium",
+   "note": "Lean before agents. Contractors make the real team larger."
+  },
+  {
+   "id": "bolt",
+   "name": "Bolt.new",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": 15, "low": null, "high": null, "date": "2024-12", "note": "Company talk.", "src": ["https://www.ai.engineer/talks/s8RM8uYxkoY-bolt-new-we-scaled-0-20m-arr"] },
+   "revenue": { "value": 20000000, "type": "ARR", "date": "2024-12", "note": "0 to 20 million USD ARR in 60 days with 15 people, company talk.", "src": ["https://www.ai.engineer/talks/s8RM8uYxkoY-bolt-new-we-scaled-0-20m-arr", "https://sacra.com/research/bolt-new-at-40m-arr/"] },
+   "basis": { "headcount": "company", "revenue": "company" },
+   "confidence": "medium",
+   "note": "Old figures. No 2026 numbers found."
+  },
+  {
+   "id": "base44",
+   "name": "Base44",
+   "group": "ai_native",
+   "sector": "b2b_saas",
+   "headcount": { "value": null, "low": null, "high": null, "date": "2025-06", "note": "Not published. The team was 6 people when Wix bought it in June 2025.", "src": ["https://en.globes.co.il/en/article-1001513267"] },
+   "revenue": { "value": 250000000, "type": "ARR", "date": "2026-11-10", "note": "Wix Q3 2026 results say ARR is close to 250 million USD. Headcount is undisclosed, so the card shows revenue only.", "src": ["https://www.wix.com/press-room/home/post/wix-reports-third-quarter-2026-results", "https://thenextweb.com/news/nir-zohar-wix-base44-250m-arr-tnw-podcast"] },
+   "basis": { "headcount": "none", "revenue": "filing" },
+   "confidence": "low",
+   "note": "No multiplier without a current headcount."
+  },
+  {
+   "id": "whatsapp2014",
+   "name": "WhatsApp (2014)",
+   "group": "historic",
+   "sector": "consumer_app",
+   "sector_note": "Consumer messaging, outside B2B SaaS.",
+   "headcount": { "value": 55, "low": null, "high": null, "date": "2014-02", "note": "At the Facebook acquisition.", "src": ["https://www.npr.org/sections/thetwo-way/2014/02/19/279763675/facebook-will-buy-whatsapp-message-service-for-19-billion"] },
+   "revenue": { "value": 10210000, "type": "annual", "date": "2013", "note": "2013 revenue from the Facebook filing. 450 million monthly users.", "src": ["https://www.bloomberg.com/news/articles/2014-10-28/facebook-s-22-billion-whatsapp-deal-buys-10-million-in-sales"] },
+   "basis": { "headcount": "company", "revenue": "filing" },
+   "confidence": "medium",
+   "note": "The famous small team. Users were huge, revenue per person was ordinary."
+  },
+  {
+   "id": "salesforce",
+   "name": "Salesforce",
+   "group": "contrast",
+   "sector": "b2b_saas",
+   "headcount": { "value": 83334, "low": null, "high": null, "date": "2026-01-31", "note": "10-K.", "src": ["https://stockanalysis.com/stocks/crm/employees/"] },
+   "revenue": { "value": 41500000000, "type": "annual", "date": "2026-01-31", "note": "FY26 GAAP revenue.", "src": ["https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/default.aspx"] },
+   "basis": { "headcount": "filing", "revenue": "filing" },
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "alphabet",
+   "name": "Alphabet",
+   "group": "contrast",
+   "sector": "advertising",
+   "sector_note": "Advertising business, outside B2B SaaS.",
+   "headcount": { "value": 204757, "low": null, "high": null, "date": "2026-09-30", "note": "10-Q.", "src": ["https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf"] },
+   "revenue": { "value": 510400000000, "type": "run-rate", "date": "2026-09-30", "note": "Q3 2026 revenue of 127.6 billion USD times four.", "src": ["https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/"] },
+   "basis": { "headcount": "filing", "revenue": "filing" },
+   "confidence": "high",
+   "note": "Ads pricing power drives most of this ratio."
+  },
+  {
+   "id": "accenture",
+   "name": "Accenture",
+   "group": "contrast",
+   "sector": "services",
+   "sector_note": "Consulting and services, outside B2B SaaS.",
+   "headcount": { "value": 814000, "low": null, "high": null, "date": "2026-08-31", "note": "Company fact sheet.", "src": ["https://newsroom.accenture.com/fact-sheet"] },
+   "revenue": { "value": 74200000000, "type": "annual", "date": "2026-08-31", "note": "FY26 GAAP revenue.", "src": ["https://www.constellationr.com/insights/news/accentures-q4-results-indicate-enterprise-ai-broadening"] },
+   "basis": { "headcount": "filing", "revenue": "filing" },
+   "confidence": "high",
+   "note": "Services sell hours, so revenue per person sits below the SaaS median."
+  }
+ ]
+}

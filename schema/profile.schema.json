@@ -1,0 +1,2713 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/darnoux/employee-equivalent-headcount/schema/profile.schema.json",
+  "title": "Employee Equivalent Headcount profile (eeh.profile/1), by David Arnoux, heyarnoux.com",
+  "description": "Aggregate counts only. Numbers, booleans and fixed values. No paths, names, prompts or free text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generator",
+    "method_version",
+    "window",
+    "humans",
+    "sources",
+    "agents",
+    "departments"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "eeh.profile/1"
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "by",
+        "url",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "Employee Equivalent Headcount"
+        },
+        "by": {
+          "type": "string",
+          "const": "David Arnoux"
+        },
+        "url": {
+          "type": "string",
+          "const": "https://heyarnoux.com"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}$",
+          "maxLength": 11
+        }
+      }
+    },
+    "method_version": {
+      "type": "string",
+      "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}$",
+      "maxLength": 11
+    },
+    "archetype": {
+      "type": "string",
+      "enum": [
+        "solo_builder",
+        "agency",
+        "saas_startup"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$",
+          "maxLength": 10
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$",
+          "maxLength": 10
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      }
+    },
+    "humans": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "fte_country": {
+      "type": "string",
+      "enum": [
+        "AUS",
+        "AUT",
+        "BEL",
+        "BGR",
+        "CAN",
+        "CHE",
+        "CHL",
+        "COL",
+        "CRI",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DNK",
+        "ESP",
+        "EST",
+        "FIN",
+        "FRA",
+        "GBR",
+        "GRC",
+        "HRV",
+        "HUN",
+        "IRL",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JPN",
+        "KOR",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MEX",
+        "MLT",
+        "NLD",
+        "NOR",
+        "NZL",
+        "OECD",
+        "PER",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "SWE",
+        "USA"
+      ]
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claude_code": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "used"
+          ],
+          "properties": {
+            "used": {
+              "type": "boolean"
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "codex": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "used"
+          ],
+          "properties": {
+            "used": {
+              "type": "boolean"
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "git": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "used"
+          ],
+          "properties": {
+            "used": {
+              "type": "boolean"
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "self_report": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "used"
+          ],
+          "properties": {
+            "used": {
+              "type": "boolean"
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "machines": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "pattern": "^machine-[0-9]{1,2}$",
+                "maxLength": 10
+              },
+              "sessions": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "subagent_runs": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "commits": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "prs_merged": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "duplicates": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              }
+            }
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessions": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "subagent_runs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        "active_hours": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "peak_parallel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "output_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+        },
+        "tool_calls": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000
+        }
+      }
+    },
+    "departments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "product_eng": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_hours": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "skills_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "artifacts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code_lines_surviving": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prs_merged": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "commits": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tests_written": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "bugs_fixed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "data_queries": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "articles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "pages_published": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_pages": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_templates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "posts": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "newsletters": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "designs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "videos": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "emails_sent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prospects_researched": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "crm_updates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "proposals": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "decks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tickets_resolved": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "dashboards": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "automations": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "invoices": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research_reports": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "documents": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "job_descriptions": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "candidates_screened": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "onboarding_docs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "active_hours": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "code_lines_surviving": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prs_merged": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "commits": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tests_written": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "bugs_fixed": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "data_queries": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "articles": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "pages_published": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_pages": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_templates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "posts": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "newsletters": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "designs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "videos": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "emails_sent": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prospects_researched": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "crm_updates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "proposals": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "decks": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tickets_resolved": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "dashboards": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "automations": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "invoices": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "research_reports": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "documents": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "job_descriptions": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "candidates_screened": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "onboarding_docs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "marketing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_hours": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "skills_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "artifacts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code_lines_surviving": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prs_merged": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "commits": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tests_written": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "bugs_fixed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "data_queries": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "articles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "pages_published": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_pages": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_templates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "posts": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "newsletters": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "designs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "videos": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "emails_sent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prospects_researched": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "crm_updates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "proposals": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "decks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tickets_resolved": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "dashboards": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "automations": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "invoices": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research_reports": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "documents": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "job_descriptions": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "candidates_screened": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "onboarding_docs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "active_hours": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "code_lines_surviving": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prs_merged": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "commits": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tests_written": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "bugs_fixed": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "data_queries": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "articles": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "pages_published": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_pages": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_templates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "posts": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "newsletters": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "designs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "videos": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "emails_sent": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prospects_researched": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "crm_updates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "proposals": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "decks": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tickets_resolved": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "dashboards": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "automations": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "invoices": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "research_reports": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "documents": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "job_descriptions": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "candidates_screened": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "onboarding_docs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "sales": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_hours": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "skills_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "artifacts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code_lines_surviving": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prs_merged": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "commits": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tests_written": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "bugs_fixed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "data_queries": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "articles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "pages_published": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_pages": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_templates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "posts": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "newsletters": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "designs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "videos": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "emails_sent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prospects_researched": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "crm_updates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "proposals": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "decks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tickets_resolved": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "dashboards": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "automations": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "invoices": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research_reports": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "documents": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "job_descriptions": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "candidates_screened": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "onboarding_docs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "active_hours": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "code_lines_surviving": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prs_merged": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "commits": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tests_written": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "bugs_fixed": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "data_queries": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "articles": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "pages_published": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_pages": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_templates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "posts": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "newsletters": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "designs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "videos": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "emails_sent": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prospects_researched": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "crm_updates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "proposals": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "decks": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tickets_resolved": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "dashboards": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "automations": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "invoices": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "research_reports": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "documents": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "job_descriptions": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "candidates_screened": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "onboarding_docs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "ops_finance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_hours": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "skills_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "artifacts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code_lines_surviving": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prs_merged": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "commits": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tests_written": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "bugs_fixed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "data_queries": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "articles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "pages_published": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_pages": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_templates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "posts": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "newsletters": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "designs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "videos": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "emails_sent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prospects_researched": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "crm_updates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "proposals": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "decks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tickets_resolved": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "dashboards": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "automations": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "invoices": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research_reports": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "documents": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "job_descriptions": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "candidates_screened": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "onboarding_docs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "active_hours": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "code_lines_surviving": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prs_merged": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "commits": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tests_written": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "bugs_fixed": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "data_queries": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "articles": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "pages_published": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_pages": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_templates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "posts": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "newsletters": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "designs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "videos": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "emails_sent": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prospects_researched": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "crm_updates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "proposals": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "decks": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tickets_resolved": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "dashboards": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "automations": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "invoices": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "research_reports": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "documents": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "job_descriptions": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "candidates_screened": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "onboarding_docs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "people": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_hours": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "skills_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "artifacts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code_lines_surviving": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prs_merged": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "commits": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tests_written": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "bugs_fixed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "data_queries": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "articles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "pages_published": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_pages": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_templates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "posts": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "newsletters": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "designs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "videos": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "emails_sent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prospects_researched": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "crm_updates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "proposals": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "decks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tickets_resolved": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "dashboards": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "automations": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "invoices": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research_reports": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "documents": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "job_descriptions": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "candidates_screened": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "onboarding_docs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "active_hours": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "code_lines_surviving": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prs_merged": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "commits": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tests_written": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "bugs_fixed": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "data_queries": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "articles": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "pages_published": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_pages": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_templates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "posts": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "newsletters": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "designs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "videos": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "emails_sent": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prospects_researched": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "crm_updates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "proposals": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "decks": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tickets_resolved": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "dashboards": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "automations": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "invoices": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "research_reports": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "documents": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "job_descriptions": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "candidates_screened": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "onboarding_docs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "unclassified": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_hours": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "skills_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "artifacts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code_lines_surviving": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prs_merged": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "commits": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tests_written": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "bugs_fixed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "data_queries": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "articles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "pages_published": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_pages": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "programmatic_templates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "posts": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "newsletters": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "designs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "videos": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "emails_sent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "prospects_researched": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "crm_updates": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "proposals": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "decks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "tickets_resolved": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "dashboards": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "automations": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "invoices": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research_reports": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "documents": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "job_descriptions": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "candidates_screened": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "onboarding_docs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "active_hours": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "code_lines_surviving": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prs_merged": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "commits": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tests_written": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "bugs_fixed": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "data_queries": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "articles": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "pages_published": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_pages": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "programmatic_templates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "posts": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "newsletters": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "designs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "videos": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "emails_sent": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "prospects_researched": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "crm_updates": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "proposals": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "decks": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "tickets_resolved": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "dashboards": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "automations": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "invoices": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "research_reports": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "documents": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "job_descriptions": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "candidates_screened": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                },
+                "onboarding_docs": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "inferred",
+                    "self_reported"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "integrity": {
+      "type": "string",
+      "pattern": "^eeh1:[0-9a-f]{16}$",
+      "maxLength": 21
+    }
+  }
+}

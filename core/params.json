@@ -1,0 +1,599 @@
+{
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com"
+  },
+  "method_version": "1.2.0",
+  "params_version": "1.2.0",
+  "fte_hours_year": {
+    "value": 1736,
+    "source": [
+      "hours.oecd_avg"
+    ],
+    "note": "One full-time employee year. Override per country with fte_country."
+  },
+  "productive_share": {
+    "value": 0.8,
+    "source": [
+      "work.productive_share_spi"
+    ],
+    "note": "Share of a full-time year spent on task work. Units tagged basis task (estimator B and every output unit stated as hours on the task) divide by fte_hours_year x 0.80 = 1,389 hours. Units tagged basis gross come from output per paid working day or year and stay on fte_hours_year."
+  },
+  "fte_hours_by_country": {
+    "values": {
+      "AUS": 1633,
+      "AUT": 1442,
+      "BEL": 1586,
+      "BGR": 1641,
+      "CAN": 1687,
+      "CHE": 1512,
+      "CHL": 1912,
+      "COL": 2219,
+      "CRI": 2183,
+      "CYP": 1851,
+      "CZE": 1824,
+      "DEU": 1332,
+      "DNK": 1369,
+      "ESP": 1633,
+      "EST": 1610,
+      "FIN": 1492,
+      "FRA": 1498,
+      "GBR": 1533,
+      "GRC": 1874,
+      "HRV": 1946,
+      "HUN": 1671,
+      "IRL": 1639,
+      "ISL": 1421,
+      "ISR": 1870,
+      "ITA": 1716,
+      "JPN": 1598,
+      "KOR": 1833,
+      "LTU": 1673,
+      "LUX": 1459,
+      "LVA": 1588,
+      "MEX": 2205,
+      "MLT": 1844,
+      "NLD": 1436,
+      "NOR": 1386,
+      "NZL": 1723,
+      "OECD": 1736,
+      "PER": 2263,
+      "POL": 1776,
+      "PRT": 1764,
+      "ROU": 1836,
+      "SVK": 1619,
+      "SVN": 1599,
+      "SWE": 1421,
+      "USA": 1800
+    },
+    "source": [
+      "hours.oecd_by_country"
+    ]
+  },
+  "min_window_days": {
+    "value": 30,
+    "source": [
+      "eeh.assumption"
+    ],
+    "note": "Shorter windows get the short_window flag and low confidence. Never annualised."
+  },
+  "active_gap_minutes": {
+    "value": 5,
+    "source": [
+      "eeh.assumption"
+    ],
+    "note": "Scanner rule. Two agent events less than 5 minutes apart count as continuous work. Not used inside compute."
+  },
+  "speedup_factor": {
+    "low": 2,
+    "mid": 5,
+    "high": 10,
+    "source": [
+      "ai.time_saved_claude",
+      "ai.rct_writing",
+      "ai.rct_copilot"
+    ],
+    "note": "Human hours one agent active hour stands in for. low 2 is a modelling choice bracketed by two randomised trials (Noy and Zhang 40 percent less time = 1.67x, Peng et al. 55.8 percent faster = about 2.3x), mid 5 matches 80 percent time saved, high 10 matches 90 percent."
+  },
+  "survival": {
+    "low": 0.5,
+    "mid": 0.7,
+    "high": 0.9,
+    "source": [
+      "eeh.assumption"
+    ],
+    "note": "Share of agent active time that produced work someone kept."
+  },
+  "blend": {
+    "rule": "geometric_mean",
+    "disagreement_ratio": 5,
+    "on_disagreement": "cap_at_lower_times_sqrt_ratio",
+    "on_missing_time": "output_reported_unchecked",
+    "source": [
+      "eeh.assumption"
+    ],
+    "note": "Pre-registered in docs/METHOD.md. A and B are alternatives, never summed."
+  },
+  "confidence": {
+    "high_max_ratio": 2,
+    "medium_max_ratio": 5,
+    "high_min_measured_share": 0.8,
+    "high_min_measured_share_note": "Unused since 1.2.0. Version 1 caps confidence at medium, so no rule reads this value. Kept so older results still parse.",
+    "source": [
+      "eeh.assumption"
+    ]
+  },
+  "programmatic": {
+    "full_rate_pages_per_template": 10,
+    "decay_rate": 0.05,
+    "cap_page_equivalents_per_template": 60,
+    "source": [
+      "eeh.assumption"
+    ],
+    "note": "First 10 pages of a template count at the full page rate, the rest at 5 percent, capped at 60 page equivalents per template."
+  },
+  "artifacts": {
+    "code_lines_surviving": {
+      "home": "product_eng",
+      "unit": "line",
+      "basis": "gross",
+      "hours": {
+        "low": 0.081,
+        "mid": 0.202,
+        "high": 0.54
+      },
+      "source": [
+        "eng.loc_per_day",
+        "eng.loc_per_month_jones",
+        "hours.us_day"
+      ],
+      "group": "code",
+      "priority": 1,
+      "role": "software engineer"
+    },
+    "prs_merged": {
+      "home": "product_eng",
+      "unit": "pull request",
+      "basis": "gross",
+      "hours": {
+        "low": 16.692,
+        "mid": 20.865,
+        "high": 27.821
+      },
+      "source": [
+        "eng.prs_per_week",
+        "hours.oecd_avg"
+      ],
+      "group": "code",
+      "priority": 2,
+      "role": "software engineer"
+    },
+    "commits": {
+      "home": "product_eng",
+      "unit": "commit",
+      "basis": "gross",
+      "hours": {
+        "low": 2.579,
+        "mid": 4.163,
+        "high": 4.163
+      },
+      "source": [
+        "eng.commits_per_year",
+        "hours.oecd_avg"
+      ],
+      "group": "code",
+      "priority": 3,
+      "role": "software engineer"
+    },
+    "tests_written": {
+      "home": "product_eng",
+      "unit": "test case",
+      "basis": "task",
+      "hours": {
+        "low": 0.1,
+        "mid": 0.25,
+        "high": 0.5
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "tests",
+      "priority": 1,
+      "role": "QA engineer"
+    },
+    "bugs_fixed": {
+      "home": "product_eng",
+      "unit": "bug",
+      "basis": "task",
+      "hours": {
+        "low": 1,
+        "mid": 2,
+        "high": 4
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "code",
+      "priority": 4,
+      "role": "software engineer"
+    },
+    "data_queries": {
+      "home": "product_eng",
+      "unit": "query or migration",
+      "basis": "task",
+      "hours": {
+        "low": 0.1,
+        "mid": 0.25,
+        "high": 0.5
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "data",
+      "priority": 1,
+      "role": "data engineer"
+    },
+    "articles": {
+      "home": "marketing",
+      "unit": "long-form article",
+      "basis": "task",
+      "hours": {
+        "low": 3.5,
+        "mid": 6,
+        "high": 10
+      },
+      "source": [
+        "mkt.blog_post_hours",
+        "mkt.seo_post_hours"
+      ],
+      "group": "articles",
+      "priority": 1,
+      "role": "content writer"
+    },
+    "pages_published": {
+      "home": "marketing",
+      "unit": "hand-built page",
+      "basis": "task",
+      "hours": {
+        "low": 10,
+        "mid": 15,
+        "high": 20
+      },
+      "source": [
+        "mkt.landing_page_hours"
+      ],
+      "group": "pages",
+      "priority": 1,
+      "role": "web designer"
+    },
+    "programmatic_pages": {
+      "home": "marketing",
+      "unit": "template page",
+      "basis": "task",
+      "hours": {
+        "low": 10,
+        "mid": 15,
+        "high": 20
+      },
+      "source": [
+        "mkt.landing_page_hours",
+        "eeh.assumption"
+      ],
+      "group": "programmatic",
+      "priority": 1,
+      "role": "SEO specialist",
+      "decay": true
+    },
+    "programmatic_templates": {
+      "home": "marketing",
+      "unit": "template",
+      "basis": "task",
+      "hours": {
+        "low": 0,
+        "mid": 0,
+        "high": 0
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "programmatic_templates",
+      "priority": 1,
+      "role": "SEO specialist",
+      "modifier": true
+    },
+    "posts": {
+      "home": "marketing",
+      "unit": "social post",
+      "basis": "task",
+      "hours": {
+        "low": 0.5,
+        "mid": 1,
+        "high": 2
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "posts",
+      "priority": 1,
+      "role": "social media manager"
+    },
+    "newsletters": {
+      "home": "marketing",
+      "unit": "newsletter issue",
+      "basis": "task",
+      "hours": {
+        "low": 2,
+        "mid": 4,
+        "high": 6
+      },
+      "source": [
+        "eeh.assumption",
+        "mkt.blog_post_hours"
+      ],
+      "group": "newsletters",
+      "priority": 1,
+      "role": "content writer"
+    },
+    "designs": {
+      "home": "marketing",
+      "unit": "designed visual",
+      "basis": "task",
+      "hours": {
+        "low": 0.5,
+        "mid": 1.5,
+        "high": 3
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "designs",
+      "priority": 1,
+      "role": "designer"
+    },
+    "videos": {
+      "home": "marketing",
+      "unit": "short video",
+      "basis": "task",
+      "hours": {
+        "low": 2,
+        "mid": 4,
+        "high": 8
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "videos",
+      "priority": 1,
+      "role": "video editor"
+    },
+    "emails_sent": {
+      "home": "sales",
+      "unit": "personalised email",
+      "basis": "gross",
+      "hours": {
+        "low": 0.145,
+        "mid": 0.198,
+        "high": 0.289
+      },
+      "source": [
+        "sales.sdr_emails_day",
+        "hours.us_day"
+      ],
+      "group": "emails",
+      "priority": 1,
+      "role": "SDR"
+    },
+    "prospects_researched": {
+      "home": "sales",
+      "unit": "prospect or account",
+      "basis": "task",
+      "hours": {
+        "low": 0.05,
+        "mid": 0.167,
+        "high": 0.417
+      },
+      "source": [
+        "sales.prospect_research_minutes"
+      ],
+      "group": "prospects",
+      "priority": 1,
+      "role": "SDR"
+    },
+    "crm_updates": {
+      "home": "sales",
+      "unit": "CRM record write",
+      "basis": "task",
+      "hours": {
+        "low": 0.03,
+        "mid": 0.05,
+        "high": 0.1
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "crm",
+      "priority": 1,
+      "role": "sales ops"
+    },
+    "proposals": {
+      "home": "sales",
+      "unit": "proposal",
+      "basis": "task",
+      "hours": {
+        "low": 2,
+        "mid": 4,
+        "high": 8
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "proposals",
+      "priority": 1,
+      "role": "account executive"
+    },
+    "decks": {
+      "home": "sales",
+      "unit": "slide deck",
+      "basis": "task",
+      "hours": {
+        "low": 4,
+        "mid": 8,
+        "high": 16
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "decks",
+      "priority": 1,
+      "role": "account executive"
+    },
+    "tickets_resolved": {
+      "home": "ops_finance",
+      "unit": "support ticket",
+      "basis": "gross",
+      "hours": {
+        "low": 0.324,
+        "mid": 0.405,
+        "high": 0.623
+      },
+      "source": [
+        "ops.tickets_per_day",
+        "hours.us_day"
+      ],
+      "group": "tickets",
+      "priority": 1,
+      "role": "support agent"
+    },
+    "dashboards": {
+      "home": "ops_finance",
+      "unit": "report or dashboard",
+      "basis": "task",
+      "hours": {
+        "low": 2,
+        "mid": 4,
+        "high": 8
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "dashboards",
+      "priority": 1,
+      "role": "analyst"
+    },
+    "automations": {
+      "home": "ops_finance",
+      "unit": "scheduled automation",
+      "basis": "task",
+      "hours": {
+        "low": 2,
+        "mid": 4,
+        "high": 8
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "automations",
+      "priority": 1,
+      "role": "ops engineer"
+    },
+    "invoices": {
+      "home": "ops_finance",
+      "unit": "invoice",
+      "basis": "task",
+      "hours": {
+        "low": 0.15,
+        "mid": 0.25,
+        "high": 0.5
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "invoices",
+      "priority": 1,
+      "role": "bookkeeper"
+    },
+    "research_reports": {
+      "home": "ops_finance",
+      "unit": "research brief",
+      "basis": "task",
+      "hours": {
+        "low": 2,
+        "mid": 4,
+        "high": 8
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "research",
+      "priority": 1,
+      "role": "research analyst"
+    },
+    "documents": {
+      "home": "ops_finance",
+      "unit": "written document (50+ lines)",
+      "basis": "task",
+      "hours": {
+        "low": 0.5,
+        "mid": 1,
+        "high": 2
+      },
+      "source": [
+        "eeh.assumption",
+        "mkt.blog_post_hours"
+      ],
+      "group": "documents",
+      "priority": 1,
+      "role": "operations manager"
+    },
+    "job_descriptions": {
+      "home": "people",
+      "unit": "job description",
+      "basis": "task",
+      "hours": {
+        "low": 0.5,
+        "mid": 1,
+        "high": 2
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "jds",
+      "priority": 1,
+      "role": "recruiter"
+    },
+    "candidates_screened": {
+      "home": "people",
+      "unit": "candidate screened",
+      "basis": "task",
+      "hours": {
+        "low": 0.05,
+        "mid": 0.1,
+        "high": 0.25
+      },
+      "source": [
+        "eeh.assumption",
+        "people.resume_screen_seconds"
+      ],
+      "group": "candidates",
+      "priority": 1,
+      "role": "recruiter"
+    },
+    "onboarding_docs": {
+      "home": "people",
+      "unit": "onboarding or policy doc",
+      "basis": "task",
+      "hours": {
+        "low": 1,
+        "mid": 2,
+        "high": 4
+      },
+      "source": [
+        "eeh.assumption"
+      ],
+      "group": "onboarding",
+      "priority": 1,
+      "role": "people ops"
+    }
+  }
+}

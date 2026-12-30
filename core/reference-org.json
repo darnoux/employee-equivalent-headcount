@@ -1,0 +1,240 @@
+{
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com"
+  },
+  "reference_version": "1.0.0",
+  "about": "The reference org behind the empty desks finder. 25 roles across five departments. Each role lists the artifact keys that prove someone or something does the work. A role with no signal shows up as an empty desk. Gaps are hypotheses from local data only.",
+  "thresholds": {
+    "thin_below_share": 0.25,
+    "note": "A role counts as thin when its current monthly volume is under this share of the assumed volume. Opinion, editable in a later version."
+  },
+  "tool_only_keys": {
+    "prospects_researched": "a prospecting tool such as Apollo, Clay or HeyReach",
+    "tickets_resolved": "a helpdesk such as Zendesk, Intercom or Front",
+    "candidates_screened": "an applicant tracking system such as Greenhouse, Lever or Ashby"
+  },
+  "relevance_weights": {
+    "core": 3,
+    "useful": 1.5,
+    "optional": 0.3
+  },
+  "archetypes": {
+    "solo_builder": {
+      "label": "Solo builder",
+      "mix": { "product_eng": 0.4, "marketing": 0.3, "sales": 0.15, "ops_finance": 0.15, "people": 0 },
+      "mix_basis": "opinion",
+      "mix_note": "Our opinion. One person shipping a product and selling it. No published source gives a function mix for one person companies.",
+      "relevance": {
+        "software_engineer": "core", "qa_engineer": "useful", "maintenance_engineer": "useful", "data_engineer": "useful",
+        "content_writer": "core", "seo_specialist": "useful", "web_designer": "core", "social_media_manager": "core", "newsletter_editor": "core", "designer": "useful", "video_editor": "useful",
+        "sdr": "core", "lead_researcher": "useful", "sales_ops": "useful", "account_executive": "useful", "presentation_designer": "useful",
+        "support_agent": "useful", "analyst": "useful", "ops_engineer": "core", "bookkeeper": "core", "research_analyst": "useful", "operations_manager": "useful",
+        "recruiter": "optional", "candidate_screener": "optional", "people_ops": "optional"
+      }
+    },
+    "agency": {
+      "label": "Agency or consultancy",
+      "mix": { "product_eng": 0.15, "marketing": 0.2, "sales": 0.25, "ops_finance": 0.35, "people": 0.05 },
+      "mix_basis": "opinion",
+      "mix_note": "Our opinion. Client delivery sits in Ops and Finance, winning work sits in Sales. Checked against one consulting practice.",
+      "relevance": {
+        "software_engineer": "useful", "qa_engineer": "optional", "maintenance_engineer": "optional", "data_engineer": "useful",
+        "content_writer": "core", "seo_specialist": "useful", "web_designer": "useful", "social_media_manager": "core", "newsletter_editor": "core", "designer": "useful", "video_editor": "useful",
+        "sdr": "core", "lead_researcher": "core", "sales_ops": "core", "account_executive": "core", "presentation_designer": "core",
+        "support_agent": "optional", "analyst": "core", "ops_engineer": "useful", "bookkeeper": "core", "research_analyst": "core", "operations_manager": "core",
+        "recruiter": "useful", "candidate_screener": "useful", "people_ops": "useful"
+      }
+    },
+    "saas_startup": {
+      "label": "SaaS startup",
+      "mix": { "product_eng": 0.45, "marketing": 0.15, "sales": 0.2, "ops_finance": 0.12, "people": 0.08 },
+      "mix_basis": "opinion",
+      "mix_note": "Our opinion, in line with the common pattern of early SaaS teams where engineering is close to half the company. Swapped for the leaderboard median per bracket once 30 entries exist.",
+      "relevance": {
+        "software_engineer": "core", "qa_engineer": "core", "maintenance_engineer": "core", "data_engineer": "useful",
+        "content_writer": "core", "seo_specialist": "useful", "web_designer": "useful", "social_media_manager": "useful", "newsletter_editor": "useful", "designer": "useful", "video_editor": "optional",
+        "sdr": "core", "lead_researcher": "useful", "sales_ops": "core", "account_executive": "core", "presentation_designer": "useful",
+        "support_agent": "core", "analyst": "core", "ops_engineer": "useful", "bookkeeper": "useful", "research_analyst": "optional", "operations_manager": "useful",
+        "recruiter": "useful", "candidate_screener": "useful", "people_ops": "useful"
+      }
+    }
+  },
+  "roles": [
+    {
+      "id": "software_engineer", "title": "Software engineer", "department": "product_eng",
+      "proves": ["code_lines_surviving", "prs_merged", "commits"], "counter": "code_lines_surviving",
+      "assumed_volume": { "per_month": 2000, "unit": "surviving lines" },
+      "suggestion": { "name": "feature-builder", "kind": "agent", "does": "Takes a written spec and ships the code with tests in a branch you review.", "inputs": ["a spec or issue", "repo access", "your test command"] }
+    },
+    {
+      "id": "qa_engineer", "title": "QA engineer", "department": "product_eng",
+      "proves": ["tests_written"], "counter": "tests_written",
+      "assumed_volume": { "per_month": 60, "unit": "test cases" },
+      "suggestion": { "name": "test-writer", "kind": "skill", "does": "Reads a changed file and writes the missing test cases for it.", "inputs": ["the diff", "your test framework"] }
+    },
+    {
+      "id": "maintenance_engineer", "title": "Maintenance engineer", "department": "product_eng",
+      "proves": ["bugs_fixed"], "counter": "bugs_fixed",
+      "assumed_volume": { "per_month": 10, "unit": "bugs" },
+      "suggestion": { "name": "bug-fixer", "kind": "agent", "does": "Picks an open bug, reproduces it and proposes a fix with a regression test.", "inputs": ["the issue tracker", "repo access", "a way to run the app"] }
+    },
+    {
+      "id": "data_engineer", "title": "Data engineer", "department": "product_eng",
+      "proves": ["data_queries"], "counter": "data_queries",
+      "assumed_volume": { "per_month": 40, "unit": "queries or migrations" },
+      "suggestion": { "name": "data-query", "kind": "skill", "does": "Turns a plain question into a checked SQL query or migration against your schema.", "inputs": ["read access to the database", "the schema"] }
+    },
+    {
+      "id": "content_writer", "title": "Content writer", "department": "marketing",
+      "proves": ["articles"], "counter": "articles",
+      "assumed_volume": { "per_month": 4, "unit": "long-form articles" },
+      "suggestion": { "name": "article-writer", "kind": "skill", "does": "Drafts a long article in your voice from a topic and your notes.", "inputs": ["topic list", "voice examples", "where it gets published"] }
+    },
+    {
+      "id": "seo_specialist", "title": "SEO specialist", "department": "marketing",
+      "proves": ["programmatic_pages"], "counter": "programmatic_pages",
+      "assumed_volume": { "per_month": 200, "unit": "template pages", "templates": 2 },
+      "suggestion": { "name": "programmatic-pages", "kind": "agent", "does": "Builds page templates from a keyword list and fills them with real data.", "inputs": ["keyword list", "a data source", "your site repo"] }
+    },
+    {
+      "id": "web_designer", "title": "Web designer", "department": "marketing",
+      "proves": ["pages_published"], "counter": "pages_published",
+      "assumed_volume": { "per_month": 2, "unit": "hand-built pages" },
+      "suggestion": { "name": "landing-page-builder", "kind": "skill", "does": "Builds a landing page in your house style from a one paragraph brief.", "inputs": ["brief", "brand colours and fonts", "hosting target"] }
+    },
+    {
+      "id": "social_media_manager", "title": "Social media manager", "department": "marketing",
+      "proves": ["posts"], "counter": "posts",
+      "assumed_volume": { "per_month": 8, "unit": "social posts" },
+      "suggestion": { "name": "post-drafter", "kind": "skill", "does": "Turns what you shipped this week into post drafts you approve before anything goes out.", "inputs": ["what you shipped", "voice examples", "the channel"] }
+    },
+    {
+      "id": "newsletter_editor", "title": "Newsletter editor", "department": "marketing",
+      "proves": ["newsletters"], "counter": "newsletters",
+      "assumed_volume": { "per_month": 4, "unit": "newsletter issues" },
+      "suggestion": { "name": "newsletter-drafter", "kind": "skill", "does": "Collects the week's work and drafts one issue in your newsletter tool, unsent.", "inputs": ["newsletter tool access", "past issues as examples"] }
+    },
+    {
+      "id": "designer", "title": "Designer", "department": "marketing",
+      "proves": ["designs"], "counter": "designs",
+      "assumed_volume": { "per_month": 12, "unit": "designed visuals" },
+      "suggestion": { "name": "visual-maker", "kind": "skill", "does": "Makes post visuals and charts from a brief in your brand kit.", "inputs": ["brand kit", "the data or message"] }
+    },
+    {
+      "id": "video_editor", "title": "Video editor", "department": "marketing",
+      "proves": ["videos"], "counter": "videos",
+      "assumed_volume": { "per_month": 4, "unit": "short videos" },
+      "suggestion": { "name": "clip-cutter", "kind": "agent", "does": "Cuts short clips with captions from a long recording.", "inputs": ["source recordings", "caption style"] }
+    },
+    {
+      "id": "sdr", "title": "Sales development rep", "department": "sales",
+      "proves": ["emails_sent"], "counter": "emails_sent",
+      "assumed_volume": { "per_month": 400, "unit": "personalised emails" },
+      "suggestion": { "name": "outreach-drafter", "kind": "agent", "does": "Writes one personalised first email per researched account and stages it for your approval.", "inputs": ["account list", "your offer in two lines", "email tool access"] }
+    },
+    {
+      "id": "lead_researcher", "title": "Lead researcher", "department": "sales",
+      "proves": ["prospects_researched"], "counter": "prospects_researched",
+      "assumed_volume": { "per_month": 200, "unit": "accounts researched" },
+      "suggestion": { "name": "account-researcher", "kind": "agent", "does": "Researches each target account and writes a short brief with a reason to reach out now.", "inputs": ["ideal customer profile", "a company list"] }
+    },
+    {
+      "id": "sales_ops", "title": "Sales ops", "department": "sales",
+      "proves": ["crm_updates"], "counter": "crm_updates",
+      "assumed_volume": { "per_month": 300, "unit": "CRM record writes" },
+      "suggestion": { "name": "crm-keeper", "kind": "agent", "does": "Logs calls, emails and stage changes into your CRM every day.", "inputs": ["CRM access", "inbox or call notes"] }
+    },
+    {
+      "id": "account_executive", "title": "Account executive", "department": "sales",
+      "proves": ["proposals"], "counter": "proposals",
+      "assumed_volume": { "per_month": 4, "unit": "proposals" },
+      "suggestion": { "name": "proposal-writer", "kind": "skill", "does": "Turns call notes into a priced proposal in your template.", "inputs": ["call notes", "pricing", "proposal template"] }
+    },
+    {
+      "id": "presentation_designer", "title": "Presentation designer", "department": "sales",
+      "proves": ["decks"], "counter": "decks",
+      "assumed_volume": { "per_month": 4, "unit": "slide decks" },
+      "suggestion": { "name": "deck-builder", "kind": "skill", "does": "Builds a client deck from an outline in your slide style.", "inputs": ["outline", "slide template", "the numbers to show"] }
+    },
+    {
+      "id": "support_agent", "title": "Support agent", "department": "ops_finance",
+      "proves": ["tickets_resolved"], "counter": "tickets_resolved",
+      "assumed_volume": { "per_month": 100, "unit": "support tickets" },
+      "suggestion": { "name": "support-replier", "kind": "agent", "does": "Answers support tickets from your docs and passes the hard ones to you.", "inputs": ["helpdesk access", "product docs"] }
+    },
+    {
+      "id": "analyst", "title": "Analyst", "department": "ops_finance",
+      "proves": ["dashboards"], "counter": "dashboards",
+      "assumed_volume": { "per_month": 4, "unit": "reports or dashboards" },
+      "suggestion": { "name": "weekly-report", "kind": "skill", "does": "Pulls your numbers every week and writes a one page report with a chart.", "inputs": ["read access to analytics and billing", "the metrics you care about"] }
+    },
+    {
+      "id": "ops_engineer", "title": "Ops engineer", "department": "ops_finance",
+      "proves": ["automations"], "counter": "automations",
+      "assumed_volume": { "per_month": 4, "unit": "scheduled automations" },
+      "suggestion": { "name": "routine-runner", "kind": "skill", "does": "Turns a task you repeat every week into a scheduled job with a log.", "inputs": ["the task written as steps", "a scheduler"] }
+    },
+    {
+      "id": "bookkeeper", "title": "Bookkeeper", "department": "ops_finance",
+      "proves": ["invoices"], "counter": "invoices",
+      "assumed_volume": { "per_month": 10, "unit": "invoices" },
+      "suggestion": { "name": "invoice-drafter", "kind": "skill", "does": "Drafts invoices from signed work and flags the unpaid ones.", "inputs": ["billing tool access", "client list with terms"] }
+    },
+    {
+      "id": "research_analyst", "title": "Research analyst", "department": "ops_finance",
+      "proves": ["research_reports"], "counter": "research_reports",
+      "assumed_volume": { "per_month": 4, "unit": "research briefs" },
+      "suggestion": { "name": "research-brief", "kind": "agent", "does": "Researches one question across sources and returns a cited brief.", "inputs": ["the question", "sources you trust"] }
+    },
+    {
+      "id": "operations_manager", "title": "Operations manager", "department": "ops_finance",
+      "proves": ["documents"], "counter": "documents",
+      "assumed_volume": { "per_month": 20, "unit": "written documents" },
+      "suggestion": { "name": "sop-writer", "kind": "skill", "does": "Writes the process doc for anything you did twice.", "inputs": ["a recording or notes of the task"] }
+    },
+    {
+      "id": "recruiter", "title": "Recruiter", "department": "people",
+      "proves": ["job_descriptions"], "counter": "job_descriptions",
+      "assumed_volume": { "per_month": 2, "unit": "job descriptions" },
+      "suggestion": { "name": "role-writer", "kind": "skill", "does": "Writes a job description and scorecard from a short role brief.", "inputs": ["role brief", "salary band", "team context"] }
+    },
+    {
+      "id": "candidate_screener", "title": "Candidate screener", "department": "people",
+      "proves": ["candidates_screened"], "counter": "candidates_screened",
+      "assumed_volume": { "per_month": 100, "unit": "candidates screened" },
+      "suggestion": { "name": "cv-screener", "kind": "agent", "does": "Scores each application against the scorecard and shortlists for you to review.", "inputs": ["scorecard", "applications export"] }
+    },
+    {
+      "id": "people_ops", "title": "People ops", "department": "people",
+      "proves": ["onboarding_docs"], "counter": "onboarding_docs",
+      "assumed_volume": { "per_month": 2, "unit": "onboarding or policy docs" },
+      "suggestion": { "name": "onboarding-kit", "kind": "skill", "does": "Builds the first week plan and policy pages for a new teammate or contractor.", "inputs": ["tools list", "how you work", "the role"] }
+    }
+  ],
+  "copy": {
+    "figure": "FIGURE 4",
+    "section_title": "Empty desks",
+    "section_lead": "Roles a company like yours usually fills, where we saw no signal in your data. Each one is a guess. Mark it if a human already does it.",
+    "no_signal": "No {title} work found in the {days} days scanned.",
+    "thin": "We saw {count} {unit} in {days} days, about {rate} a month. That is under a quarter of the {assumed} a month we assumed.",
+    "covered": "Covered by {count} {unit} in {days} days.",
+    "not_visible": "The scanner only sees {title} work through {tools}. We saw none in {days} days.",
+    "not_visible_title": "Not visible to the scanner",
+    "not_visible_lead": "These roles only show up when an agent works through a named tool. The scanner found none of those tools in your logs, so it cannot tell if the desk is empty. They stay out of the top 3 and the uplift.",
+    "uplift": "At {assumed} {unit} a month this desk adds about {mid} employee equivalents, range {band}. It reaches EEH only where agent time is scanned in that department.",
+    "uplift_note": "Output view only. Your EEH blends output with agent time so the real change is usually smaller.",
+    "build_next": "Build this next",
+    "mark_human": "A human does this",
+    "mark_not_needed": "Not needed",
+    "mark_reset": "Undo",
+    "volume_label": "Assumed volume a month",
+    "archetype_label": "Compare me to",
+    "mix_label": "The reference mix is our opinion. No survey backs it.",
+    "top3_title": "My top 3 empty desks",
+    "top3_none": "No empty desks found for this company type.",
+    "hand_note": "build this next",
+    "missing_employees": "missing employees"
+  }
+}

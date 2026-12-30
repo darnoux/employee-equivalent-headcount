@@ -1,0 +1,425 @@
+{
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com"
+  },
+  "register_version": "1.1.0",
+  "retrieved": "2026-12-19",
+  "confidence_scale": {
+    "high": "peer reviewed, official statistics or large sample",
+    "med": "large practitioner benchmark or survey",
+    "low": "folk figure or secondary citation",
+    "illustrative": "single vendor source or EEH assumption"
+  },
+  "claims": [
+    {
+      "id": "hours.oecd_avg",
+      "definition": "Average annual hours actually worked per worker, OECD average",
+      "value": {
+        "low": 1736,
+        "mid": 1736,
+        "high": 1744
+      },
+      "unit": "hours/year",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0/all?startPeriod=2022",
+      "retrieved": "2026-12-19",
+      "period": "2025",
+      "geography": "OECD",
+      "sample": "OECD national accounts and labour force surveys, total employment",
+      "confidence": "high",
+      "note": "Default FTE year for EEH."
+    },
+    {
+      "id": "hours.oecd_by_country",
+      "definition": "Average annual hours actually worked per worker, by country",
+      "value": {
+        "low": 1332,
+        "mid": 1736,
+        "high": 2263
+      },
+      "unit": "hours/year",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0/all?startPeriod=2022",
+      "retrieved": "2026-12-19",
+      "period": "2024-2025",
+      "geography": "44 OECD and partner countries",
+      "sample": "OECD DSD_HW@DF_AVG_ANN_HRS_WKD",
+      "confidence": "high",
+      "note": "Per-country values sit in params.fte_hours_by_country."
+    },
+    {
+      "id": "work.productive_share_spi",
+      "definition": "Share of a full-time working year spent on billable task work, professional services firms",
+      "value": {
+        "low": 0.78,
+        "mid": 0.8,
+        "high": 0.86
+      },
+      "unit": "share of hours actually worked",
+      "source_url": "https://spiresearch.com/the-truth-about-billable-utilization/",
+      "retrieved": "2026-12-20",
+      "period": "2025",
+      "geography": "Global, mostly North America and Europe",
+      "sample": "SPI Research 2026 Professional Services Maturity Benchmark, 509 firms",
+      "confidence": "med",
+      "note": "SPI reports average billable utilization of 67.6 percent in 2025 and a target of 75 percent of a 2,000 hour year (1,500 billable hours). Against the 1,736 hours a year actually worked (OECD), 1,352 billable hours is 78 percent and 1,500 is 86 percent. EEH uses 0.80, between the two."
+    },
+    {
+      "id": "hours.us_day",
+      "definition": "Hours worked per workday, US full-time employed",
+      "value": {
+        "low": 7.9,
+        "mid": 8.1,
+        "high": 8.4
+      },
+      "unit": "hours/day",
+      "source_url": "https://www.bls.gov/news.release/atus.nr0.htm",
+      "retrieved": "2026-12-19",
+      "period": "2024",
+      "geography": "USA",
+      "sample": "American Time Use Survey",
+      "confidence": "high",
+      "note": "Used to turn per-day output rates into hours per unit."
+    },
+    {
+      "id": "eng.loc_per_day",
+      "definition": "Shipped lines of code per developer per day",
+      "value": {
+        "low": 10,
+        "mid": 40,
+        "high": 100
+      },
+      "unit": "lines/day",
+      "source_url": "https://courses.cs.washington.edu/courses/cse403/13sp/lectures/25-scheduling.pdf",
+      "retrieved": "2026-12-19",
+      "period": "1975-2013 folk and lecture figures",
+      "geography": "global",
+      "sample": "none (folk figure, Brooks attribution weak)",
+      "confidence": "low",
+      "note": "High end from UW CSE403. Mid cross-checked with Capers Jones and LinearB below."
+    },
+    {
+      "id": "eng.loc_per_month_jones",
+      "definition": "Lines of code per developer per month (Capers Jones, as cited)",
+      "value": {
+        "low": 325,
+        "mid": 540,
+        "high": 750
+      },
+      "unit": "lines/month",
+      "source_url": "https://dzone.com/articles/programmer-productivity",
+      "retrieved": "2026-12-19",
+      "period": "undated",
+      "geography": "global",
+      "sample": "secondary citation",
+      "confidence": "low",
+      "note": "Equals about 15 to 35 lines per working day."
+    },
+    {
+      "id": "eng.prs_per_week",
+      "definition": "Pull requests merged per developer per week",
+      "value": {
+        "low": 0.66,
+        "mid": 1.6,
+        "high": 2
+      },
+      "unit": "PRs/week",
+      "source_url": "https://linearb.io/resources/engineering-benchmarks-study/",
+      "retrieved": "2026-12-19",
+      "period": "2026",
+      "geography": "global",
+      "sample": "8.1M PRs, 4,800 teams",
+      "confidence": "med",
+      "note": "Tier bands, no published median. Mid = middle of the Good band."
+    },
+    {
+      "id": "eng.commits_per_year",
+      "definition": "Commits per developer per year (median, developers with 1+ commit per workday)",
+      "value": {
+        "low": 417,
+        "mid": 417,
+        "high": 673
+      },
+      "unit": "commits/year",
+      "source_url": "https://www.gitclear.com/research_studies",
+      "retrieved": "2026-12-19",
+      "period": "Q3 2024",
+      "geography": "global",
+      "sample": "878,592 developer-years",
+      "confidence": "med",
+      "note": "673 is a secondary summary with a different filter."
+    },
+    {
+      "id": "mkt.blog_post_hours",
+      "definition": "Writing time for one blog post (blogger survey)",
+      "value": {
+        "low": 3.5,
+        "mid": 3.8,
+        "high": 4.17
+      },
+      "unit": "hours/post",
+      "source_url": "https://www.marketingprofs.com/charts/2022/48014/the-state-of-blogging-in-2022-post-length-and-writing-trends",
+      "retrieved": "2026-12-19",
+      "period": "2018-2024",
+      "geography": "mostly US",
+      "sample": "Orbit Media survey, n about 1,000 a year",
+      "confidence": "med",
+      "note": "Writing only, excludes research, SEO and publishing."
+    },
+    {
+      "id": "mkt.seo_post_hours",
+      "definition": "Full production time for one 1,500 word SEO article",
+      "value": {
+        "low": 4,
+        "mid": 6,
+        "high": 10
+      },
+      "unit": "hours/article",
+      "source_url": "https://resources.averi.ai/benchmarks/time-to-publish-benchmarks",
+      "retrieved": "2026-12-19",
+      "period": "2025-2026",
+      "geography": "not stated",
+      "sample": "vendor benchmark",
+      "confidence": "illustrative",
+      "note": "Single vendor source."
+    },
+    {
+      "id": "mkt.landing_page_hours",
+      "definition": "Production time for one designed landing page",
+      "value": {
+        "low": 10,
+        "mid": 15,
+        "high": 20
+      },
+      "unit": "hours/page",
+      "source_url": "https://www.manypixels.co/blog/graphic-design/process",
+      "retrieved": "2026-12-19",
+      "period": "undated",
+      "geography": "not stated",
+      "sample": "vendor estimate",
+      "confidence": "illustrative",
+      "note": "Single vendor source."
+    },
+    {
+      "id": "sales.sdr_emails_day",
+      "definition": "Emails sent per SDR per day (median)",
+      "value": {
+        "low": 28,
+        "mid": 41,
+        "high": 56
+      },
+      "unit": "emails/day",
+      "source_url": "https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group",
+      "retrieved": "2026-12-19",
+      "period": "2025",
+      "geography": "mostly US B2B",
+      "sample": "Bridge Group SDR survey",
+      "confidence": "med",
+      "note": ""
+    },
+    {
+      "id": "sales.prospect_research_minutes",
+      "definition": "Research time per prospect or account",
+      "value": {
+        "low": 3,
+        "mid": 10,
+        "high": 25
+      },
+      "unit": "minutes/prospect",
+      "source_url": "https://lavender.ai/blog/building-your-own-sales-email-benchmarks",
+      "retrieved": "2026-12-19",
+      "period": "undated",
+      "geography": "not stated",
+      "sample": "vendor guidance",
+      "confidence": "illustrative",
+      "note": "Single vendor source."
+    },
+    {
+      "id": "ops.tickets_per_day",
+      "definition": "Support tickets resolved per agent per day",
+      "value": {
+        "low": 13,
+        "mid": 20,
+        "high": 25
+      },
+      "unit": "tickets/day",
+      "source_url": "https://www.thinkhdi.com/library/supportworld/2019/metric-of-month-ticket-handle-time",
+      "retrieved": "2026-12-19",
+      "period": "2019",
+      "geography": "global",
+      "sample": "HDI practitioner benchmark",
+      "confidence": "med",
+      "note": ""
+    },
+    {
+      "id": "people.resume_screen_seconds",
+      "definition": "Initial resume screen time (eye tracking)",
+      "value": {
+        "low": 6,
+        "mid": 7.4,
+        "high": 7.4
+      },
+      "unit": "seconds/resume",
+      "source_url": "https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-sec/526453/",
+      "retrieved": "2026-12-19",
+      "period": "2018",
+      "geography": "US",
+      "sample": "Ladders eye-tracking study, 30 recruiters",
+      "confidence": "low",
+      "note": "First glance only, a real screen takes longer. Used as a floor sanity check."
+    },
+    {
+      "id": "people.reqs_per_recruiter",
+      "definition": "Open requisitions per recruiter",
+      "value": {
+        "low": 15,
+        "mid": 20,
+        "high": 60
+      },
+      "unit": "requisitions",
+      "source_url": "https://www.shrm.org/topics-tools/research/2025-recruiting-benchmarking",
+      "retrieved": "2026-12-19",
+      "period": "2025",
+      "geography": "US",
+      "sample": "SHRM benchmarking",
+      "confidence": "med",
+      "note": "Context only."
+    },
+    {
+      "id": "ai.time_saved_claude",
+      "definition": "Task time saved per Claude conversation (model estimated)",
+      "value": {
+        "low": 50,
+        "mid": 80,
+        "high": 95
+      },
+      "unit": "percent of human task time",
+      "source_url": "https://www.anthropic.com/research/estimating-productivity-gains",
+      "retrieved": "2026-12-19",
+      "period": "2025-11-25",
+      "geography": "global Claude.ai users",
+      "sample": "100,000 sampled conversations, model-estimated",
+      "confidence": "illustrative",
+      "note": "Single vendor source, model-estimated, so the speedup mid of 5 is a vendor estimate. 80 percent saved means a human alone takes 5x as long. In the founder example the capped Product and Engineering blend counts one agent active hour as about 7.8 human hours (5 x 0.7 survival x 2.24 cap). See ai.metr_rct_2025 for evidence the other way."
+    },
+    {
+      "id": "ai.task_hours_claude",
+      "definition": "Average human task length per Claude conversation",
+      "value": {
+        "low": 0.5,
+        "mid": 1.4,
+        "high": 2
+      },
+      "unit": "hours/task",
+      "source_url": "https://www.anthropic.com/research/estimating-productivity-gains",
+      "retrieved": "2026-12-19",
+      "period": "2025-11-25",
+      "geography": "global Claude.ai users",
+      "sample": "model-estimated",
+      "confidence": "illustrative",
+      "note": "Context only."
+    },
+    {
+      "id": "ai.rct_writing",
+      "definition": "Writing task time reduction with ChatGPT (randomised trial)",
+      "value": {
+        "low": 40,
+        "mid": 40,
+        "high": 40
+      },
+      "unit": "percent time saved",
+      "source_url": "https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1_0.pdf",
+      "retrieved": "2026-12-19",
+      "period": "2023",
+      "geography": "US",
+      "sample": "453 professionals, RCT (Science 381:187-192)",
+      "confidence": "high",
+      "note": "Human plus AI against human alone, about 1.7x."
+    },
+    {
+      "id": "ai.rct_copilot",
+      "definition": "Coding task speed with GitHub Copilot (randomised trial)",
+      "value": {
+        "low": 55.8,
+        "mid": 55.8,
+        "high": 55.8
+      },
+      "unit": "percent faster",
+      "source_url": "https://arxiv.org/abs/2302.06590",
+      "retrieved": "2026-12-19",
+      "period": "2023",
+      "geography": "global freelancers",
+      "sample": "95 developers, RCT",
+      "confidence": "med",
+      "note": "About 2.3x."
+    },
+    {
+      "id": "ai.metr_rct_2025",
+      "definition": "Change in task completion time for experienced open-source developers allowed AI tools (randomised trial)",
+      "value": {
+        "low": 19,
+        "mid": 19,
+        "high": 19
+      },
+      "unit": "percent slower",
+      "source_url": "https://arxiv.org/abs/2507.09089",
+      "retrieved": "2026-12-19",
+      "period": "early 2025",
+      "geography": "global open-source maintainers",
+      "sample": "16 developers, 246 tasks on their own repositories, RCT (METR)",
+      "confidence": "med",
+      "note": "Evidence against the speedup band. Allowing AI tools increased completion time by 19 percent. EEH speedup starts at 2, so a profile like this would be overstated. Context only, not used in compute."
+    },
+    {
+      "id": "ai.support_uplift",
+      "definition": "Customer support resolutions per hour uplift with AI (field study)",
+      "value": {
+        "low": 14,
+        "mid": 15,
+        "high": 34
+      },
+      "unit": "percent more per hour",
+      "source_url": "https://www.nber.org/papers/w31161",
+      "retrieved": "2026-12-19",
+      "period": "2023-2025",
+      "geography": "one Fortune 500 firm",
+      "sample": "5,179 agents",
+      "confidence": "high",
+      "note": "Context only."
+    },
+    {
+      "id": "ai.fed_hours_saved",
+      "definition": "Work hours saved by generative AI users (self-reported)",
+      "value": {
+        "low": 1.4,
+        "mid": 5.4,
+        "high": 5.4
+      },
+      "unit": "percent of work hours",
+      "source_url": "https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity",
+      "retrieved": "2026-12-19",
+      "period": "Nov 2024 survey",
+      "geography": "USA",
+      "sample": "Real-Time Population Survey",
+      "confidence": "high",
+      "note": "Used by the country map, not by the personal calculator."
+    },
+    {
+      "id": "eeh.assumption",
+      "definition": "EEH working assumption, no public benchmark found",
+      "value": {
+        "low": null,
+        "mid": null,
+        "high": null
+      },
+      "unit": "varies",
+      "source_url": "https://github.com/darnoux/employee-equivalent-headcount/blob/main/docs/METHOD.md#assumptions",
+      "retrieved": "2026-12-19",
+      "period": "2026-12-19",
+      "geography": "n/a",
+      "sample": "none",
+      "confidence": "illustrative",
+      "note": "Every value tagged with this id is a stated assumption. Edit params.json to test your own."
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "about": "GenAI Circle recommendations for raising EEH, research input for web/data/recs.json. 35 items pulled in December 2026 from GenAI Circle playbooks, toolkit skills, recipes, the tools channel, the MCP list and the 17 Dec 2026 session. Tool names and practices only. Member names, client names and local file paths were removed before this copy.",
+  "recs": [
+    {
+      "id": "codex-second-reader",
+      "department": "product_eng",
+      "name": "Claude Code plus Codex as a pair",
+      "what": "Claude plans and reviews, Codex builds or checks the same work. Each catches the other's mistakes and covers when one provider is down.",
+      "role_keys": [
+        "software_engineer",
+        "maintenance_engineer",
+        "qa_engineer"
+      ],
+      "raises_input": "sources.codex.used",
+      "effort": "hours",
+      "traction": "playbook draft plus 2 skills plus repeated chat mentions",
+      "why_it_raises_eeh": "A second agent source adds measured active hours and more merged PRs survive review, so prs_merged and code_lines_surviving go up."
+    },
+    {
+      "id": "parallel-checkouts",
+      "department": "product_eng",
+      "name": "Parallel git checkouts (swarm lab)",
+      "what": "Clone the repo into 3 to 5 checkouts or worktrees and run one agent per checkout on separate features or experiments.",
+      "role_keys": [
+        "software_engineer",
+        "qa_engineer"
+      ],
+      "raises_input": "agents.peak_parallel",
+      "effort": "hours",
+      "traction": "playbook pattern plus workflow plus Expert playbook 'Ship 5-10 Features Simultaneously'",
+      "why_it_raises_eeh": "More agents working at the same time lifts peak_parallel and the number of PRs merged per week."
+    },
+    {
+      "id": "tmux-agent-teams",
+      "department": "product_eng",
+      "name": "tmux agent teams",
+      "what": "Split one terminal into panes, one agent per pane, with saved layouts so a team of agents restarts in seconds.",
+      "role_keys": [
+        "software_engineer",
+        "operations_manager"
+      ],
+      "raises_input": "agents.peak_parallel",
+      "effort": "minutes",
+      "traction": "playbook section plus workflow plus tools channel",
+      "why_it_raises_eeh": "Running several sessions side by side raises peak_parallel and sessions."
+    },
+    {
+      "id": "headless-routines",
+      "department": "ops_finance",
+      "name": "Headless claude -p on a schedule (launchd or cron)",
+      "what": "Run a skill unattended at a set time, such as a 7am morning briefing or call notes turned into docs.",
+      "role_keys": [
+        "ops_engineer",
+        "research_analyst",
+        "operations_manager"
+      ],
+      "raises_input": "artifacts.automations",
+      "effort": "minutes to hours",
+      "traction": "playbook pattern plus 2 workflows plus a skill, top community theme Mar 2026",
+      "why_it_raises_eeh": "Agents keep working while you sleep, which adds active hours and counts as automations."
+    },
+    {
+      "id": "full-loop",
+      "department": "product_eng",
+      "name": "Plan, build, verify loop with fresh workers",
+      "what": "A senior model plans, a second model checks the plan, fresh sub-agents build, both readers verify.",
+      "role_keys": [
+        "software_engineer",
+        "qa_engineer",
+        "operations_manager"
+      ],
+      "raises_input": "agents.subagent_runs",
+      "effort": "hours",
+      "traction": "toolkit skill plus talk content",
+      "why_it_raises_eeh": "Each step is a separate sub-agent run. Verified work has a higher survival share."
+    },
+    {
+      "id": "superpowers",
+      "department": "product_eng",
+      "name": "Superpowers skill pack",
+      "what": "Open source skills for planning, test driven development, debugging and git worktrees inside Claude Code or Codex.",
+      "role_keys": [
+        "qa_engineer",
+        "software_engineer",
+        "maintenance_engineer"
+      ],
+      "raises_input": "artifacts.tests_written",
+      "effort": "minutes",
+      "traction": "MCP master list, curated tools, toolkit README",
+      "why_it_raises_eeh": "Test first workflows write test cases by default and debugging skills close more bugs."
+    },
+    {
+      "id": "context7",
+      "department": "product_eng",
+      "name": "Context7 MCP",
+      "what": "Pulls current library docs into the agent's context so it stops guessing APIs. Pin the version.",
+      "role_keys": [
+        "software_engineer",
+        "maintenance_engineer"
+      ],
+      "raises_input": "artifacts.code_lines_surviving",
+      "effort": "minutes",
+      "traction": "MCP master list, tools channel, tools gaining traction",
+      "why_it_raises_eeh": "Fewer wrong API calls means more of the written code is kept."
+    },
+    {
+      "id": "model-routing",
+      "department": "product_eng",
+      "name": "Model routing ladder with open models",
+      "what": "A senior model plans and judges, a mid model does the work, cheap open models through one OpenRouter key take mechanical jobs.",
+      "role_keys": [
+        "software_engineer",
+        "data_engineer",
+        "ops_engineer"
+      ],
+      "raises_input": "agents.subagent_runs",
+      "effort": "hours",
+      "traction": "playbook pattern plus 3 skills plus talk",
+      "why_it_raises_eeh": "Cheap mechanical runs let you run many more sub-agents on the same budget."
+    },
+    {
+      "id": "safety-hooks",
+      "department": "product_eng",
+      "name": "Safety hooks and /security-audit",
+      "what": "Hooks that block destructive git commands and edits to secret files, back up files and notify when a long task ends.",
+      "role_keys": [
+        "ops_engineer",
+        "software_engineer"
+      ],
+      "raises_input": "agents.active_hours",
+      "effort": "minutes",
+      "traction": "toolkit hooks plus MCP list security section plus security playbook",
+      "why_it_raises_eeh": "Guardrails make it safe to leave agents running longer without watching them."
+    },
+    {
+      "id": "claude-md-memory-skills",
+      "department": "product_eng",
+      "name": "CLAUDE.md, memory and your own skills",
+      "what": "One instructions file, a memory folder and written skills so every session starts with your context. /create-skill writes new skills from plain English.",
+      "role_keys": [
+        "operations_manager",
+        "content_writer",
+        "software_engineer"
+      ],
+      "raises_input": "departments.*.skills_count",
+      "effort": "hours",
+      "traction": "2 full playbooks plus /init-brain plus /create-skill, community default setup",
+      "why_it_raises_eeh": "Each skill covers a role and repeat work survives more often, which lifts skills_count and survival."
+    },
+    {
+      "id": "supabase-company-os",
+      "department": "product_eng",
+      "name": "Shared Supabase database for every routine",
+      "what": "One central repo plus a Supabase database that outreach, SEO and ads routines all read from and write back to.",
+      "role_keys": [
+        "data_engineer",
+        "analyst"
+      ],
+      "raises_input": "artifacts.data_queries",
+      "effort": "hours to days",
+      "traction": "skill plus several recipes that store results in Supabase",
+      "why_it_raises_eeh": "Every routine writes queries and tables, so data work shows up as artifacts."
+    },
+    {
+      "id": "content-engine",
+      "department": "marketing",
+      "name": "Content Production Engine",
+      "what": "Topic and angle sub-agents feed 5 to 10 writer sub-agents in parallel, with a human gate on angles.",
+      "role_keys": [
+        "content_writer",
+        "newsletter_editor"
+      ],
+      "raises_input": "artifacts.articles",
+      "effort": "2 to 3 hours setup, then 30 to 60 minutes per weekly batch (from the playbook)",
+      "traction": "Expert playbook plus /content-pipeline skill plus member case study",
+      "why_it_raises_eeh": "5 to 10 articles a week from parallel writers lifts articles and subagent_runs."
+    },
+    {
+      "id": "voice-profile",
+      "department": "marketing",
+      "name": "Voice profile and humanize pass",
+      "what": "Extract your voice from 5 to 10 samples, ban giveaway words, set a reading level, then run drafts through /humanize.",
+      "role_keys": [
+        "content_writer",
+        "social_media_manager",
+        "newsletter_editor"
+      ],
+      "raises_input": "artifacts.posts",
+      "effort": "hours",
+      "traction": "full playbook plus 3 skills (extract-voice, humanize, method-act)",
+      "why_it_raises_eeh": "Drafts that sound like you get published instead of rewritten, so more output is kept."
+    },
+    {
+      "id": "pseo-dataforseo",
+      "department": "marketing",
+      "name": "Programmatic SEO with DataForSEO",
+      "what": "Keyword research through the DataForSEO API, then one templated page per keyword with real data.",
+      "role_keys": [
+        "seo_specialist"
+      ],
+      "raises_input": "artifacts.programmatic_pages",
+      "effort": "days",
+      "traction": "2 playbooks plus a recipe plus member results",
+      "why_it_raises_eeh": "Templates count as page equivalents, so new templates add EEH (capped per template)."
+    },
+    {
+      "id": "seo-geo-audit",
+      "department": "marketing",
+      "name": "SEO and GEO audit plus citable pages",
+      "what": "Audit a site for Google and AI citation readiness, then publish citable pages before search volume exists.",
+      "role_keys": [
+        "seo_specialist",
+        "web_designer"
+      ],
+      "raises_input": "artifacts.pages_published",
+      "effort": "hours",
+      "traction": "6 SEO and GEO playbooks plus /seo-audit plus a skill, hot topic all year",
+      "why_it_raises_eeh": "Turns audit findings into shipped pages."
+    },
+    {
+      "id": "linkedin-engine",
+      "department": "marketing",
+      "name": "LinkedIn engine plus a posting API",
+      "what": "Draft a week of posts in one session, then schedule through an API such as getLate.dev.",
+      "role_keys": [
+        "social_media_manager"
+      ],
+      "raises_input": "artifacts.posts",
+      "effort": "hours",
+      "traction": "skill plus 90-day playbook plus tools channel",
+      "why_it_raises_eeh": "A weekly batch raises posts per month."
+    },
+    {
+      "id": "html-design-assets",
+      "department": "marketing",
+      "name": "Design assets in code plus image models",
+      "what": "Build visuals in HTML and CSS from a brand kit, add Nano Banana or Gemini images and Quiver SVGs.",
+      "role_keys": [
+        "designer",
+        "presentation_designer"
+      ],
+      "raises_input": "artifacts.designs",
+      "effort": "hours",
+      "traction": "playbooks (Replace Canva, Nano Banana) plus /design-asset plus tools channel",
+      "why_it_raises_eeh": "Each brief produces several on-brand visuals in minutes."
+    },
+    {
+      "id": "ai-video",
+      "department": "marketing",
+      "name": "AI video plus audio cleanup",
+      "what": "Generate short clips with Seedance or an AI host and clean audio with Auphonic.",
+      "role_keys": [
+        "video_editor"
+      ],
+      "raises_input": "artifacts.videos",
+      "effort": "hours",
+      "traction": "1 playbook plus 2 chat mentions",
+      "why_it_raises_eeh": "Adds short videos a person would otherwise edit by hand."
+    },
+    {
+      "id": "site-prototyping",
+      "department": "marketing",
+      "name": "Website prototyping with Google Stitch or v0",
+      "what": "Generate page designs with Stitch, v0 or Variant and export them into Claude Code.",
+      "role_keys": [
+        "web_designer"
+      ],
+      "raises_input": "artifacts.pages_published",
+      "effort": "hours",
+      "traction": "playbook plus rising theme Mar 2026 plus tools channel",
+      "why_it_raises_eeh": "Hand-built pages ship faster from a generated starting design."
+    },
+    {
+      "id": "replace-clay",
+      "department": "sales",
+      "name": "Lead enrichment in Claude Code",
+      "what": "Enrich a company or lead list with Apify, Firecrawl or the looot MCP instead of a paid enrichment tool.",
+      "role_keys": [
+        "lead_researcher"
+      ],
+      "raises_input": "artifacts.prospects_researched",
+      "effort": "hours",
+      "traction": "2 playbooks plus /lead-enrich plus 2 recipes",
+      "why_it_raises_eeh": "Researched accounts per month go up at very low cost per lead."
+    },
+    {
+      "id": "client-research-stack",
+      "department": "sales",
+      "name": "Client research stack",
+      "what": "5, 15 or 30 minute research briefs on a company from Apify, Firecrawl, Browser MCP and Anysite.",
+      "role_keys": [
+        "lead_researcher",
+        "research_analyst",
+        "account_executive"
+      ],
+      "raises_input": "artifacts.research_reports",
+      "effort": "hours",
+      "traction": "Expert playbook plus /research plus /competitor-intel",
+      "why_it_raises_eeh": "Each brief is a research report. Prospect briefs count as accounts researched."
+    },
+    {
+      "id": "cold-outreach-setup",
+      "department": "sales",
+      "name": "Cold outreach setup that protects your domains",
+      "what": "Separate sending domains, warmup, a sequencer such as Lemlist, Smartlead or Instantly plus one researched first line per account.",
+      "role_keys": [
+        "sdr"
+      ],
+      "raises_input": "artifacts.emails_sent",
+      "effort": "days",
+      "traction": "playbook plus /cold-outreach plus long member thread",
+      "why_it_raises_eeh": "Personalised emails staged by agents lift emails_sent."
+    },
+    {
+      "id": "signal-watch",
+      "department": "sales",
+      "name": "Signal watches",
+      "what": "Weekly watches on hiring posts, competitor news, Meta ads and Google Ads bidders, with one 'why now' line per account.",
+      "role_keys": [
+        "lead_researcher",
+        "sdr",
+        "analyst"
+      ],
+      "raises_input": "artifacts.prospects_researched",
+      "effort": "hours",
+      "traction": "4 recipes plus a skill plus GTM stack playbook draft",
+      "why_it_raises_eeh": "Accounts surface with a reason, which feeds research and outreach volume."
+    },
+    {
+      "id": "meeting-to-crm",
+      "department": "sales",
+      "name": "Meeting notes to CRM and follow-up",
+      "what": "Granola MCP or a transcript feeds /meeting-processor, which writes notes, actions and a follow-up email.",
+      "role_keys": [
+        "sales_ops",
+        "account_executive"
+      ],
+      "raises_input": "artifacts.crm_updates",
+      "effort": "minutes",
+      "traction": "playbook plus skill plus workflow plus MCP list ('works super well')",
+      "why_it_raises_eeh": "Every call produces CRM writes and a follow-up draft without manual entry."
+    },
+    {
+      "id": "branded-decks",
+      "department": "sales",
+      "name": "Branded decks from Claude",
+      "what": "Build decks with PptxGenJS, the Gamma API or the Canva MCP from your brand kit.",
+      "role_keys": [
+        "presentation_designer",
+        "account_executive"
+      ],
+      "raises_input": "artifacts.decks",
+      "effort": "hours",
+      "traction": "playbook plus SaaS purge row plus MCP list plus 3 member workflows",
+      "why_it_raises_eeh": "Decks and proposals come out in your format in minutes."
+    },
+    {
+      "id": "proposal-writer",
+      "department": "sales",
+      "name": "Project proposals with an AI editor",
+      "what": "Write a project proposal from call notes in Cursor or Claude Code.",
+      "role_keys": [
+        "account_executive"
+      ],
+      "raises_input": "artifacts.proposals",
+      "effort": "hours",
+      "traction": "1 playbook only",
+      "why_it_raises_eeh": "Adds proposals sent per month."
+    },
+    {
+      "id": "n8n-mcp",
+      "department": "ops_finance",
+      "name": "n8n plus the n8n MCP",
+      "what": "Self-hosted n8n with an MCP so Claude builds and edits workflows for you.",
+      "role_keys": [
+        "ops_engineer"
+      ],
+      "raises_input": "artifacts.automations",
+      "effort": "hours",
+      "traction": "community favourite in MCP list, SaaS purge row, research stack",
+      "why_it_raises_eeh": "Each workflow built counts as an automation."
+    },
+    {
+      "id": "invoice-docs",
+      "department": "ops_finance",
+      "name": "Invoice and document handling with MCP",
+      "what": "Claude Code reads, files and drafts invoices and documents, with MarkItDown to turn PDFs and Office files into text.",
+      "role_keys": [
+        "bookkeeper",
+        "operations_manager"
+      ],
+      "raises_input": "artifacts.invoices",
+      "effort": "hours",
+      "traction": "1 playbook plus tools channel",
+      "why_it_raises_eeh": "Invoices and documents get drafted by an agent and counted."
+    },
+    {
+      "id": "weekly-reports",
+      "department": "ops_finance",
+      "name": "Weekly tracker reports",
+      "what": "Scheduled routines that store results in Supabase and send a weekly report, such as rank or ad trackers.",
+      "role_keys": [
+        "analyst"
+      ],
+      "raises_input": "artifacts.dashboards",
+      "effort": "hours",
+      "traction": "recipes only, dashboards were requested with no playbook yet (Mar 2026)",
+      "why_it_raises_eeh": "Each recurring report counts as a dashboard."
+    },
+    {
+      "id": "deep-research",
+      "department": "ops_finance",
+      "name": "Deep research and web to markdown tools",
+      "what": "Deep Research style runs plus Firecrawl, Jina Reader, Defuddle or markdown.new to read the web cheaply.",
+      "role_keys": [
+        "research_analyst",
+        "lead_researcher"
+      ],
+      "raises_input": "artifacts.research_reports",
+      "effort": "minutes",
+      "traction": "many tools channel mentions plus MCP list",
+      "why_it_raises_eeh": "Research reports per month go up and token cost per page drops."
+    },
+    {
+      "id": "voice-to-brain",
+      "department": "ops_finance",
+      "name": "Voice notes to second brain",
+      "what": "Dictate with Wispr Flow, SuperWhisper or local Whisper. Notes get transcribed, summarised and filed with action items.",
+      "role_keys": [
+        "operations_manager"
+      ],
+      "raises_input": "agents.sessions",
+      "effort": "hours",
+      "traction": "skill plus tools channel plus member system",
+      "why_it_raises_eeh": "Talking is faster than typing, so you brief more agents per day."
+    },
+    {
+      "id": "agent-task-board",
+      "department": "ops_finance",
+      "name": "Task board for your agents",
+      "what": "Linear MCP with a skill, Vibe Kanban or TaskMaster to hand tasks to agents and track them like a project manager.",
+      "role_keys": [
+        "operations_manager"
+      ],
+      "raises_input": "agents.peak_parallel",
+      "effort": "hours",
+      "traction": "playbook (Vibe Kanban) plus tools channel plus curated tools",
+      "why_it_raises_eeh": "A queue of ready tasks keeps more agents busy at once."
+    },
+    {
+      "id": "slack-brain-bot",
+      "department": "ops_finance",
+      "name": "Slack bot backed by your skills",
+      "what": "Teammates ask an /ask-brain command in Slack and get answers from your skills and docs.",
+      "role_keys": [
+        "support_agent",
+        "people_ops"
+      ],
+      "raises_input": "agents.sessions",
+      "effort": "2 to 4 hours (from the skill)",
+      "traction": "playbook draft plus skill",
+      "why_it_raises_eeh": "Internal questions get answered by an agent, adding sessions outside your own terminal."
+    },
+    {
+      "id": "voice-agents",
+      "department": "ops_finance",
+      "name": "Voice agents for calls",
+      "what": "ElevenLabs with Twilio or Retell for inbound and follow-up calls.",
+      "role_keys": [
+        "support_agent",
+        "sdr"
+      ],
+      "raises_input": "artifacts.tickets_resolved",
+      "effort": "days",
+      "traction": "new theme Mar 2026, no playbook yet",
+      "why_it_raises_eeh": "Calls handled by an agent count as resolved tickets."
+    },
+    {
+      "id": "remote-access",
+      "department": "ops_finance",
+      "name": "Reach your agents from your phone",
+      "what": "Tailscale with Termius, a Telegram bot or Remote Control to check and steer agents away from your desk.",
+      "role_keys": [
+        "operations_manager",
+        "ops_engineer"
+      ],
+      "raises_input": "agents.active_hours",
+      "effort": "hours",
+      "traction": "recurring request plus 17 Dec 2026 session clinic",
+      "why_it_raises_eeh": "Agents get unblocked from anywhere, so idle gaps shrink."
+    }
+  ]
+}

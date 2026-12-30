@@ -1,0 +1,94 @@
+# EEH leaderboard ingest. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+# Security: issue and comment text reach the script only through env. No ${{ }} expression that carries
+# user text appears inside a run: block. Permissions are the minimum the job needs.
+name: leaderboard
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: eeh-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'eeh-submission') &&
+      github.event.sender.type == 'User' &&
+      (github.event_name == 'issues' || github.event.issue.pull_request == null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Look up account age
+        id: sender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDER_ID: ${{ github.event.sender.id }}
+        run: |
+          case "$SENDER_ID" in (*[!0-9]*|'') echo "bad sender id"; exit 1;; esac
+          created="$(gh api "user/$SENDER_ID" --jq .created_at)"
+          printf 'created=%s\n' "$created" >> "$GITHUB_OUTPUT"
+
+      - name: Ingest
+        id: ingest
+        env:
+          EEH_EVENT: ${{ github.event_name == 'issue_comment' && 'comment' || 'submit' }}
+          EEH_BODY: ${{ github.event.issue.body }}
+          EEH_COMMENT: ${{ github.event.comment.body }}
+          EEH_SENDER_ID: ${{ github.event.sender.id }}
+          EEH_SENDER_LOGIN: ${{ github.event.sender.login }}
+          EEH_SENDER_CREATED: ${{ steps.sender.outputs.created }}
+          EEH_ISSUE: ${{ github.event.issue.number }}
+          EEH_COMMENT_FILE: ${{ runner.temp }}/eeh-comment.md
+        run: node scripts/ingest-entry.mjs
+
+      - name: Commit board
+        if: steps.ingest.outputs.outcome == 'accepted' || steps.ingest.outputs.outcome == 'held' || steps.ingest.outputs.outcome == 'removed'
+        env:
+          OUTCOME: ${{ steps.ingest.outputs.outcome }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "eeh-leaderboard[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leaderboard/entries web/data/leaderboard.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Leaderboard: $OUTCOME entry"
+          for i in 1 2 3; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Reply
+        if: always() && steps.ingest.outputs.outcome != '' && steps.ingest.outputs.outcome != 'ignored'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OUTCOME: ${{ steps.ingest.outputs.outcome }}
+          CLOSE: ${{ steps.ingest.outputs.close }}
+          LABEL: ${{ steps.ingest.outputs.label }}
+          COMMENT_FILE: ${{ runner.temp }}/eeh-comment.md
+        run: |
+          if [ -s "$COMMENT_FILE" ]; then gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"; fi
+          if [ "$LABEL" = "held" ]; then gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "held for review" || true; fi
+          if [ "$CLOSE" = "true" ]; then
+            if [ "$OUTCOME" = "rejected" ]; then reason="not planned"; else reason="completed"; fi
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "$reason"
+          fi

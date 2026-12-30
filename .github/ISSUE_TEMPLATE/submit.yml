@@ -1,0 +1,40 @@
+name: Submit to the EEH leaderboard
+description: Add your Employee Equivalent Headcount to the public leaderboard. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+title: "EEH leaderboard entry"
+labels: ["eeh-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Employee Equivalent Headcount by David Arnoux · [heyarnoux.com](https://heyarnoux.com)
+
+        The app fills this form for you. The profile below holds counts only (no paths, prompts, repo names or people). A GitHub Action checks it, recomputes your EEH from the counts with the public method and adds it to the board. Any number you type is ignored. To remove your entry later, comment `/remove` on this issue.
+  - type: textarea
+    id: profile
+    attributes:
+      label: EEH profile
+      description: The eeh.profile/1 JSON exactly as the app showed it. Leave it unchanged, the checksum catches edits.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name (optional)
+      description: Up to 40 characters. Letters, digits, spaces and . ' & _ - only. No links. Leave empty to show your GitHub handle.
+    validations:
+      required: false
+  - type: input
+    id: company
+    attributes:
+      label: Company (optional)
+      description: Shown only after David Arnoux checks it by hand. Same character rules as the display name.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I agree to publish these counts with my GitHub handle on the public EEH leaderboard. I can remove them any time with /remove.
+          required: true

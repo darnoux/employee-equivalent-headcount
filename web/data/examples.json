@@ -1,0 +1,31 @@
+{
+  "about": "Example org charts. src paths are relative to the repository root. humans and eeh are what core/ee.js outputs for each profile, checked by test/examples.test.mjs. Examples with hero false stay off the first screen.",
+  "examples": [
+    {
+      "id": "solo-founder",
+      "title": "Solo founder",
+      "tag": "real",
+      "humans": 1,
+      "eeh": "16",
+      "src": "schema/examples/david-real.json"
+    },
+    {
+      "id": "solo-builder",
+      "title": "Solo builder",
+      "tag": "illustrative",
+      "humans": 1,
+      "eeh": "5.4",
+      "src": "schema/examples/solo-builder.json",
+      "hero": false
+    },
+    {
+      "id": "programmatic-seo",
+      "title": "Programmatic SEO site",
+      "tag": "illustrative",
+      "humans": 2,
+      "eeh": "4.7",
+      "src": "schema/examples/programmatic-10k-pages.json",
+      "hero": false
+    }
+  ]
+}

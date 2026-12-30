@@ -1,0 +1,68 @@
+# Deploys the EEH web app to GitHub Pages. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+# The site keeps the repo layout (web/, core/, docs/, schema/) so web/ can import ../core/ee.js.
+# The root index.html forwards to web/.
+# Pushes made by the leaderboard Action use GITHUB_TOKEN and do not trigger push workflows,
+# so this workflow also runs when the leaderboard workflow finishes.
+name: pages
+
+on:
+  # manual only. Enable GitHub Pages first, then run this from the Actions tab.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test
+        run: npm test
+      - name: Assemble site
+        run: |
+          mkdir -p _site/schema
+          cp -R web _site/web
+          cp -R core _site/core
+          cp -R docs _site/docs
+          cp schema/profile.schema.json _site/schema/
+          cp -R schema/examples _site/schema/examples
+          cp LICENSE _site/
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>Employee Equivalent Headcount by David Arnoux</title>
+          <meta http-equiv="refresh" content="0; url=web/">
+          <link rel="canonical" href="web/">
+          </head><body><p><a href="web/">Employee Equivalent Headcount by David Arnoux · heyarnoux.com</a></p></body></html>
+          HTML
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,10 @@
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Architects Daughter";src:url(fonts/architects-daughter.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#EFE8DC}
+body.capture{background:#FBF8F2;overflow:hidden}
+#wrap{margin:0 auto;overflow:hidden}
+#s{position:relative;width:1200px;overflow:hidden;background:#FBF8F2;color:#141210;font-family:"Space Grotesk",system-ui,sans-serif;transform-origin:0 0}
+#s svg{display:block}

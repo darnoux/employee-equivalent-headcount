@@ -1,0 +1,295 @@
+{
+ "meta": {
+  "title": "Agent FTE at well-known companies",
+  "built": "2026-12-20",
+  "method_version": "1.1.0",
+  "formula": "EEH = humans + agent FTE. Agent FTE converts one public statement about one agent program.",
+  "rules": [
+   "A stated FTE or stated hours figure is taken as given. Stated hours on the task divide by 1,389 focused hours a year (1,736 x 0.80).",
+   "A count of agent output (merged pull requests, resolved conversations) is priced at the EEH hours per unit and divides by 1,736, since those units are gross.",
+   "Where a company has two readings, the mid is the lower reading and the higher reading sets the top of the band. The scan blend rule does not apply.",
+   "Rows built on a share of code times an assumed engineering headcount show hatched and stay unranked.",
+   "Ranked rows sort by agent FTE per 100 employees."
+  ],
+  "floors": "Company figures are floors from public statements about one program each. A scan reads every agent log.",
+  "research": "docs/research/agents-famous.md",
+  "dropped": [
+   "ClickUp (agent count only)",
+   "JPMorgan Chase (assistant time, self reported)",
+   "Bank of America (rules and ML assistant)",
+   "Amazon (one-off migration, 2024)",
+   "Goldman Sachs (a plan, not a deployed count)"
+  ]
+ },
+ "companies": [
+  {
+   "id": "klarna",
+   "name": "Klarna",
+   "humans": 2907,
+   "humans_note": "Klarna, employees at 30 Sep 2025 (stockanalysis from SEC filings); 2,831 at end 2025 (macrotrends)",
+   "agent_fte": {
+    "low": 597,
+    "mid": 853,
+    "high": 853
+   },
+   "statement": "The CEO said on the Q3 2025 earnings call that the AI assistant does the work of 853 full-time agents.",
+   "how": "Stated FTE, taken as given. The low end takes 30 percent off for the walk-back.",
+   "confidence": "high",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "flag": {
+    "code": "walked_back",
+    "text": "Walked back in part. Klarna rehired human support staff in 2025 after quality complaints."
+   },
+   "src": [
+    "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/",
+    "https://stockanalysis.com/stocks/klar/employees/",
+    "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396"
+   ],
+   "logo": "img/logos/klarna.svg"
+  },
+  {
+   "id": "fin",
+   "name": "Intercom Fin",
+   "humans": 1400,
+   "humans_note": "Company rename post, May 2026: ~1,400 employees",
+   "agent_fte": {
+    "low": 100,
+    "mid": 100,
+    "high": 250
+   },
+   "statement": "Fin says its own support team avoided adding over 100 headcount. Fin resolves 83 percent of about 70,000 questions a month.",
+   "how": "Two readings, 100 stated and 163 from resolved questions x 0.405 h per ticket. The mid is the lower one, the band runs to 250.",
+   "confidence": "medium",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "src": [
+    "https://fin.ai/customers/fin-support-team"
+   ],
+   "logo": "img/logos/intercom.svg"
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "humans": 8677,
+   "humans_note": "Revelio Labs third-party estimate for 2025 (no official figure)",
+   "agent_fte": {
+    "low": 162,
+    "mid": 812,
+    "high": 1083
+   },
+   "statement": "Over 1,300 merged pull requests a week are written end to end by Stripe’s Minions agents (Feb 2026).",
+   "how": "67,600 merged pull requests a year x 20.9 h per pull request / 1,736. The low end prices each one as a commit.",
+   "confidence": "medium",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "src": [
+    "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+    "https://www.reveliolabs.com/companies/stripe/employees/"
+   ],
+   "logo": "img/logos/stripe.svg"
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "humans": 7287,
+   "humans_note": "Spotify FY2025 20-F, average full-time employees",
+   "agent_fte": {
+    "low": 88,
+    "mid": 439,
+    "high": 585
+   },
+   "statement": "Spotify’s Honk agent merges 1,000 pull requests every 10 days (QCon London, Mar 2026).",
+   "how": "36,500 merged pull requests a year x 20.9 h / 1,736. Migration pull requests are small, so the low end prices them as commits.",
+   "confidence": "medium",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "src": [
+    "https://www.infoq.com/news/2026/03/spotify-honk-rewrite",
+    "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
+   ],
+   "logo": "img/logos/spotify.svg"
+  },
+  {
+   "id": "mckinsey",
+   "name": "McKinsey",
+   "humans": 40000,
+   "humans_note": "Sternfels, CES 6 Jan 2026 (BI, AOL, IBTimes)",
+   "agent_fte": {
+    "low": 540,
+    "mid": 1080,
+    "high": 1080
+   },
+   "statement": "The CEO said in Jan 2026 that about 25,000 agents saved 1.5 million hours in the past year.",
+   "how": "1.5 million hours on the task / 1,389 focused hours a year. The low end halves the self-reported hours.",
+   "confidence": "high",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "src": [
+    "https://www.aol.com/articles/ceo-bob-sternfels-says-mckinsey-104101693.html",
+    "https://www.ibtimes.co.uk/50-50-future-mckinseys-ceo-reveals-ai-agents-are-set-match-human-staffing-1770406"
+   ]
+  },
+  {
+   "id": "salesforce",
+   "name": "Salesforce",
+   "humans": 83334,
+   "humans_note": "FY26 10-K, 31 Jan 2026 (secondary: makerstations/AOL)",
+   "agent_fte": {
+    "low": 392,
+    "mid": 392,
+    "high": 4000
+   },
+   "statement": "Agentforce answered 2 million help requests with 84 percent resolved. Support went from about 9,000 to 5,000 people.",
+   "how": "Two readings, 392 from resolved requests x 0.405 h and 4,000 from the stated support cut. The mid is the lower one, the band runs to 4,000.",
+   "confidence": "medium",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "src": [
+    "https://www.salesforce.com/news/stories/agentforce-customer-zero/",
+    "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/"
+   ]
+  },
+  {
+   "id": "ibm",
+   "name": "IBM",
+   "humans": 264300,
+   "humans_note": "IBM responsibility data summary, 31 Dec 2025",
+   "agent_fte": {
+    "low": 368,
+    "mid": 461,
+    "high": 708
+   },
+   "statement": "AskHR handles over 2.1 million employee conversations a year with 94 percent contained.",
+   "how": "2.1 million x 0.94 x 0.405 h per ticket / 1,736.",
+   "confidence": "medium",
+   "ranked": true,
+   "assumed_engineering_share": false,
+   "src": [
+    "https://www.ibm.com/case-studies/ibm-askhr"
+   ]
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "humans": 5300,
+   "humans_note": "Anthropic Institute, Evidence from scaling agents at Anthropic, 15 Dec 2026: 'we had about 5,300 employees this fall'",
+   "agent_fte": {
+    "low": 1908,
+    "mid": 2385,
+    "high": 22260
+   },
+   "statement": "Agents author over 90 percent of the changes merged into Anthropic’s main codebase. Code merged per contributor per day is about 8 times the level before 2025.",
+   "how": "Assumes 40 to 60 percent of 5,300 people are engineers. Two readings, 0.90 x 2,650 = 2,385 and 7 x 2,650 = 18,550. The mid is the lower one, the band runs to 22,260.",
+   "confidence": "low",
+   "ranked": false,
+   "assumed_engineering_share": true,
+   "src": [
+    "https://www.anthropic.com/institute/scaling-agents"
+   ],
+   "logo": "img/logos/anthropic.svg"
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "humans": 4500,
+   "humans_note": "FT via Bloomberg, Mar 2026: about 4,500 staff, with a plan for about 8,000 by end 2026. Trackers disagree, so both charts use the reported figure.",
+   "agent_fte": {
+    "low": 945,
+    "mid": 1575,
+    "high": 1890
+   },
+   "statement": "Engineers complete 70 percent more pull requests a week with Codex (DevDay, Oct 2025).",
+   "how": "0.70 x engineers, assumed at 40 to 60 percent of 4,500.",
+   "confidence": "low",
+   "ranked": false,
+   "assumed_engineering_share": true,
+   "src": [
+    "https://analyticsindiamag.com/ai-news-updates/almost-all-new-code-written-at-openai-today-is-from-codex-users/",
+    "https://www.bloomberg.com/news/articles/2026-03-21/openai-plans-to-almost-double-its-headcount-this-year-ft-says"
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "humans": 204757,
+   "humans_note": "Alphabet 10-Q, 30 Sep 2026, the same figure as the revenue chart",
+   "agent_fte": {
+    "low": 38392,
+    "mid": 49910,
+    "high": 61427
+   },
+   "statement": "75 percent of all new code at Google is AI-generated and approved by engineers (Apr 2026).",
+   "how": "0.75 x engineers, assumed at 25 to 40 percent of 204,757.",
+   "confidence": "low",
+   "ranked": false,
+   "assumed_engineering_share": true,
+   "src": [
+    "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated",
+    "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf"
+   ],
+   "logo": "img/logos/google.svg"
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "humans": 223000,
+   "humans_note": "FY2026 10-K, 30 Jun 2026 (TweakTown); product R&D 77,000",
+   "agent_fte": {
+    "low": 7700,
+    "mid": 19250,
+    "high": 23100
+   },
+   "statement": "Maybe 20 to 30 percent of the code in some projects is written by software (Apr 2025).",
+   "how": "0.20 to 0.30 x 77,000 product R&D staff. The low end halves it for the some projects scope.",
+   "confidence": "low",
+   "ranked": false,
+   "assumed_engineering_share": true,
+   "src": [
+    "https://techcrunch.com/2025/04/29/microsoft-ceo-says-up-to-30-of-the-companys-code-was-written-by-ai/",
+    "https://www.tweaktown.com/news/114221/microsoft-employee-headcount-confirmed-reduced-by-5-000-first-time-in-10-years/index.html"
+   ]
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "humans": 4200,
+   "humans_note": "~4,900 end 2025 minus ~700 cut May 2026 (The Block, CBS); not official",
+   "agent_fte": {
+    "low": 588,
+    "mid": 1205,
+    "high": 1995
+   },
+   "statement": "About 40 percent of daily code was AI-generated in Sep 2025. 95 to 100 percent is written by or with LLMs in Jul 2026.",
+   "how": "0.40 to 0.95 x engineers, assumed at 35 to 50 percent of 4,200.",
+   "confidence": "low",
+   "ranked": false,
+   "assumed_engineering_share": true,
+   "src": [
+    "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai",
+    "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai"
+   ],
+   "logo": "img/logos/coinbase.svg"
+  },
+  {
+   "id": "ramp",
+   "name": "Ramp",
+   "humans": 1200,
+   "humans_note": "~1,200 employees Sep 2025 (Fortune via ColdIQ)",
+   "agent_fte": {
+    "low": 266,
+    "mid": 333,
+    "high": 400
+   },
+   "statement": "Ramp’s Inspect agent accounts for 74 percent of merged pull requests (Oct 2026).",
+   "how": "0.74 x engineers, assumed at 30 to 45 percent of 1,200.",
+   "confidence": "low",
+   "ranked": false,
+   "assumed_engineering_share": true,
+   "src": [
+    "https://ramp.com/blog/introducing-inspect",
+    "https://coldiq.com/companies/ramp"
+   ]
+  }
+ ]
+}

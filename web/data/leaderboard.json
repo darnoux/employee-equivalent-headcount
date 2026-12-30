@@ -1,0 +1,21 @@
+{
+  "schema": "eeh.leaderboard/1",
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com"
+  },
+  "credit": "Employee Equivalent Headcount by David Arnoux · heyarnoux.com",
+  "method_version": "1.2.0",
+  "params_version": "1.2.0",
+  "ranked_on": "measured_only",
+  "updated_at": null,
+  "count": 0,
+  "brackets": {
+    "solo": 0,
+    "2-5": 0,
+    "6-20": 0,
+    "21+": 0
+  },
+  "entries": []
+}

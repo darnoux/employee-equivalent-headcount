@@ -1,0 +1,44 @@
+{
+  "name": "employee-equivalent-headcount",
+  "version": "0.1.0",
+  "description": "Employee Equivalent Headcount (EEH) by David Arnoux, heyarnoux.com. Count how many people your AI agents add up to, by department, from your own Claude Code, Codex and git data. Runs locally.",
+  "type": "module",
+  "bin": {
+    "eeh": "cli/index.js"
+  },
+  "exports": {
+    ".": "./core/ee.js",
+    "./integrity": "./core/integrity.js",
+    "./validate": "./core/validate.js",
+    "./params.json": "./core/params.json",
+    "./baselines.json": "./core/baselines.json",
+    "./schema.json": "./schema/profile.schema.json"
+  },
+  "scripts": {
+    "test": "node --test",
+    "schema": "node scripts/build-schema.mjs",
+    "meta": "node scripts/build-meta.mjs && node scripts/build-og.mjs",
+    "sensitivity": "node scripts/sensitivity.mjs",
+    "build:docs": "node scripts/build-docs.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "employee-equivalent",
+    "eeh",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "headcount",
+    "productivity",
+    "org-chart"
+  ],
+  "author": "David Arnoux (https://heyarnoux.com)",
+  "homepage": "https://heyarnoux.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/darnoux/employee-equivalent-headcount.git"
+  },
+  "license": "MIT"
+}

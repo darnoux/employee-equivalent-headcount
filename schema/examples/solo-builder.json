@@ -1,0 +1,106 @@
+{
+  "schema": "eeh.profile/1",
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com",
+    "version": "0.1.0"
+  },
+  "method_version": "1.0.0",
+  "archetype": "solo_builder",
+  "window": {
+    "from": "2026-09-20",
+    "to": "2026-12-19",
+    "days": 90
+  },
+  "humans": 1,
+  "sources": {
+    "claude_code": {
+      "used": true,
+      "coverage": 1
+    },
+    "codex": {
+      "used": false
+    },
+    "git": {
+      "used": true,
+      "coverage": 1
+    },
+    "self_report": {
+      "used": true,
+      "coverage": 0.2
+    }
+  },
+  "agents": {
+    "sessions": 180,
+    "subagent_runs": 400,
+    "active_hours": 300,
+    "peak_parallel": 4,
+    "output_tokens": 30000000,
+    "tool_calls": 40000
+  },
+  "departments": {
+    "product_eng": {
+      "active_hours": 200,
+      "skills_count": 6,
+      "artifacts": {
+        "code_lines_surviving": 12000,
+        "commits": 150,
+        "tests_written": 120
+      },
+      "evidence": {
+        "active_hours": "measured",
+        "code_lines_surviving": "measured",
+        "commits": "measured",
+        "tests_written": "measured"
+      }
+    },
+    "marketing": {
+      "active_hours": 40,
+      "skills_count": 5,
+      "artifacts": {
+        "articles": 20,
+        "posts": 60
+      },
+      "evidence": {
+        "active_hours": "measured",
+        "articles": "measured",
+        "posts": "self_reported"
+      }
+    },
+    "sales": {
+      "active_hours": 30,
+      "skills_count": 3,
+      "artifacts": {
+        "emails_sent": 200,
+        "prospects_researched": 150
+      },
+      "evidence": {
+        "active_hours": "measured",
+        "emails_sent": "measured",
+        "prospects_researched": "inferred"
+      }
+    },
+    "ops_finance": {
+      "active_hours": 20,
+      "skills_count": 2,
+      "artifacts": {
+        "dashboards": 10,
+        "automations": 5
+      },
+      "evidence": {
+        "active_hours": "measured",
+        "dashboards": "measured",
+        "automations": "measured"
+      }
+    },
+    "unclassified": {
+      "active_hours": 10,
+      "evidence": {
+        "active_hours": "measured"
+      }
+    }
+  },
+  "coverage": 0.9,
+  "integrity": "eeh1:030d1ee06bc7d6c2"
+}

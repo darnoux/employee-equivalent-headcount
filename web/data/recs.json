@@ -1,0 +1,319 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-12-20",
+  "about": "Tools and practices GenAI Circle members share, mapped to the empty desks they fill. Research input and the items left out sit in docs/research/genai-recs.md.",
+  "rule": "A recommendation shows under a desk only when it moves that desk's counted output. Coverage fixes come first. Agent hours, sessions and subagent runs are never a target. Every external capability claim carries a primary source and the date it was read.",
+  "coverage": [
+    {
+      "id": "merge-machines",
+      "title": "Scan every machine your agents run on and merge the scans.",
+      "how": "Each laptop, server or second account keeps its own logs. The scanner reads only the machine it runs on. Scan each one with -⁠-⁠ledger over the same days. Copy the profiles with their ledger files to one machine and merge them.",
+      "always": true,
+      "effort": "an hour"
+    },
+    {
+      "id": "codex-logs",
+      "title": "Add your Codex logs to the scan.",
+      "when": "sources.codex.used",
+      "how": "If you also work in Codex, run the scan on the machine where Codex keeps its local session logs under ~/.codex. The scanner reads them next to your Claude Code logs, so that work stops being invisible.",
+      "link": "https://github.com/openai/codex",
+      "source": "https://learn.chatgpt.com/docs/config-file/config-advanced",
+      "retrieved": "2026-12-20",
+      "effort": "an hour"
+    }
+  ],
+  "recs": [
+    {
+      "id": "headless-routines",
+      "title": "Run your skills on a schedule with headless claude -p.",
+      "roles": [
+        "ops_engineer"
+      ],
+      "moves": [
+        "artifacts.automations"
+      ],
+      "how": "Call claude -p from launchd or cron for jobs such as a 7am briefing or call notes turned into docs. Each new schedule you set up counts as an automation.",
+      "link": "https://code.claude.com/docs/en/headless",
+      "effort": "an hour",
+      "source": "https://code.claude.com/docs/en/headless",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "superpowers",
+      "title": "Install the Superpowers skill pack so tests come first.",
+      "roles": [
+        "qa_engineer"
+      ],
+      "moves": [
+        "artifacts.tests_written"
+      ],
+      "how": "Open source skills for planning, test driven development, debugging and worktrees in Claude Code or Codex. The agent writes the test cases before the code.",
+      "link": "https://github.com/obra/superpowers",
+      "effort": "an hour",
+      "source": "https://github.com/obra/superpowers",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "supabase-company-os",
+      "title": "Give every routine one shared Supabase database.",
+      "roles": [
+        "data_engineer"
+      ],
+      "moves": [
+        "artifacts.data_queries"
+      ],
+      "how": "Outreach, SEO and ad routines read from the same database and write back to it through the Supabase MCP. Each query or migration it runs counts.",
+      "link": "https://supabase.com/docs/guides/getting-started/mcp",
+      "effort": "a week",
+      "source": "https://supabase.com/docs/guides/getting-started/mcp",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "content-engine",
+      "title": "Run 5 to 10 writer subagents in parallel with one human check on angles.",
+      "roles": [
+        "content_writer",
+        "newsletter_editor"
+      ],
+      "moves": [
+        "artifacts.articles",
+        "artifacts.newsletters"
+      ],
+      "how": "Topic and angle subagents feed the writers. You approve the angles and the writers draft the batch. Save articles in a blog folder and issues in a newsletters folder so each file counts. Read each draft before it ships.",
+      "link": "https://code.claude.com/docs/en/sub-agents",
+      "effort": "a day",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "pseo-dataforseo",
+      "title": "Build programmatic SEO pages from DataForSEO keyword data.",
+      "roles": [
+        "seo_specialist"
+      ],
+      "moves": [
+        "artifacts.programmatic_pages"
+      ],
+      "how": "Pull keywords through the DataForSEO API and build one template that makes a page per keyword with real data. EEH caps what each template can add.",
+      "link": "https://docs.dataforseo.com/v3/keywords_data/overview/",
+      "effort": "a week",
+      "source": "https://docs.dataforseo.com/v3/keywords_data/overview/",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "seo-geo-audit",
+      "title": "Audit your site for search and AI citations, then publish the missing pages.",
+      "roles": [
+        "web_designer"
+      ],
+      "moves": [
+        "artifacts.pages_published"
+      ],
+      "how": "Check each page against what Google asks before it shows a page in AI features, starting with being indexed and eligible for a snippet. Then ship the pages the audit says are missing.",
+      "link": "https://developers.google.com/search/docs/appearance/ai-features",
+      "effort": "a day",
+      "source": "https://developers.google.com/search/docs/appearance/ai-features",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "linkedin-engine",
+      "title": "Draft a week of posts in one session and schedule them through an API.",
+      "roles": [
+        "social_media_manager"
+      ],
+      "moves": [
+        "artifacts.posts"
+      ],
+      "how": "Write one file per post in a posts folder, then queue the batch through a posting API such as Zernio, formerly Late, which posts to LinkedIn.",
+      "link": "https://docs.zernio.com/platforms/linkedin",
+      "effort": "a day",
+      "source": "https://docs.zernio.com/platforms/linkedin",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "html-design-assets",
+      "title": "Make visuals in code from your brand kit.",
+      "roles": [
+        "designer"
+      ],
+      "moves": [
+        "artifacts.designs"
+      ],
+      "how": "Build social images and diagrams in HTML and SVG from your brand kit and save each one as an SVG file.",
+      "link": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "effort": "a day",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "site-prototyping",
+      "title": "Start new pages from a Google Stitch or v0 design.",
+      "roles": [
+        "web_designer"
+      ],
+      "moves": [
+        "artifacts.pages_published"
+      ],
+      "how": "Generate the page design and its front end code, then finish the page in Claude Code. Each new HTML page counts.",
+      "link": "https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/",
+      "effort": "a day",
+      "source": "https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/",
+      "retrieved": "2026-12-20",
+      "sources_also": [
+        "https://v0.app"
+      ]
+    },
+    {
+      "id": "client-research-stack",
+      "title": "Write short company research briefs with a research subagent.",
+      "roles": [
+        "research_analyst"
+      ],
+      "moves": [
+        "artifacts.research_reports"
+      ],
+      "how": "Build 5, 15 or 30 minute briefs from the Apify and Firecrawl MCP servers. Run each one as a subagent named researcher or scout so the run counts once.",
+      "link": "https://docs.apify.com/platform/integrations/mcp",
+      "effort": "a day",
+      "source": "https://docs.apify.com/platform/integrations/mcp",
+      "retrieved": "2026-12-20",
+      "sources_also": [
+        "https://docs.firecrawl.dev/mcp-server"
+      ]
+    },
+    {
+      "id": "prospect-research-mcp",
+      "title": "Research prospects through your sequencer's MCP.",
+      "roles": [
+        "lead_researcher"
+      ],
+      "moves": [
+        "artifacts.prospects_researched"
+      ],
+      "how": "Look up and enrich each account through a sequencer MCP with contact search tools, such as Smartlead's. Write one researched first line per account. Run lookups through the tool's MCP so the scanner counts each one. Emails the sequencer sends on its schedule stay uncounted.",
+      "link": "https://api.smartlead.ai/mcp/tools",
+      "effort": "a week",
+      "source": "https://api.smartlead.ai/mcp/tools",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "signal-watch",
+      "title": "Run weekly watches on job posts, competitor news and ad libraries.",
+      "roles": [
+        "research_analyst"
+      ],
+      "moves": [
+        "artifacts.research_reports"
+      ],
+      "how": "A research subagent checks job posts, competitor news and the Google Ads Transparency Center each week and writes one brief with a reason to call each account.",
+      "link": "https://adstransparency.google.com",
+      "effort": "a day",
+      "source": "https://support.google.com/adspolicy/answer/13733850",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "meeting-to-crm",
+      "title": "Turn every call into CRM notes and a follow-up draft.",
+      "roles": [
+        "sales_ops",
+        "sdr"
+      ],
+      "moves": [
+        "artifacts.crm_updates",
+        "artifacts.emails_sent"
+      ],
+      "how": "Feed Granola notes or a transcript to a meeting skill. It writes notes and next steps into your CRM through the Attio MCP, plus a Gmail follow-up draft you check before it goes out.",
+      "link": "https://docs.attio.com/mcp/overview",
+      "effort": "an hour",
+      "source": "https://docs.attio.com/mcp/overview",
+      "retrieved": "2026-12-20",
+      "sources_also": [
+        "https://www.granola.ai"
+      ]
+    },
+    {
+      "id": "branded-decks",
+      "title": "Build decks from your brand kit as HTML slides.",
+      "roles": [
+        "presentation_designer"
+      ],
+      "moves": [
+        "artifacts.decks"
+      ],
+      "how": "Give the agent your brand kit and have it build HTML slides, for example with reveal.js, with deck or slides in the file name. PowerPoint files stay uncounted for now.",
+      "link": "https://revealjs.com",
+      "effort": "a day",
+      "source": "https://revealjs.com",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "proposal-writer",
+      "title": "Draft project proposals from your call notes.",
+      "roles": [
+        "account_executive"
+      ],
+      "moves": [
+        "artifacts.proposals"
+      ],
+      "how": "Keep a proposal skill with your format and prices. Feed it the call notes and save each proposal as its own file with proposal in the name.",
+      "link": "https://code.claude.com/docs/en/skills",
+      "effort": "a day",
+      "source": "https://code.claude.com/docs/en/skills",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "invoice-docs",
+      "title": "Create invoices through your bank's MCP.",
+      "roles": [
+        "bookkeeper"
+      ],
+      "moves": [
+        "artifacts.invoices"
+      ],
+      "how": "Connect the Qonto MCP and let the agent draft each client invoice there with its create client invoice tool. Read incoming PDFs with MarkItDown first.",
+      "link": "https://docs.qonto.com/mcp/tools/invoices",
+      "effort": "a day",
+      "source": "https://docs.qonto.com/mcp/tools/invoices",
+      "retrieved": "2026-12-20",
+      "sources_also": [
+        "https://github.com/microsoft/markitdown"
+      ]
+    },
+    {
+      "id": "weekly-reports",
+      "title": "Schedule a weekly tracker report.",
+      "roles": [
+        "analyst",
+        "ops_engineer"
+      ],
+      "moves": [
+        "artifacts.dashboards",
+        "artifacts.automations"
+      ],
+      "how": "A scheduled routine stores results in a database and writes each week's report as an HTML page with report in the name, for example a rank or ad tracker.",
+      "link": "https://code.claude.com/docs/en/headless",
+      "effort": "a day",
+      "source": "https://code.claude.com/docs/en/headless",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "deep-research",
+      "title": "Read the web as markdown to run more research for the same budget.",
+      "roles": [
+        "research_analyst"
+      ],
+      "moves": [
+        "artifacts.research_reports"
+      ],
+      "how": "Inside a research subagent, turn pages into markdown with Jina Reader, Firecrawl or Defuddle. Cheaper pages leave budget for more briefs.",
+      "link": "https://jina.ai/reader/",
+      "effort": "an hour",
+      "source": "https://jina.ai/reader/",
+      "retrieved": "2026-12-20",
+      "sources_also": [
+        "https://docs.firecrawl.dev/introduction",
+        "https://github.com/kepano/defuddle"
+      ]
+    }
+  ]
+}

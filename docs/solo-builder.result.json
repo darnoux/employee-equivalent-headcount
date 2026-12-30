@@ -1,0 +1,498 @@
+{
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com"
+  },
+  "method_version": "1.2.0",
+  "params_version": "1.2.0",
+  "measured_only": false,
+  "window": {
+    "days": 90,
+    "from": "2026-09-20",
+    "to": "2026-12-19",
+    "fte_hours_year": 1736,
+    "fte_hours_window": 428.05479452054794,
+    "productive_share": 0.8,
+    "task_hours_year": 1388.8000000000002,
+    "short_window": false,
+    "annualised": false
+  },
+  "humans": 1,
+  "agent_ee": {
+    "low": 0.8760560675883255,
+    "mid": 4.408903037029083,
+    "high": 17.941628264208912
+  },
+  "eeh": {
+    "low": 1.8760560675883255,
+    "mid": 5.408903037029083,
+    "high": 18.941628264208912
+  },
+  "leverage": {
+    "low": 1.8760560675883255,
+    "mid": 5.408903037029083,
+    "high": 18.941628264208912
+  },
+  "output_unchecked": {
+    "low": 0,
+    "mid": 0,
+    "high": 0,
+    "reading": {
+      "low": 1,
+      "mid": 1,
+      "high": 1
+    },
+    "note": "Output with no scanned agent time. Shown as a reading, unchecked, outside EEH and the rankings."
+  },
+  "ceiling": {
+    "eeh": 7.889304915514593,
+    "note": "Output alone. Humans plus the higher estimator in every department, shown as an upper reference only."
+  },
+  "time_only": {
+    "eeh": 4.06619623655914,
+    "note": "Agent time alone. Humans plus the time estimate (B mid) in every department that has one."
+  },
+  "display": {
+    "eeh": "5.4",
+    "band": "1.9 to 19",
+    "leverage": "5.4x",
+    "status": "eeh",
+    "headline": "EEH 5.4, range 1.9 to 19",
+    "unchecked": null,
+    "unchecked_band": null,
+    "unchecked_reading": null,
+    "unchecked_reading_band": null,
+    "ceiling": "7.9",
+    "time_only": "4.1"
+  },
+  "confidence": "medium",
+  "agreement": {
+    "label": "within_threshold",
+    "ratio": 2.813142857142857
+  },
+  "departments": {
+    "product_eng": {
+      "label": "Product and Engineering",
+      "ee": {
+        "low": 0.584037378392217,
+        "mid": 3.4285033704488677,
+        "high": 15.313460061443932
+      },
+      "unchecked": null,
+      "display": {
+        "mid": "3.4",
+        "band": "0.58 to 15"
+      },
+      "A": {
+        "available": true,
+        "low": 2.305779569892473,
+        "mid": 5.75043202764977,
+        "high": 15.313460061443932,
+        "hours": {
+          "low": 984,
+          "mid": 2454,
+          "high": 6540
+        },
+        "measured_share": 1,
+        "drivers": [
+          {
+            "key": "code_lines_surviving",
+            "count": 12000,
+            "units": 12000,
+            "hours_mid": 2424,
+            "basis": "gross",
+            "fte_hours_mid": 2424,
+            "evidence": "measured",
+            "share": 0.9847653869591713,
+            "source": [
+              "eng.loc_per_day",
+              "eng.loc_per_month_jones",
+              "hours.us_day"
+            ]
+          },
+          {
+            "key": "tests_written",
+            "count": 120,
+            "units": 120,
+            "hours_mid": 30,
+            "basis": "task",
+            "fte_hours_mid": 37.5,
+            "evidence": "measured",
+            "share": 0.015234613040828763,
+            "source": [
+              "eeh.assumption"
+            ]
+          }
+        ],
+        "corroborating": [
+          {
+            "key": "commits",
+            "count": 150,
+            "evidence": "measured"
+          }
+        ]
+      },
+      "B": {
+        "available": true,
+        "low": 0.584037378392217,
+        "mid": 2.04413082437276,
+        "high": 5.256336405529954,
+        "active_hours": 200,
+        "evidence": "measured"
+      },
+      "ratio": 2.813142857142857,
+      "agreement": {
+        "label": "within_threshold",
+        "ratio": 2.813142857142857
+      },
+      "ceiling": 5.75043202764977,
+      "blend": "geometric_mean",
+      "confidence": "medium",
+      "skills_count": 6,
+      "explanation": "Output estimate 5.8 from 12,000 code lines surviving (98%); 120 tests written (2%). Time estimate 2 from 200 agent active hours. The two agree within 2.8x so EEH uses their geometric mean."
+    },
+    "marketing": {
+      "label": "Marketing",
+      "ee": {
+        "low": 0.1168074756784434,
+        "mid": 0.46356529787758044,
+        "high": 1.0512672811059907
+      },
+      "unchecked": null,
+      "display": {
+        "mid": "0.46",
+        "band": "0.12 to 1.1"
+      },
+      "A": {
+        "available": true,
+        "low": 0.29201868919610857,
+        "mid": 0.5256336405529954,
+        "high": 0.9344598054275474,
+        "hours": {
+          "low": 100,
+          "mid": 180,
+          "high": 320
+        },
+        "measured_share": 0.6666666666666666,
+        "drivers": [
+          {
+            "key": "articles",
+            "count": 20,
+            "units": 20,
+            "hours_mid": 120,
+            "basis": "task",
+            "fte_hours_mid": 150,
+            "evidence": "measured",
+            "share": 0.6666666666666666,
+            "source": [
+              "mkt.blog_post_hours",
+              "mkt.seo_post_hours"
+            ]
+          },
+          {
+            "key": "posts",
+            "count": 60,
+            "units": 60,
+            "hours_mid": 60,
+            "basis": "task",
+            "fte_hours_mid": 75,
+            "evidence": "self_reported",
+            "share": 0.3333333333333333,
+            "source": [
+              "eeh.assumption"
+            ]
+          }
+        ],
+        "corroborating": []
+      },
+      "B": {
+        "available": true,
+        "low": 0.1168074756784434,
+        "mid": 0.4088261648745519,
+        "high": 1.0512672811059907,
+        "active_hours": 40,
+        "evidence": "measured"
+      },
+      "ratio": 1.285714285714286,
+      "agreement": {
+        "label": "close",
+        "ratio": 1.285714285714286
+      },
+      "ceiling": 0.5256336405529954,
+      "blend": "geometric_mean",
+      "confidence": "medium",
+      "skills_count": 5,
+      "explanation": "Output estimate 0.53 from 20 articles (67%); 60 posts (33%). Time estimate 0.41 from 40 agent active hours. The two agree within 1.3x so EEH uses their geometric mean."
+    },
+    "sales": {
+      "label": "Sales",
+      "ee": {
+        "low": 0.08760560675883255,
+        "mid": 0.22537808710710425,
+        "high": 0.788450460829493
+      },
+      "unchecked": null,
+      "display": {
+        "mid": "0.23",
+        "band": "0.088 to 0.79"
+      },
+      "A": {
+        "available": true,
+        "low": 0.08964973758320532,
+        "mid": 0.16566220238095236,
+        "high": 0.31768713197644655,
+        "hours": {
+          "low": 36.5,
+          "mid": 64.65,
+          "high": 120.35
+        },
+        "measured_share": 0.5584346906398732,
+        "drivers": [
+          {
+            "key": "emails_sent",
+            "count": 200,
+            "units": 200,
+            "hours_mid": 39.6,
+            "basis": "gross",
+            "fte_hours_mid": 39.6,
+            "evidence": "measured",
+            "share": 0.5584346906398732,
+            "source": [
+              "sales.sdr_emails_day",
+              "hours.us_day"
+            ]
+          },
+          {
+            "key": "prospects_researched",
+            "count": 150,
+            "units": 150,
+            "hours_mid": 25.05,
+            "basis": "task",
+            "fte_hours_mid": 31.3125,
+            "evidence": "inferred",
+            "share": 0.44156530936012695,
+            "source": [
+              "sales.prospect_research_minutes"
+            ]
+          }
+        ],
+        "corroborating": []
+      },
+      "B": {
+        "available": true,
+        "low": 0.08760560675883255,
+        "mid": 0.30661962365591394,
+        "high": 0.788450460829493,
+        "active_hours": 30,
+        "evidence": "measured"
+      },
+      "ratio": 1.8508725542041249,
+      "agreement": {
+        "label": "close",
+        "ratio": 1.8508725542041249
+      },
+      "ceiling": 0.30661962365591394,
+      "blend": "geometric_mean",
+      "confidence": "medium",
+      "skills_count": 3,
+      "explanation": "Output estimate 0.17 from 200 emails sent (56%); 150 prospects researched (44%). Time estimate 0.31 from 30 agent active hours. The two agree within 1.9x so EEH uses their geometric mean."
+    },
+    "ops_finance": {
+      "label": "Ops and Finance",
+      "ee": {
+        "low": 0.0584037378392217,
+        "mid": 0.18924974037689363,
+        "high": 0.5256336405529953
+      },
+      "unchecked": null,
+      "display": {
+        "mid": "0.19",
+        "band": "0.058 to 0.53"
+      },
+      "A": {
+        "available": true,
+        "low": 0.08760560675883257,
+        "mid": 0.17521121351766514,
+        "high": 0.3504224270353303,
+        "hours": {
+          "low": 30,
+          "mid": 60,
+          "high": 120
+        },
+        "measured_share": 1,
+        "drivers": [
+          {
+            "key": "dashboards",
+            "count": 10,
+            "units": 10,
+            "hours_mid": 40,
+            "basis": "task",
+            "fte_hours_mid": 50,
+            "evidence": "measured",
+            "share": 0.6666666666666666,
+            "source": [
+              "eeh.assumption"
+            ]
+          },
+          {
+            "key": "automations",
+            "count": 5,
+            "units": 5,
+            "hours_mid": 20,
+            "basis": "task",
+            "fte_hours_mid": 25,
+            "evidence": "measured",
+            "share": 0.3333333333333333,
+            "source": [
+              "eeh.assumption"
+            ]
+          }
+        ],
+        "corroborating": []
+      },
+      "B": {
+        "available": true,
+        "low": 0.0584037378392217,
+        "mid": 0.20441308243727596,
+        "high": 0.5256336405529953,
+        "active_hours": 20,
+        "evidence": "measured"
+      },
+      "ratio": 1.1666666666666665,
+      "agreement": {
+        "label": "close",
+        "ratio": 1.1666666666666665
+      },
+      "ceiling": 0.20441308243727596,
+      "blend": "geometric_mean",
+      "confidence": "medium",
+      "skills_count": 2,
+      "explanation": "Output estimate 0.18 from 10 dashboards (67%); 5 automations (33%). Time estimate 0.2 from 20 agent active hours. The two agree within 1.2x so EEH uses their geometric mean."
+    },
+    "people": {
+      "label": "People",
+      "ee": {
+        "low": 0,
+        "mid": 0,
+        "high": 0
+      },
+      "unchecked": null,
+      "display": {
+        "mid": "0",
+        "band": "0 to 0"
+      },
+      "A": {
+        "available": false,
+        "low": 0,
+        "mid": 0,
+        "high": 0,
+        "hours": {
+          "low": 0,
+          "mid": 0,
+          "high": 0
+        },
+        "measured_share": 0,
+        "drivers": [],
+        "corroborating": []
+      },
+      "B": {
+        "available": false,
+        "low": 0,
+        "mid": 0,
+        "high": 0,
+        "active_hours": 0,
+        "evidence": "inferred"
+      },
+      "ratio": null,
+      "agreement": {
+        "label": "none",
+        "ratio": null
+      },
+      "ceiling": 0,
+      "blend": "none",
+      "confidence": "none",
+      "skills_count": 0,
+      "explanation": "No output counted. No agent active time counted."
+    },
+    "unclassified": {
+      "label": "Unclassified",
+      "ee": {
+        "low": 0.02920186891961085,
+        "mid": 0.10220654121863798,
+        "high": 0.26281682027649766
+      },
+      "unchecked": null,
+      "display": {
+        "mid": "0.1",
+        "band": "0.029 to 0.26"
+      },
+      "A": {
+        "available": false,
+        "low": 0,
+        "mid": 0,
+        "high": 0,
+        "hours": {
+          "low": 0,
+          "mid": 0,
+          "high": 0
+        },
+        "measured_share": 0,
+        "drivers": [],
+        "corroborating": []
+      },
+      "B": {
+        "available": true,
+        "low": 0.02920186891961085,
+        "mid": 0.10220654121863798,
+        "high": 0.26281682027649766,
+        "active_hours": 10,
+        "evidence": "measured"
+      },
+      "ratio": null,
+      "agreement": {
+        "label": "single",
+        "ratio": null
+      },
+      "ceiling": 0.10220654121863798,
+      "blend": "time_only",
+      "confidence": "medium",
+      "skills_count": 0,
+      "explanation": "No output counted. Time estimate 0.1 from 10 agent active hours. EEH uses the time estimate alone."
+    }
+  },
+  "tokens": {
+    "output_tokens": 30000000,
+    "converted": false,
+    "note": "Tokens are reported for context and stay out of the count."
+  },
+  "agents": {
+    "sessions": 180,
+    "subagent_runs": 400,
+    "active_hours": 300,
+    "peak_parallel": 4,
+    "output_tokens": 30000000,
+    "tool_calls": 40000
+  },
+  "flags": [
+    {
+      "code": "self_reported_inputs",
+      "message": "Some inputs are self reported. They are shown hatched and left out of rankings."
+    }
+  ],
+  "sources": [
+    "ai.rct_copilot",
+    "ai.rct_writing",
+    "ai.time_saved_claude",
+    "eeh.assumption",
+    "eng.loc_per_day",
+    "eng.loc_per_month_jones",
+    "hours.oecd_avg",
+    "hours.us_day",
+    "mkt.blog_post_hours",
+    "mkt.seo_post_hours",
+    "sales.prospect_research_minutes",
+    "sales.sdr_emails_day",
+    "work.productive_share_spi"
+  ]
+}

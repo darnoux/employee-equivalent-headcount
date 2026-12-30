@@ -1,0 +1,73 @@
+{
+  "schema": "eeh.profile/1",
+  "generator": {
+    "name": "Employee Equivalent Headcount",
+    "by": "David Arnoux",
+    "url": "https://heyarnoux.com",
+    "version": "0.1.0"
+  },
+  "method_version": "1.0.0",
+  "archetype": "saas_startup",
+  "window": {
+    "from": "2026-09-20",
+    "to": "2026-12-19",
+    "days": 90
+  },
+  "humans": 2,
+  "sources": {
+    "claude_code": {
+      "used": true,
+      "coverage": 1
+    },
+    "codex": {
+      "used": false
+    },
+    "git": {
+      "used": true,
+      "coverage": 1
+    },
+    "self_report": {
+      "used": false
+    }
+  },
+  "agents": {
+    "sessions": 120,
+    "subagent_runs": 300,
+    "active_hours": 140,
+    "peak_parallel": 6,
+    "output_tokens": 50000000,
+    "tool_calls": 25000
+  },
+  "departments": {
+    "product_eng": {
+      "active_hours": 80,
+      "skills_count": 3,
+      "artifacts": {
+        "code_lines_surviving": 5000,
+        "commits": 60
+      },
+      "evidence": {
+        "active_hours": "measured",
+        "code_lines_surviving": "measured",
+        "commits": "measured"
+      }
+    },
+    "marketing": {
+      "active_hours": 60,
+      "skills_count": 4,
+      "artifacts": {
+        "programmatic_pages": 10000,
+        "programmatic_templates": 1,
+        "articles": 10
+      },
+      "evidence": {
+        "active_hours": "measured",
+        "programmatic_pages": "measured",
+        "programmatic_templates": "measured",
+        "articles": "measured"
+      }
+    }
+  },
+  "coverage": 1,
+  "integrity": "eeh1:071f460aed54f1a0"
+}
