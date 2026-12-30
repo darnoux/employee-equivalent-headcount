@@ -1,4 +1,4 @@
-// Method 1.2.0 tests for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Method 1.2.0 tests for Employee Equivalent Headcount
 // Output enters EEH only in a department with scanned agent time. Output with no agent time is an unchecked reading,
 // outside the headline and the rankings. Removing agent time can only lower an EEH.
 import test from 'node:test';
@@ -10,7 +10,7 @@ import { check } from '../core/integrity.js';
 import { buildBoard, loadCore, rowFor } from '../scripts/build-leaderboard.mjs';
 import { rank, percentile } from '../web/leaderboard.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';
@@ -103,7 +103,7 @@ test('an output-only department is always low confidence and adds 0 to EEH', () 
   }
 });
 
-test('David’s scan is pinned: EEH 16, range 3.2 to 45, time only 8.7, ceiling 69', { skip: !HAS_REAL && 'needs schema/examples/david-real.json' }, () => {
+test('The maintainer’s scan is pinned: EEH 16, range 3.2 to 45, time only 8.7, ceiling 69', { skip: !HAS_REAL && 'needs schema/examples/david-real.json' }, () => {
   const d = compute(ex(REAL), params, baselines);
   assert.equal(d.display.eeh, '16');
   assert.equal(d.display.band, '3.2 to 45');
@@ -195,7 +195,7 @@ test('page and card: no EEH in the headline when agent EE is 0, a secondary line
     assert.ok(!/\b1 full time people\b|add up to 1\b/.test(text), size);
     assert.ok(/No EEH/.test(text) && /190/.test(text) && /unchecked/i.test(text), size + ': ' + text);
   }
-  // partial: David's scan plus an output-only People department
+  // partial: the maintainer's scan plus an output-only People department
   const p = clone(ex(REAL));
   p.departments.people = { artifacts: { job_descriptions: 30 }, evidence: { job_descriptions: 'measured' } };
   const key = Object.keys(params.artifacts).find(a => params.artifacts[a].home === 'people' && !params.artifacts[a].modifier);

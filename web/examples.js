@@ -1,4 +1,4 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // The first screen examples: a few team cubes bottom left, the Employee Equivalent Headcount as a tall stepped cube tower
 // on the right with the number above it. The tower stacks the team in cream at the base and the agent part in pink above it.
 // Same cube size on every card, so the towers compare at a glance. Only examples with hero !== false show here.

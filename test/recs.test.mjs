@@ -1,4 +1,4 @@
-// Raise your number tests, Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+// Raise your number tests, Employee Equivalent Headcount
 // GenAI Circle recommendations in web/data/recs.json and their rendering in web/recs.js.
 // A rec may claim a desk only when it moves that desk's counted output. Agent hours, sessions and subagent runs are never
 // a target. Scan coverage fixes come first. Every external capability claim has a primary source and a retrieved date,
@@ -12,7 +12,7 @@ import { recsForRole, rankRecs, recBlockHtml, raiseHtml, signalOf, mergeCommand,
 import { classifyTool, classifyWrite, classifyShell } from '../cli/classify.js';
 import { COPY, BRAND } from '../web/copy.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';

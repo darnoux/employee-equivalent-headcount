@@ -1,6 +1,6 @@
 # How many people do your agents add up to? Method 1.2.0 for companies and teams
 
-This is the short version. The full pre-registered method, with every rule, constant and changelog entry, is [METHOD.md](METHOD.md). The live calculator at [docs.heyarnoux.com/eeh/](https://docs.heyarnoux.com/eeh/) links to that file, so it keeps its name.
+This is the short version. The full pre-registered method, with every rule, constant and changelog entry, is [METHOD.md](METHOD.md). The calculator page in [web/](../web/) links to that file, so it keeps its name.
 
 ## What EEH counts
 

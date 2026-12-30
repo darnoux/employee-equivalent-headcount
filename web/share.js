@@ -1,7 +1,6 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
-// PNG export in the GTM OS book look. Fonts and the headshot are inlined as data URIs.
-// With BRAND.showAuthor the house footer (headshot, "David Arnoux", "heyarnoux.com") is baked in.
-// Without it the footer keeps only the method name and "save and repost".
+// Employee Equivalent Headcount
+// PNG export in the book look. Fonts are inlined as data URIs.
+// The footer is a rule plus an optional mono note.
 //
 // exportCard(svgInner, opts) -> Promise<{ blob, url, svg, width, height }>
 //   svgInner     SVG markup (no outer <svg>) drawn in a viewBox of opts.innerW x opts.innerH
@@ -37,14 +36,12 @@ async function toDataURL(url, type) {
   return 'data:' + type + ';base64,' + btoa(bin);
 }
 
-/** Load fonts and the headshot once, as data URIs. */
+/** Load fonts once, as data URIs. */
 export async function loadAssets() {
   if (ASSETS) return ASSETS;
   const base = new URL('./', import.meta.url);
   const fonts = await Promise.all(FONT_FILES.map(async ([fam, file, w]) => `@font-face{font-family:"${fam}";src:url(${await toDataURL(new URL('fonts/' + file, base), 'font/woff2')}) format("woff2");font-weight:${w}}`));
-  // the headshot is only drawn with BRAND.showAuthor, so the page never fetches it otherwise
-  const headshot = BRAND.showAuthor ? await toDataURL(new URL('img/david-arnoux.png', base), 'image/png') : '';
-  ASSETS = { css: fonts.join(''), headshot };
+  ASSETS = { css: fonts.join('') };
   return ASSETS;
 }
 
@@ -67,23 +64,11 @@ function wrap(text, font, maxW, maxLines = 2) {
   return lines.slice(0, maxLines);
 }
 
-/** The house footer: headshot, name, brand line, a mono note, "save and repost". Without BRAND.showAuthor only "save and repost". */
-export function footer(W, H, headshot, note) {
+/** The card footer: a rule and an optional mono note. */
+export function footer(W, H, note) {
   const y = H - 22 - 80, cy = y + 40;
   let s = `<line x1="48" y1="${y - 10}" x2="${W - 48}" y2="${y - 10}" stroke="${COL.line}" stroke-width="1.5"/>`;
-  if (!BRAND.showAuthor) {
-    s += T(W - 48, cy - 6, COPY.share.saveRepost, { size: 30, w: 650, anchor: 'end' });
-    s += T(W - 48, cy + 28, COPY.share.helpNetwork, { size: 27, fill: COL.ink2, anchor: 'end' });
-    return s;
-  }
-  s += `<clipPath id="hs"><circle cx="${48 + 32}" cy="${cy}" r="32"/></clipPath>`;
-  s += `<circle cx="80" cy="${cy}" r="36.5" fill="${COL.line}"/><circle cx="80" cy="${cy}" r="35" fill="${COL.paper}"/>`;
-  s += `<image href="${headshot}" x="48" y="${cy - 32}" width="64" height="64" clip-path="url(#hs)" preserveAspectRatio="xMidYMid slice"/>`;
-  s += T(128, cy - 6, BRAND.by, { size: 30, w: 650, ls: -0.3 });
-  s += T(128, cy + 28, BRAND.site, { size: 27, fill: COL.ink2 });
-  if (note) s += MONO(W / 2 + 20, cy + 8, note, { size: 19, fill: COL.ink3, ls: 1, anchor: 'middle' });
-  s += T(W - 48, cy - 6, COPY.share.saveRepost, { size: 30, w: 650, anchor: 'end' });
-  s += T(W - 48, cy + 28, COPY.share.helpNetwork, { size: 27, fill: COL.ink2, anchor: 'end' });
+  if (note) s += MONO(W / 2, cy + 8, note, { size: 19, fill: COL.ink3, ls: 1, anchor: 'middle' });
   return s;
 }
 
@@ -147,7 +132,7 @@ export function cardSVG(svgInner, opts, assets) {
     s += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${COL.sheet}" stroke="${COL.line}" stroke-width="1.5"/>`;
     s += `<svg x="${fx + 10}" y="${fy + 10}" width="${fw - 20}" height="${fh - 20}" viewBox="0 0 ${iw} ${ih}" preserveAspectRatio="xMidYMid meet" overflow="hidden">${svgInner}</svg>`;
   }
-  s += footer(W, H, assets.headshot, opts.note != null ? opts.note : (BRAND.showAuthor ? COPY.share.cardMid : ''));
+  s += footer(W, H, opts.note || '');
   return { W, H, svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><style>${assets.css}</style></defs>${s}</svg>` };
 }
 

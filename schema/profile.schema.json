@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/darnoux/employee-equivalent-headcount/schema/profile.schema.json",
-  "title": "Employee Equivalent Headcount profile (eeh.profile/1), by David Arnoux, heyarnoux.com",
+  "title": "Employee Equivalent Headcount profile (eeh.profile/1)",
   "description": "Aggregate counts only. Numbers, booleans and fixed values. No paths, names, prompts or free text.",
   "type": "object",
   "additionalProperties": false,
@@ -25,7 +25,6 @@
       "additionalProperties": false,
       "required": [
         "name",
-        "by",
         "url",
         "version"
       ],
@@ -34,13 +33,9 @@
           "type": "string",
           "const": "Employee Equivalent Headcount"
         },
-        "by": {
-          "type": "string",
-          "const": "David Arnoux"
-        },
         "url": {
           "type": "string",
-          "const": "https://heyarnoux.com"
+          "const": "https://github.com/darnoux/employee-equivalent-headcount"
         },
         "version": {
           "type": "string",

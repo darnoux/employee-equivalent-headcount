@@ -1,4 +1,4 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // Company benchmarks. First the primary chart, agent FTE from public statements (agents.js, web/data/agents.json).
 // Then the second view, method C, the revenue efficiency multiple. Revenue per employee / the private B2B SaaS median.
 // Pure SVG strings plus a small DOM mount. No requests outside this site, no inline style attributes.
@@ -143,7 +143,7 @@ export function pairSVG(c, d, o = {}) {
   return out;
 }
 
-// ---------- share card body. 1200 x 1500, bottom 260 px left free for the house footer.
+// ---------- share card body. 1200 x 1500, bottom 260 px left free for the footer.
 export function cardSVG(data, result) {
   const R = rows(data).filter(r => r.d.mult != null);
   const m = data.meta;

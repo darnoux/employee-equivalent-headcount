@@ -1,4 +1,4 @@
-// Leaderboard tests for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Leaderboard tests for Employee Equivalent Headcount
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import { handleSubmit, handleComment, parseIssueBody, context } from '../scripts
 import { buildBoard, loadCore } from '../scripts/build-leaderboard.mjs';
 import { rank, percentile, issueUrl, payloadText, MAX_URL, LB_COPY } from '../web/leaderboard.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';
@@ -42,19 +42,19 @@ const submit = (ctx, b, sender = OLD, now = NOW) => handleSubmit({ body: b, send
 
 test('valid submission is accepted, stored by user id and put on the board', { skip: !HAS_REAL && 'needs schema/examples/david-real.json' }, () => {
   const ctx = sandbox();
-  const res = submit(ctx, body(david, 'David Arnoux', 'heyarnoux'));
+  const res = submit(ctx, body(david, 'Jane Doe', 'janedoe'));
   assert.equal(res.outcome, 'accepted', res.comment);
   assert.equal(res.close, true);
   assert.ok(fs.existsSync(path.join(ctx.entriesDir, '1001.json')));
   const b = board(ctx);
   assert.equal(b.count, 1);
-  assert.equal(b.entries[0].name, 'David Arnoux');
+  assert.equal(b.entries[0].name, 'Jane Doe');
   assert.equal(b.entries[0].company, null, 'company hidden until verified by hand');
   assert.equal(b.entries[0].method_version, JSON.parse(fs.readFileSync(new URL('../core/params.json', import.meta.url), 'utf8')).method_version);
   assert.equal(b.entries[0].window.days, 80);
   assert.equal(b.entries[0].evidence, 'measured');
-  assert.match(res.comment, /heyarnoux\.com/);
-  assert.match(b.credit, /David Arnoux · heyarnoux\.com/);
+  assert.match(res.comment, /Employee Equivalent Headcount/);
+  assert.equal(b.credit, 'Employee Equivalent Headcount');
 });
 
 test('Action EEH equals browser EEH (measured only, recomputed from counts)', () => {
@@ -222,13 +222,13 @@ test('browser helpers: ranking tabs, percentile gate, prefilled issue URL', () =
   assert.equal(p.n, 35); assert.equal(p.pct, Math.round(26 / 35 * 100));
   assert.equal(percentile(rows, 3, 100).pct, null, 'hidden under 30 entries');
 
-  const { url, fallback } = issueUrl(david, 'David Arnoux', '<b>x</b>');
+  const { url, fallback } = issueUrl(david, 'Jane Doe', '<b>x</b>');
   assert.equal(fallback, false);
   assert.ok(url.length <= MAX_URL);
   const q = new URL(url).searchParams;
   assert.equal(q.get('template'), 'submit.yml');
   assert.deepEqual(JSON.parse(q.get('profile')), david);
-  assert.equal(q.get('display_name'), 'David Arnoux');
+  assert.equal(q.get('display_name'), 'Jane Doe');
   assert.equal(q.get('company'), null, 'refused company is not sent');
   assert.equal(new URL(url).origin + new URL(url).pathname, 'https://github.com/darnoux/employee-equivalent-headcount/issues/new');
   assert.equal(payloadText(david), JSON.stringify(david, null, 2));

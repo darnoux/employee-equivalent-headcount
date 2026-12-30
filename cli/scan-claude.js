@@ -1,4 +1,4 @@
-// Claude Code log scanner for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Claude Code log scanner for Employee Equivalent Headcount
 // Reads ~/.claude/projects/**/*.jsonl line by line, read only. Keeps counts only.
 // Files are spread over worker threads. Each worker streams its files with readline and returns numbers,
 // department keys and dedupe ids. Paths seen in tool calls stay in memory to find git repos and are never written.

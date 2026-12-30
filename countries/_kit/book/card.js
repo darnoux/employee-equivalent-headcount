@@ -69,14 +69,13 @@ function wrap(text,width,size,font='Space Grotesk',w=500){const out=[];let line=
  if(line)out.push(line);return out}
 function para(x,y,text,width,o={}){const size=o.size||18,lh=o.lh||Math.round(size*1.4),font=o.font||'Space Grotesk';
  const lines=wrap(text,width,size,font,o.w||500);let s='';lines.forEach((ln,i)=>{s+=T(x,y+i*lh,ln,{...o,size,font})});return {svg:s,h:lines.length*lh,n:lines.length}}
-// light footer: rule, the label footer line, a small heyarnoux.com
+// light footer: rule and the label footer line
 // the jobs line is fixed text (meta.labels.jobs_line_rule): it prints in the footer of every card and export, never in a droppable block
 const JOBS=L.jobs_line||'The figure counts hours of work. It says nothing about jobs lost.';
 const FOOT_H=78;
 function footer(Hh,extra){const y=Hh-26;let s=`<path d="${B.wline(56,y-52,W-56,y-52,91,0.8)}" fill="none" stroke="${C.line}" stroke-width="1.5"/>`;
  s+=T(56,y-26,JOBS,{size:16,w:700,fill:C.ink2});
- s+=T(56,y,extra||L.footer,{size:16,fill:C.ink3});
- s+=MONO(W-56,y,'heyarnoux.com',{size:16,fill:C.ink3,anchor:'end'});return s}
+ s+=T(56,y,extra||L.footer,{size:16,fill:C.ink3});return s}
 // patterns: pink hatch for assisted work
 const DEFS=`<defs><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${C.accTint}"/><line x1="0" y1="0" x2="0" y2="7" stroke="${C.acc}" stroke-width="2"/></pattern><pattern id="hpl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${C.accTint}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.acc}" stroke-width="1.4" opacity=".55"/></pattern></defs>`;
 

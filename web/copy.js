@@ -1,24 +1,17 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // Every public UI string lives here so one sweep checks them all (test/copy.test.mjs).
 // Other modules import COPY and may add their own section, for example COPY.gaps = {...}, inside their own file.
 
 // Where the page lives. index.html carries the same absolute URLs (canonical, og:url, og:image, twitter:image) and
 // test/web.test.mjs checks they start with SITE_URL. Change it here, then run `npm run meta` to rewrite index.html.
-// The page is served from docs.heyarnoux.com/eeh/, built by `npm run build:docs` (scripts/build-docs.mjs).
-export const SITE_URL = 'https://docs.heyarnoux.com/eeh/';
+// The GitHub Pages address that .github/workflows/pages.yml deploys to. Point it at your own host when you deploy elsewhere.
+export const SITE_URL = 'https://darnoux.github.io/employee-equivalent-headcount/web/';
 
 export const BRAND = {
   name: 'Employee Equivalent Headcount',
   short: 'EEH',
-  by: 'David Arnoux',
-  site: 'heyarnoux.com',
-  url: 'https://heyarnoux.com',
-  // Author branding (name, heyarnoux.com, headshot) on the page, the footer and the share cards. One switch.
-  // false: the page carries no author. true brings back the masthead byline, the kicker, the footer and the card footer.
-  showAuthor: false,
-  get credit() { return this.showAuthor ? 'Employee Equivalent Headcount by David Arnoux · heyarnoux.com' : 'Employee Equivalent Headcount'; },
-  get mark() { return this.showAuthor ? 'EEH · heyarnoux.com' : 'EEH'; },
-  bookUrl: 'https://heyarnoux.com/thegtmos',
+  credit: 'Employee Equivalent Headcount',
+  mark: 'EEH',
   repo: 'https://github.com/darnoux/employee-equivalent-headcount',
   method: 'https://github.com/darnoux/employee-equivalent-headcount/blob/main/docs/METHOD.md',
   privacy: 'https://github.com/darnoux/employee-equivalent-headcount/blob/main/docs/PRIVACY.md',
@@ -34,7 +27,6 @@ export const BRAND = {
 export const COPY = {
   brand: BRAND,
   hero: {
-    kicker: 'by David Arnoux · heyarnoux.com',
     title: 'What’s your Employee Equivalent Headcount?',
     // the first screen sets the title on two lines: the lead, then the name in pink with a hand drawn underline
     titleLead: 'What’s your',
@@ -43,7 +35,6 @@ export const COPY = {
     // the one quiet line over the org chart: whose work it is and the window it was measured on
     window: {
       demo: days => 'One founder’s example, measured on ' + days + ' days of work.',
-      demoAuthor: days => 'David’s own scan, measured on ' + days + ' days of work.',
       yours: days => 'Your scan, measured on ' + days + ' days of work.',
       shared: days => 'A shared scan, measured on ' + days + ' days of work.',
       manual: days => 'Typed in by hand, ' + days + ' days of work.',
@@ -91,18 +82,18 @@ export const COPY = {
     upload: 'Choose the file',
     drop: 'or drag it onto this box',
     paste: 'Paste it instead',
-    get step3() { return BRAND.showAuthor ? 'Your number and org chart replace David’s. Share the card.' : 'Your number and org chart replace the example. Share the card.'; },
+    step3: 'Your number and org chart replace the example. Share the card.',
     tipHumans: 'Team of five? Add --humans 5',
     tipExclude: 'Leave a client out with --exclude name',
     tipAgent: 'Run it inside Claude Code or Codex',
     tipManual: 'No terminal? Type rough numbers in',
     manualTitle: 'Type rough numbers in',
-    get demo() { return BRAND.showAuthor ? 'Show David’s example again' : 'Show the example again'; },
+    demo: 'Show the example again',
     perDept: 'Count per department'
   },
   demo: {
-    get label() { return BRAND.showAuthor ? 'David Arnoux, 80 days' : 'Solo founder, 80 days'; },
-    get note() { return BRAND.showAuthor ? 'Real scan of David Arnoux’s own Claude Code and git history.' : 'Real scan of one founder’s own Claude Code and git history.'; },
+    label: 'Solo founder, 80 days',
+    note: 'Real scan of one founder’s own Claude Code and git history.',
     shared: 'Shared result',
     sharedNote: 'Opened from a share link. The link holds counts only.',
     yours: 'Your result',
@@ -174,8 +165,6 @@ export const COPY = {
     copyFail: 'Copy failed. Select the address bar and copy it.',
     fail: 'The image could not be drawn in this browser. Try Chrome or Firefox.',
     busy: 'Drawing',
-    saveRepost: 'save and repost',
-    helpNetwork: 'to help your network',
     cardHeadline: (eeh, humans) => (humans === 1 ? 'One human' : humans + ' humans') + ' plus my agents add up to ' + eeh + ' full time people.',
     // the wide card prints the number and its label first, so its headline names only who did the work
     cardHeadlineWide: humans => (humans === 1 ? 'One human' : humans + ' humans') + ' plus my agents.',
@@ -185,10 +174,7 @@ export const COPY = {
     cardSubShort: (band, conf, days) => 'Range ' + band + ', ' + conf + '. Measured on ' + days + ' days of work.',
     cardSub: (band, conf, manual, days) => 'Range ' + band + ', ' + conf + '. Measured on ' + days + ' days of work, from ' + (manual ? 'numbers I typed in.' : 'my own logs.'),
     // the card speaks in the first person (my agents, my logs), so its figure label drops the page's YOUR
-    cardFigure: 'ORG CHART',
-    cardMid: 'heyarnoux.com/eeh',
-    // on a card made from someone else's scan, the footer credits the method so the headshot is not read as theirs
-    cardMidOther: 'method by David Arnoux · heyarnoux.com/eeh'
+    cardFigure: 'ORG CHART'
   },
   input: {
     pasteLabel: 'Paste eeh-profile.json',
@@ -233,11 +219,7 @@ export const COPY = {
     code: 'See the code'
   },
   foot: {
-    name: 'David Arnoux',
-    site: 'heyarnoux.com',
-    credit: 'Employee Equivalent Headcount is an open method by David Arnoux.',
-    creditAnon: 'Employee Equivalent Headcount is an open method.',
-    book: 'More on running GTM with agents in The GTM OS book',
+    credit: 'Employee Equivalent Headcount is an open method.',
     license: 'MIT licence. Fonts under the SIL Open Font License.'
   },
   errors: {

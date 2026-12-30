@@ -1,4 +1,4 @@
-// EEH profile checksum, by David Arnoux · heyarnoux.com
+// EEH profile checksum
 // Catches accidental hand edits only. Anyone can recompute it, so it proves nothing about who made the file.
 // Pure JS SHA-256, no Node or browser APIs, so it runs everywhere.
 

@@ -101,7 +101,7 @@ function build(){
  let ly=PY1+98;
  s+=T(X0+8,ly,'* Range economy, placed at a scenario value. Ethiopia and Nigeria have no national adoption data and are not placed.',{size:16,w:500,fill:GREY});
  const n=notes(ly);s+=n.svg;
- s+=footer(K.FOOTY,'save it before your 2027 headcount plan');
+ s+=footer(K.FOOTY);
  window.__ambig=[...PL.ambig,...PLI.ambig];
  window.__values=Object.fromEntries(rows.map(r=>[r.iso3,{x_pct:r.quadrant.x_pct,y:r.quadrant.y,inset:inZoom(r)}]));
  return s;

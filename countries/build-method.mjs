@@ -287,7 +287,7 @@ tick_c   = Pmid_c + A_c,  low_c = Plow_c + A_low_c,  high_c = Phigh_c + A_high_c
 <div class="tw"><table><thead><tr><th>Input</th><th>Value in use</th><th>Period</th><th>Status</th><th>Source</th></tr></thead><tbody>${regNew.map(r => regRow(r)).join('')}</tbody></table></div>
 <details><summary>Inputs registered by earlier versions and still in use (${regOld.length})</summary><div class="tw"><table><thead><tr><th>Input</th><th>Value in use</th><th>Period</th><th>Status</th><th>Source</th></tr></thead><tbody>${regOld.map(r => regRow(r, true)).join('')}</tbody></table></div></details>
 
-<footer>${esc(L.footer)} Method ${esc(D.meta.method)}, data built ${esc(D.meta.built)}. heyarnoux.com</footer>
+<footer>${esc(L.footer)} Method ${esc(D.meta.method)}, data built ${esc(D.meta.built)}.</footer>
 </main></body></html>
 `;
 let out = html;

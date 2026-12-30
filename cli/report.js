@@ -1,4 +1,4 @@
-// Local HTML report for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Local HTML report for Employee Equivalent Headcount
 // Built only from the profile counts and the compute() result. No external files, fonts or scripts.
 import { DEPARTMENTS, DEPARTMENT_LABELS, fmt } from '../core/ee.js';
 
@@ -60,7 +60,7 @@ ${floor(r.ee.mid)}
   const a = profile.agents || {};
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Employee Equivalent Headcount · David Arnoux · heyarnoux.com</title>
+<title>Employee Equivalent Headcount</title>
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -88,7 +88,7 @@ footer a{color:${PEN}}
 @media (max-width:600px){.big{font-size:64px}h1{font-size:30px}}
 </style></head>
 <body><main>
-<p class="kicker">Employee Equivalent Headcount · by David Arnoux · heyarnoux.com</p>
+<p class="kicker">Employee Equivalent Headcount</p>
 <h1>Your agents add up to a team</h1>
 ${heroBlock(result, ranked)}
 <h2>Org chart</h2>
@@ -103,7 +103,7 @@ ${flags ? `<h2>Notes</h2><ul>${flags}</ul>` : ''}
 <h2>How this was counted</h2>
 <p>Two estimates per department, one from what was shipped and one from agent active hours, blended by a fixed rule. Every constant has a public source. Method ${esc(result.method_version)}, sources: ${esc(result.sources.join(', '))}.</p>
 <p>This file was made on your machine from counts only. Nothing was sent anywhere.</p>
-<footer><span>Employee Equivalent Headcount by David Arnoux · heyarnoux.com</span><a href="https://heyarnoux.com">Make yours at heyarnoux.com/eeh</a></footer>
+<footer><span>Employee Equivalent Headcount</span><a href="https://github.com/darnoux/employee-equivalent-headcount">Method and code</a></footer>
 </main></body></html>
 `;
 }

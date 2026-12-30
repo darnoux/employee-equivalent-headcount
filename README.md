@@ -1,11 +1,13 @@
-# Employee Equivalent Headcount (EEH), by David Arnoux · heyarnoux.com
+# Employee Equivalent Headcount (EEH)
 
 How many people do your agents add up to? And how many AI employees does your country have?
 
 EEH counts AI work in full time people. One AI employee is 1,736 hours of accepted work a year, the OECD average for a worker in 2025. This repo holds both models, their data, their tests and their method docs. It is open source under MIT. Pull requests are welcome.
 
-- **Companies and teams.** A local scanner reads your Claude Code, Codex and git history. It counts what your agents shipped across product, marketing, sales, ops and people. Then it turns that into a headcount with a range, for example "EEH 16, range 3.2 to 45". Try it live at [docs.heyarnoux.com/eeh/](https://docs.heyarnoux.com/eeh/).
+- **Companies and teams.** A local scanner reads your Claude Code, Codex and git history. It counts what your agents shipped across product, marketing, sales, ops and people. Then it turns that into a headcount with a range, for example "EEH 16, range 3.2 to 45".
 - **Countries.** A model for 36 economies, 24 estimates and 12 ranges, built from public surveys, labour statistics and agent spend.
+
+Live version: [docs.heyarnoux.com/eeh/](https://docs.heyarnoux.com/eeh/). To run the page from this repo, serve the folder over http and open `web/`.
 
 ## Run it on your own work
 
@@ -64,7 +66,7 @@ node build-method.mjs     # the method page
 ## Method
 
 - Companies and teams, short version [docs/METHOD-companies.md](docs/METHOD-companies.md). Full pre-registered method [docs/METHOD.md](docs/METHOD.md). Sensitivity run [docs/SENSITIVITY.md](docs/SENSITIVITY.md).
-- Countries [docs/METHOD-countries.md](docs/METHOD-countries.md). Full page with every input and source `countries/method.html`.
+- Countries [docs/METHOD-countries.md](docs/METHOD-countries.md). Full page with every input and source [countries/method.html](countries/method.html).
 
 Every constant is registered with a date and a source. Public evidence is linked where it exists. The rest are labelled as assumptions. If you disagree with one, open an issue or a pull request with a better source.
 
@@ -86,7 +88,7 @@ test/       company tests
 npm test
 ```
 
-This runs the company tests and the country tests. Some company tests need David's own scan, which powers the live demo and is not published here. They skip without it.
+This runs the company tests and the country tests. Some company tests need the maintainer's own scan, which powers the live demo and is not published here. They skip without it.
 
 ## Contributing
 
@@ -94,8 +96,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). New data needs a primary source. Nobody'
 
 ## Cite as
 
-Arnoux, David (2026). Employee Equivalent Headcount (EEH), company method 1.2.0 and country method O-1.2.0. heyarnoux.com. https://github.com/darnoux/employee-equivalent-headcount
+darnoux (2026). Employee Equivalent Headcount (EEH), company method 1.2.0 and country method O-1.2.0. https://github.com/darnoux/employee-equivalent-headcount
 
 ## License
 
-MIT, Copyright (c) 2026 David Arnoux. Made by [David Arnoux](https://heyarnoux.com).
+MIT. See [LICENSE](LICENSE).

@@ -1,10 +1,10 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // The page. Computes in the browser with the same core the CLI uses (../core/ee.js), no build step.
 // Hosting: GitHub Pages serves the repository root as is. The app lives at /web/ and reads ../core and ../schema
 // with relative paths only, so it works at any base path.
 // Other modules mount into empty sections: bench.js, map.js, gaps.js, leaderboard.js each export mount(el, result, profile).
 
-import { compute, fmt, DEPARTMENTS, DEPARTMENT_LABELS } from '../core/ee.js';
+import { compute, fmt, DEPARTMENTS, DEPARTMENT_LABELS, GENERATOR } from '../core/ee.js';
 import { validate } from '../core/validate.js';
 import { seal, check } from '../core/integrity.js';
 import { COPY, BRAND } from './copy.js';
@@ -30,32 +30,27 @@ const isPublic = () => !!BRAND.cliPublic;
 
 function renderShell() {
   $('.skip').textContent = COPY.nav.skip;
-  $('#mast').innerHTML = mastHtml(BRAND.showAuthor);
-  $('#foot').innerHTML = footHtml(BRAND.showAuthor);
+  $('#mast').innerHTML = mastHtml();
+  $('#foot').innerHTML = footHtml();
   renderDiy();
 }
 
-/** Masthead as HTML. Pure, so the test can check both states of BRAND.showAuthor. */
-export function mastHtml(author) {
-  const by = author ? '<span class="logo-by">by ' + h(BRAND.by) + '</span>' : '';
-  const site = author ? '<a class="site" href="' + h(BRAND.url) + '" rel="noopener">' + h(BRAND.site) + '</a>' : '';
-  return `<a class="logo" href="#main" aria-label="${h(BRAND.name)}"><b>${h(BRAND.short)}</b>${by}</a>
-    <nav aria-label="Sections"><a class="keep" href="#diy">${h(COPY.nav.diy)}</a>${site}</nav>`;
+/** Masthead as HTML. Pure, for the test. */
+export function mastHtml() {
+  return `<a class="logo" href="#main" aria-label="${h(BRAND.name)}"><b>${h(BRAND.short)}</b></a>
+    <nav aria-label="Sections"><a class="keep" href="#diy">${h(COPY.nav.diy)}</a></nav>`;
 }
 
-/** Page footer as HTML. With the author off it keeps only the method line and the licence. */
-export function footHtml(author) {
-  if (!author) return `<div class="mid">${h(COPY.foot.creditAnon)}<br><a href="${h(BRAND.bookUrl)}" rel="noopener">${h(COPY.foot.book)}</a><br><small>${h(COPY.foot.license)}</small></div>`;
-  return `<img src="img/david-arnoux.png" width="64" height="64" alt="David Arnoux">
-    <div><div class="t1">${h(COPY.foot.name)}</div><div class="t2"><a href="${h(BRAND.url)}" rel="noopener">${h(COPY.foot.site)}</a></div></div>
-    <div class="mid">${h(COPY.foot.credit)}<br><a href="${h(BRAND.bookUrl)}" rel="noopener">${h(COPY.foot.book)}</a><br><small>${h(COPY.foot.license)}</small></div>`;
+/** Page footer as HTML: the method line and the licence. */
+export function footHtml() {
+  return `<div class="mid">${h(COPY.foot.credit)}<br><small>${h(COPY.foot.license)}</small></div>`;
 }
 
 // ---------- first screen: the question, one button, example org charts. Nothing else.
 /** The quiet line over the org chart: whose work, the window, the range. Pure, for the test. */
-export function heroLine(r, source, author, label = '') {
+export function heroLine(r, source, _unused, label = '') {
   const w = COPY.hero.window, days = r.window.days;
-  const who = source === 'demo' ? (author ? w.demoAuthor : w.demo) : source === 'example' ? d => w.example(d, label) : (w[source] || w.yours);
+  const who = source === 'demo' ? w.demo : source === 'example' ? d => w.example(d, label) : (w[source] || w.yours);
   const conf = COPY.result.confidenceLabel[r.confidence] || r.confidence;
   const d = r.display;
   // Method 1.2.0. No agent EE but unchecked output: no EEH in the headline, the output-only reading and a request for agent logs.
@@ -72,10 +67,8 @@ const UNDERLINE = '<svg class="h1-ul" viewBox="0 0 300 24" preserveAspectRatio="
   '<path d="M2 6 C40 1 92 12 148 5 S248 1 298 7" stroke-width="3.2"/></svg>';
 
 /** The first screen as HTML. Pure, so the test can check it carries no scan specific number. */
-export function heroHtml(examples, author) {
-  const kicker = author ? `<p class="kicker">${h(COPY.hero.kicker).replace(h(BRAND.site), `<a href="${h(BRAND.url)}" rel="noopener">${h(BRAND.site)}</a>`)}</p>` : '';
-  return `${kicker}
-    <h1><span class="h1-lead">${h(COPY.hero.titleLead)}</span> <span class="h1-name">${h(COPY.hero.titleName)}${UNDERLINE}</span></h1>
+export function heroHtml(examples) {
+  return `<h1><span class="h1-lead">${h(COPY.hero.titleLead)}</span> <span class="h1-name">${h(COPY.hero.titleName)}${UNDERLINE}</span></h1>
     <p class="hero-sub hero-lede">${h(COPY.hero.lede)}</p>
     <div class="cta"><a class="btn" href="#diy">${h(COPY.hero.cta)}</a></div>
     <p class="hero-sub">${h(COPY.hero.sub)}</p>
@@ -83,8 +76,8 @@ export function heroHtml(examples, author) {
 }
 
 function renderHero() {
-  $('#hero').innerHTML = heroHtml(state.examples, BRAND.showAuthor);
-  // a page banner that sits on the title (the docs site's book card) lays itself out again on resize, once the title exists
+  $('#hero').innerHTML = heroHtml(state.examples);
+  // anything laid out against the title runs again on resize, once the title exists
   setTimeout(() => window.dispatchEvent(new Event('resize')), 500);
   document.querySelectorAll('#hero .ex').forEach(a => a.addEventListener('click', e => {
     const it = state.examples[+a.dataset.ex];
@@ -164,7 +157,7 @@ function renderOrg() {
   const oc = pageChart();
   const wasOpen = !!(document.getElementById('compare') || {}).open;
   $('#org').innerHTML = `<div class="fig-h"><span class="n">${h(COPY.org.figure)}</span><span class="t">${h(COPY.org.title)}</span><span class="mark">${h(BRAND.mark)}</span></div>
-    ${heroLine(state.result, state.source, BRAND.showAuthor, state.label)}
+    ${heroLine(state.result, state.source, false, state.label)}
     <div id="org-svg">${oc.svg}</div>
     <div class="actions">
       <button class="btn" id="sh-tall" type="button">${h(COPY.share.png)}<small>${h(COPY.share.pngHint)}</small></button>
@@ -183,7 +176,7 @@ function renderOrg() {
 /** Inner drawing plus options for the org chart share card. Exposed for tests and the OG image. */
 export function cardOptions(result, chartOut, size, source = 'demo') {
   const conf = COPY.result.confidenceLabel[result.confidence] || result.confidence;
-  const note = !BRAND.showAuthor ? '' : source === 'demo' ? COPY.share.cardMid : COPY.share.cardMidOther;
+  const note = '';
   const d = result.display;
   if (d.status === 'output_only') {
     // No EEH on the card. The output-only reading shows as unchecked and the big number is replaced by words.
@@ -423,7 +416,7 @@ export function buildManualProfile(values, params, now = new Date()) {
   }
   const profile = {
     schema: 'eeh.profile/1',
-    generator: { name: BRAND.name, by: BRAND.by, url: BRAND.url, version: '0.1.0' },
+    generator: { ...GENERATOR, version: '0.1.0' },
     method_version: params.method_version,
     window: { from, to, days },
     humans: Math.max(1, humans),
@@ -528,7 +521,7 @@ async function loadDemo() {
     const prof = await getJSON('../schema/examples/david-real.json');
     setProfile(prof, { label: COPY.demo.label, note: COPY.demo.note });
   } catch {
-    // The open source copy ships without David's own scan, so the demo falls back to the illustrative solo builder.
+    // The open source copy ships without the maintainer's own scan, so the demo falls back to the illustrative solo builder.
     const prof = await getJSON('../schema/examples/solo-builder.json');
     setProfile(prof, { label: 'Solo builder, illustrative', note: 'An illustrative profile. Scan your own to replace it.' });
   }

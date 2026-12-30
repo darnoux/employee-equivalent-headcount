@@ -1,4 +1,4 @@
-// CLI tests for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// CLI tests for Employee Equivalent Headcount
 // Builds a synthetic home folder with Claude Code, Codex and git data full of canary strings, runs the scanner,
 // then checks the counts and that no canary reaches the profile, the report, stdout or stderr.
 import test from 'node:test';
@@ -88,13 +88,13 @@ const P = RUN.r.status === 0 ? JSON.parse(fs.readFileSync(RUN.out, 'utf8')) : nu
 
 test('the CLI runs, prints the banner and writes a valid sealed profile', () => {
   assert.equal(RUN.r.status, 0, RUN.r.stderr);
-  assert.match(RUN.r.stdout, /Employee Equivalent Headcount · by David Arnoux · heyarnoux\.com/);
+  assert.match(RUN.r.stdout, /Employee Equivalent Headcount/);
   assert.match(RUN.r.stdout, /EEH [0-9.,]+, range [0-9.,]+ to [0-9.,]+/);
   const v = validate(schema, P);
   assert.equal(v.ok, true, v.errors.join('; '));
   assert.equal(check(P), true);
-  assert.equal(P.generator.by, 'David Arnoux');
-  assert.ok(fs.readFileSync(RUN.rep, 'utf8').includes('heyarnoux.com'));
+  assert.equal(P.generator.url, 'https://github.com/darnoux/employee-equivalent-headcount');
+  assert.ok(fs.readFileSync(RUN.rep, 'utf8').includes('https://github.com/darnoux/employee-equivalent-headcount'));
 });
 
 test('CANARY: no planted prompt, path, repo, email, key or client name leaks anywhere', () => {

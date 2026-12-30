@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Employee Equivalent Headcount CLI, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount CLI
 // Scans your local Claude Code, Codex and git history read only, then writes an eeh.profile/1 file of counts.
 // Nothing leaves your machine. This program imports no network module and starts no process other than git.
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const readJSON = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const VERSION = readJSON('package.json').version;
-const BANNER = 'Employee Equivalent Headcount · by David Arnoux · heyarnoux.com';
+const BANNER = 'Employee Equivalent Headcount';
 
 const HELP = `${BANNER}
 
@@ -231,7 +231,7 @@ export async function run(o, io = { out: s => process.stdout.write(s), err: s =>
 
   let profile = {
     schema: 'eeh.profile/1',
-    generator: { name: 'Employee Equivalent Headcount', by: 'David Arnoux', url: 'https://heyarnoux.com', version: VERSION },
+    generator: { name: 'Employee Equivalent Headcount', url: 'https://github.com/darnoux/employee-equivalent-headcount', version: VERSION },
     method_version: params.method_version,
     window: { from: iso(from), to: iso(to), days },
     humans: o.humans,
@@ -294,7 +294,7 @@ export async function run(o, io = { out: s => process.stdout.write(s), err: s =>
   if (o.out) lines.push(`  Profile written to ${shown(o.out)}. It holds counts only. Open it to see every field.`);
   if (reportPath) lines.push(`  Report written to ${shown(reportPath)}.`);
   if (ledgerPath) lines.push(`  Merge ledger written to ${shown(ledgerPath)}, for eeh merge. ${LEDGER_PRIVACY}`);
-  lines.push('  Nothing was sent anywhere. Compare and share at heyarnoux.com/eeh');
+  lines.push('  Nothing was sent anywhere.');
   lines.push('');
   io.out(lines.join('\n') + '\n');
   return { ok: true, profile, result, ranked, secs, debug: { claude: { files: claude.filesTotal, ok: claude.filesOk, bytes: claude.bytes, skippedTmp: claude.skippedTmp, skippedBig: claude.skippedBig }, git: git && Object.fromEntries(Object.entries(git).filter(([, x]) => typeof x !== 'object')), codex: codex && { sessions: codex.sessions, files: codex.filesTotal } } };

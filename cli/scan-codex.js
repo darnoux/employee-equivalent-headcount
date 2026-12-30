@@ -1,4 +1,4 @@
-// Codex log scanner for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Codex log scanner for Employee Equivalent Headcount
 // Reads every .jsonl and .jsonl.zst under ~/.codex/sessions (up to 6 folders deep), read only, one whole file at a time. Keeps counts only.
 import fs from 'node:fs';
 import path from 'node:path';

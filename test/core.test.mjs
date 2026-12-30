@@ -1,4 +1,4 @@
-// Core tests for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Core tests for Employee Equivalent Headcount
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import { compute, fmt, sig2, DEPARTMENTS, EVIDENCE, CONFIDENCE_CAP, AGREEMENT } 
 import { validate, freeStringSchemas } from '../core/validate.js';
 import { checksum, seal, check, sha256 } from '../core/integrity.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';
@@ -26,8 +26,8 @@ test('every example validates against the schema and carries a valid checksum', 
     const v = validate(schema, p);
     assert.equal(v.ok, true, n + ': ' + v.errors.join('; '));
     assert.equal(check(p), true, n + ' checksum');
-    assert.equal(p.generator.by, 'David Arnoux');
-    assert.equal(p.generator.url, 'https://heyarnoux.com');
+    assert.equal(p.generator.by, undefined);
+    assert.equal(p.generator.url, 'https://github.com/darnoux/employee-equivalent-headcount');
   }
 });
 

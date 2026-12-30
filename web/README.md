@@ -1,6 +1,6 @@
 # web/
 
-The Employee Equivalent Headcount app by David Arnoux · heyarnoux.com. Static files, no build step, no third-party requests.
+The Employee Equivalent Headcount app. Static files, no build step, no third-party requests.
 
 ## Hosting
 
@@ -11,7 +11,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000/web/
 ```
 
-Two switches in `copy.js` cover going live. `SITE_URL` is the public address. `index.html` carries it in the canonical, `og:url`, `og:image` and `twitter:image` tags, so after changing it run `npm run meta` (a test fails while they disagree). It defaults to the GitHub Pages address. heyarnoux.com/eeh can replace it once that address serves this folder. `BRAND.cliPublic` stays false while the repository is private. The page then shows 2 steps (type rough numbers in, see the result) and no GitHub links. Set it to true when the repository opens and the 3 steps come back (run the scan, drop the file, see the result).
+Two switches in `copy.js` cover going live. `SITE_URL` is the public address. `index.html` carries it in the canonical, `og:url`, `og:image` and `twitter:image` tags, so after changing it run `npm run meta` (a test fails while they disagree). It defaults to the GitHub Pages address. `BRAND.cliPublic` stays false while the repository is private. The page then shows 2 steps (type rough numbers in, see the result) and no GitHub links. Set it to true when the repository opens and the 3 steps come back (run the scan, drop the file, see the result).
 
 The page runs under `default-src 'self'`, plus `data:` and `blob:` for images and fonts so the share PNG can be drawn. Never set inline `style` attributes from JavaScript, the policy blocks them.
 
@@ -20,18 +20,18 @@ The page runs under `default-src 'self'`, plus `data:` and `blob:` for images an
 | file | what it does |
 |---|---|
 | `index.html` | Empty shells and the mount points `#bench`, `#map`, `#gaps`, `#leaderboard`. |
-| `app.js` | Loads params, baselines and schema. Loads `../schema/examples/david-real.json` as the demo (falls back to `solo-builder.json` in this repo, which does not publish David's own scan), or a profile from the share link hash. Paste, upload or type a profile in. Computes with `core/ee.js`, renders the result, the org chart and the one human comparison. Calls `mount(el, result, profile)` from `gaps.js`, `bench.js`, `map.js` and `leaderboard.js` after every change. Exposes `window.EEH`. |
+| `app.js` | Loads params, baselines and schema. Loads `../schema/examples/david-real.json` as the demo (falls back to `solo-builder.json` in this repo, which does not publish the maintainer's own scan), or a profile from the share link hash. Paste, upload or type a profile in. Computes with `core/ee.js`, renders the result, the org chart and the one human comparison. Calls `mount(el, result, profile)` from `gaps.js`, `bench.js`, `map.js` and `leaderboard.js` after every change. Exposes `window.EEH`. |
 | `copy.js` | Every public string. Other modules add their own section (`COPY.bench = {...}`) in their own file. |
-| `iso.js` | Drawing kit in the GTM OS book look: `T`, `SER`, `MONO`, `HAND`, `wline`, `wrect`, `ring`, `arrow`, `hatch`, `hatchTop`, `cube`, `robot`, `makeIso` (projection `I.P`, `I.box`, `I.plate`, `I.tZ`). |
+| `iso.js` | Drawing kit in the book look: `T`, `SER`, `MONO`, `HAND`, `wline`, `wrect`, `ring`, `arrow`, `hatch`, `hatchTop`, `cube`, `robot`, `makeIso` (projection `I.P`, `I.box`, `I.plate`, `I.tZ`). |
 | `orgchart.js` | `orgChart(result, { measured, humansByDept, gaps, width, perRow, textScale })` returns `{ svg, inner, w, h, unit }`. |
-| `share.js` | `exportCard(svgInner, opts)` returns a branded PNG. See below. |
+| `share.js` | `exportCard(svgInner, opts)` returns a PNG. See below. |
 | `book.css` | Page styles. 8px grid, 16px minimum text, 44px touch targets. |
 | `fonts/` | Young Serif, Space Grotesk, Architects Daughter, Geist Mono. All SIL OFL, see `fonts/LICENSES.md`. |
-| `og.png` | Static 1200 x 630 link preview, the wide share card of David's scan. Metadata stripped. |
+| `og.png` | Static 1200 x 630 link preview, the wide share card of the demo scan. Metadata stripped. |
 
 ## exportCard(svgInner, opts)
 
-Returns `Promise<{ blob, url, svg, width, height }>`. Fonts and the headshot are inlined as data URIs. With `BRAND.showAuthor` true the house footer (headshot, David Arnoux, heyarnoux.com, "save and repost") is baked in. While it is false (the current default) the page, the footer and the cards carry no author, only "save and repost". Flip it in `copy.js`, then run `npm run meta` so index.html follows.
+Returns `Promise<{ blob, url, svg, width, height }>`. Fonts are inlined as data URIs. The footer is a plain rule plus `opts.note` when you set one.
 
 - `opts.size = 'tall'` gives 1200 x 1500 with a kicker, headline, sub line and your drawing in a Figure 1 frame. `'wide'` gives 1200 x 630 with the big number on the left.
 - `opts.innerW`, `opts.innerH` (or `width`, `height`) give the size of your drawing.

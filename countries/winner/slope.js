@@ -52,7 +52,7 @@ function build(){
  window.__sideBottom=sy;
  s=back+front+s;
  const n=notes(yEnd);s+=n.svg;
- s+=footer(K.FOOTY,'save it before your 2027 headcount plan');
+ s+=footer(K.FOOTY);
  return s;
 }
 mount(build);

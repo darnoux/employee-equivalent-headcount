@@ -1,6 +1,6 @@
 # Benchmarks and the country map
 
-Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+Employee Equivalent Headcount
 
 Two outside-in views sit next to your scan on the page. They use different methods from the scan (methods C and D in `docs/METHOD.md`), so each has its own chart. Your own number stays off these charts and their PNGs.
 
@@ -140,4 +140,4 @@ Gaps. No per-country ChatGPT or Similarweb table was used (paywalled). Taiwan an
 
 ## Sharing
 
-Both panels export through `exportCard()` in `web/share.js` as 1200 x 1500 PNGs with the house footer (David Arnoux · heyarnoux.com). The company card rings Anthropic in navy pen. The map card carries the illustrative caveat and the top 10 for the active metric.
+Both panels export through `exportCard()` in `web/share.js` as 1200 x 1500 PNGs with a plain footer rule. The company card rings Anthropic in navy pen. The map card carries the illustrative caveat and the top 10 for the active metric.

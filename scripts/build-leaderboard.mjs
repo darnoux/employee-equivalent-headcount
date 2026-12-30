@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rebuilds web/data/leaderboard.json from leaderboard/entries/*.json.
-// Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 //
 // Every entry is recomputed from its stored counts with core/ee.js (measured only), so a method or
 // params change flows through on the next build. Numbers a user typed are never read.
@@ -87,7 +87,7 @@ export function buildBoard(entries, core) {
   return {
     schema: BOARD_SCHEMA,
     generator: GENERATOR,
-    credit: 'Employee Equivalent Headcount by David Arnoux · heyarnoux.com',
+    credit: 'Employee Equivalent Headcount',
     method_version: core.params.method_version,
     params_version: core.params.params_version,
     ranked_on: 'measured_only',

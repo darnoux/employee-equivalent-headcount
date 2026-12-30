@@ -1,4 +1,4 @@
-// EEH plausibility checks for the leaderboard, by David Arnoux · heyarnoux.com
+// EEH plausibility checks for the leaderboard
 // Pure ESM, no Node imports. Used by the GitHub Action (scripts/ingest-entry.mjs, scripts/build-leaderboard.mjs)
 // and by the web app (web/leaderboard.js) so both sides apply the same rules.
 //

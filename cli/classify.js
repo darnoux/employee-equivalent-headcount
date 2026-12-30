@@ -1,4 +1,4 @@
-// Department classifier for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Department classifier for Employee Equivalent Headcount
 // Order (METHOD.md): tool name first, then file path and working folder keywords, then skill or subagent name.
 // Everything here runs in memory. Paths, commands and content are matched and dropped. Only department keys,
 // artifact keys and numbers leave this module (plus a distinct key used for in-memory dedupe, never written).

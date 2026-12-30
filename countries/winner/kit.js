@@ -3,6 +3,10 @@
 const INK='#141414',GREY='#6F6E69',FAINT='#A8A6A0',BAR='#1F3A93',WHISK='#7A7974',SANS='"Inter Tight","Inter",system-ui,sans-serif',EMO='"Apple Color Emoji"';
 const W=1200,H=1500,X0=56,X1=W-64,FOOTY=H-60,URLY=H-122,EMX=920;
 const D=window.EEH,L=D.meta.labels;
+// The footer identity comes from ../_kit/house.js (window.HOUSE: name, brands, photo, save, url). Plain mode draws
+// no footer and points the method row at the repository. It is on when HOUSE is null or the page has ?plain=1.
+const HOUSE=window.HOUSE||null,PLAIN=!HOUSE||new URLSearchParams(location.search).get('plain')==='1';
+const REPO='github.com/darnoux/employee-equivalent-headcount';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const f=v=>(+v).toFixed(1);
 const T=(x,y,s,o={})=>`<text${o.cls?` class="${o.cls}"`:''} x="${f(x)}" y="${f(y)}" font-family='${o.font||SANS}' font-weight="${o.w||700}" font-size="${o.size||20}" fill="${o.fill||INK}" text-anchor="${o.anchor||'start'}"${o.ls!=null?` letter-spacing="${o.ls}"`:''}${o.op!=null?` opacity="${o.op}"`:''}${o.rot!=null?` transform="rotate(${o.rot} ${f(x)} ${f(y)})"`:''}>${esc(s)}</text>`;
@@ -32,19 +36,20 @@ function head(sub,y=96){let s='';const full=TITLE_A+' '+TITLE_B;let size=54;
 // two significant figures, same rule as fmtSig in compute.mjs (used only where the data has no display string)
 const sig2=x=>Number(x.toPrecision(2));
 function fmtSig(x){const a=Math.abs(x);const t=v=>{const r=sig2(v);return Math.abs(r)>=100?String(r):r.toPrecision(2)};if(a>=1e6)return t(x/1e6)+'M';if(a>=1e3){const k=sig2(x/1e3);return k>=1000?t(x/1e6)+'M':t(x/1e3)+'k'}return t(x)}
-// house footer: headshot ring, name, brands left. Save and repost lines right.
-function footer(y,save){
- let s='';const R=X1;
- s+=`<clipPath id="ftc"><circle cx="${X0+44}" cy="${y}" r="34"/></clipPath><image href="../_kit/david-headshot.png" x="${X0+10}" y="${y-34}" width="68" height="68" clip-path="url(#ftc)"/><circle cx="${X0+44}" cy="${y}" r="36" fill="none" stroke="#D9D4C7" stroke-width="3"/>`;
- s+=T(X0+96,y-6,'David Arnoux',{size:28,w:800});
- s+=T(X0+96,y+26,'looot.ai | heyarnoux.com',{size:22,w:500,fill:GREY});
- const sw=mw(save,26,800),rw=mw('and repost to help your network',22,500);
+// house footer (only with HOUSE and not plain): photo ring, name, brands left. HOUSE.save and HOUSE.share lines right.
+function footer(y){
+ if(PLAIN)return '';
+ let s='';const R=X1,save=HOUSE.save,share=HOUSE.share;
+ s+=`<clipPath id="ftc"><circle cx="${X0+44}" cy="${y}" r="34"/></clipPath><image href="${esc(HOUSE.photo)}" x="${X0+10}" y="${y-34}" width="68" height="68" clip-path="url(#ftc)"/><circle cx="${X0+44}" cy="${y}" r="36" fill="none" stroke="#D9D4C7" stroke-width="3"/>`;
+ s+=T(X0+96,y-6,HOUSE.name,{size:28,w:800});
+ s+=T(X0+96,y+26,HOUSE.brands,{size:22,w:500,fill:GREY});
+ const sw=mw(save,26,800),rw=mw(share,22,500);
  const bx=R-sw-34;
  s+=`<path d="M${f(bx)} ${y-30} h18 v26 l-9 -7 l-9 7 z" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
  s+=T(R,y-8,save,{size:26,w:800,anchor:'end'});
  const rx=R-rw-34,ry=y+18;
  s+=`<g fill="none" stroke="${GREY}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M${f(rx)} ${ry-2} v-5 a4 4 0 0 1 4 -4 h12 l-3 -3 M${f(rx+16)} ${ry-11} l-3 3"/><path d="M${f(rx+20)} ${ry} v5 a4 4 0 0 1 -4 4 h-12 l3 3 M${f(rx+4)} ${ry+9} l3 -3"/></g>`;
- s+=T(R,y+26,'and repost to help your network',{size:22,w:500,fill:GREY,anchor:'end'});
+ s+=T(R,y+26,share,{size:22,w:500,fill:GREY,anchor:'end'});
  return s;
 }
 // the note block: the EEH definition (two lines) and the method link on its own row right above the house footer.
@@ -54,7 +59,7 @@ function notes(y,foot){let s='';const d1=URLY-70,d2=URLY-40;
  if(y>d1-(foot?56:26))(window.__miss=window.__miss||[]).push('chart runs into the definition: '+y);
  s+=`<text x="${X0+8}" y="${d1}" font-family='${SANS}' font-size="22" font-weight="700"><tspan fill="${BAR}">Employee Equivalent Headcount (EEH)</tspan><tspan fill="${INK}"> = the work AI does, counted in full time employees.</tspan></text>`;
  s+=T(X0+8,d2,'One EEH is 1,736 hours of output a year.',{size:22,w:700});
- s+=`<text x="${X0+8}" y="${URLY}" font-family='${SANS}' font-size="27" letter-spacing="-0.01em"><tspan font-weight="600" fill="${INK}">Method and ranges at </tspan><tspan font-weight="800" fill="${BAR}">docs.heyarnoux.com/eeh/</tspan></text>`;
+ s+=`<text x="${X0+8}" y="${URLY}" font-family='${SANS}' font-size="27" letter-spacing="-0.01em"><tspan font-weight="600" fill="${INK}">${PLAIN?'Method ':'Method and ranges at '}</tspan><tspan font-weight="800" fill="${BAR}">${esc(PLAIN?REPO:HOUSE.url)}</tspan></text>`;
  return {svg:s,bottom:URLY}}
 // top right emblem in the book look: one human cube in a pen ring = a stepped pyramid of AI employee cubes (the EEH).
 function emblem(){const B=window.BK;if(!B)return '';
@@ -88,7 +93,7 @@ function mount(build){
  const go=()=>{const el=document.getElementById('s');
   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:0;top:0">${build()}</svg>`;
   const a=audit(el.querySelector('svg'));window.__overlaps=a.overlaps.concat(a.flagFlag.map(x=>'FLAG '+x),(window.__ambig||[]).map(x=>'AMBIG '+x));window.__small=a.small;window.__off=a.off;window.__miss=window.__miss||[];window.__ready=true};
- Promise.all([document.fonts.load('800 54px "Inter Tight"'),document.fonts.load('700 18px "Inter Tight"'),document.fonts.load('500 16px "Inter Tight"'),document.fonts.load('19px "Architects Daughter"'),new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='../_kit/david-headshot.png'})]).then(go);
+ Promise.all([document.fonts.load('800 54px "Inter Tight"'),document.fonts.load('700 18px "Inter Tight"'),document.fonts.load('500 16px "Inter Tight"'),document.fonts.load('19px "Architects Daughter"'),new Promise(r=>{if(PLAIN)return r();const i=new Image();i.onload=i.onerror=r;i.src=HOUSE.photo})]).then(go);
 }
-window.K={FOOTY,URLY,INK,GREY,FAINT,BAR,WHISK,W,H,X0,X1,D,L,esc,f,T,mw,flag,flagText,nameOf,noData,dv,claim,wrap,head,fmtSig,footer,notes,hatchDef,audit,mount};
+window.K={PLAIN,emblem,EMX,FOOTY,URLY,INK,GREY,FAINT,BAR,WHISK,W,H,X0,X1,D,L,esc,f,T,mw,flag,flagText,nameOf,noData,dv,claim,wrap,head,fmtSig,footer,notes,hatchDef,audit,mount};
 })();

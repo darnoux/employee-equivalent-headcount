@@ -1,5 +1,5 @@
 // First screen tests: the question, the scan button, example org charts computed by the real core.
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -16,10 +16,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const J = p => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const params = J('core/params.json'), baselines = J('core/baselines.json'), schema = J('schema/profile.schema.json');
 const data = J('web/data/examples.json');
-// David's own scan is not published in this repo, so its example is left out when the file is absent.
+// The maintainer's own scan is not published in this repo, so its example is left out when the file is absent.
 const HAS_REAL = existsSync(join(root, 'schema/examples/david-real.json'));
 // A synthetic git-only profile (no agent logs). Since method 1.2.0 it has no EEH, only an unchecked output-only reading.
-const GIT_ONLY = { schema: 'eeh.profile/1', generator: { name: 'Employee Equivalent Headcount', by: 'David Arnoux', url: 'https://heyarnoux.com', version: '0.1.0' }, method_version: '1.0.0', window: { from: '2026-09-20', to: '2026-12-19', days: 90 }, humans: 3, sources: { claude_code: { used: false }, codex: { used: false }, git: { used: true, coverage: 1 }, self_report: { used: false } }, agents: { sessions: 0, subagent_runs: 0, active_hours: 0, peak_parallel: 0, output_tokens: 0, tool_calls: 0 }, departments: { product_eng: { skills_count: 2, artifacts: { commits: 500, bugs_fixed: 40, code_lines_surviving: 50000 }, evidence: { commits: 'measured', bugs_fixed: 'inferred', code_lines_surviving: 'measured' } }, marketing: { skills_count: 3 } }, coverage: 1 };
+const GIT_ONLY = { schema: 'eeh.profile/1', generator: { name: 'Employee Equivalent Headcount', url: 'https://github.com/darnoux/employee-equivalent-headcount', version: '0.1.0' }, method_version: '1.0.0', window: { from: '2026-09-20', to: '2026-12-19', days: 90 }, humans: 3, sources: { claude_code: { used: false }, codex: { used: false }, git: { used: true, coverage: 1 }, self_report: { used: false } }, agents: { sessions: 0, subagent_runs: 0, active_hours: 0, peak_parallel: 0, output_tokens: 0, tool_calls: 0 }, departments: { product_eng: { skills_count: 2, artifacts: { commits: 500, bugs_fixed: 40, code_lines_surviving: 50000 }, evidence: { commits: 'measured', bugs_fixed: 'inferred', code_lines_surviving: 'measured' } }, marketing: { skills_count: 3 } }, coverage: 1 };
 const items = data.examples.filter(ex => ex.profile || existsSync(join(root, ex.src))).map(ex => {
   const profile = ex.profile || J(ex.src);
   return { ex, profile, result: compute(profile, params, baselines) };

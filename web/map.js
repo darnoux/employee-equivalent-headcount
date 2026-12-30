@@ -1,4 +1,4 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // Country map, method D (illustrative). Isometric tile-grid cartogram: one cube per country on a hand-placed grid, no geodata.
 // EE = labour force x share using generative AI x share of hours saved per user. Chat use only and illustrative.
 //
@@ -124,7 +124,7 @@ export function mapSVG(data, key, o = {}) {
   return s;
 }
 
-// ---------- share card body. 1200 x 1500, bottom 260 px left free for the house footer.
+// ---------- share card body. 1200 x 1500, bottom 260 px left free for the footer.
 export function cardSVG(data, key) {
   const mm = M.metrics[key], m = METRICS[key];
   let s = `<rect width="1200" height="1500" fill="${COL.paper}"/>`;

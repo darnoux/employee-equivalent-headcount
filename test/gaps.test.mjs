@@ -1,11 +1,11 @@
-// Empty desks finder tests, Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+// Empty desks finder tests, Employee Equivalent Headcount
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { compute, DEPARTMENTS } from '../core/ee.js';
 import { findGaps, sweepCopy, STATUSES } from '../core/gaps.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';

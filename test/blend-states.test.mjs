@@ -1,6 +1,6 @@
-// Blend states and output-only display. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+// Blend states and output-only display. Employee Equivalent Headcount
 // Blend states, mixed departments, measured-only ranking, output-only display in every place a number shows,
-// one headcount per company across the data files, company logos, and no author name while BRAND.showAuthor is false.
+// one headcount per company across the data files, company logos and no author name.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import { exampleCard } from '../web/examples.js';
 import { agentsHtml, logoHtml } from '../web/agents.js';
 import { COPY, BRAND } from '../web/copy.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';
@@ -27,7 +27,7 @@ const run = (p, o) => compute(p, params, baselines, o);
 
 // ---------- the four blend states, plus none
 // A synthetic git-only profile (no agent logs). Since method 1.2.0 it has no EEH, only an unchecked output-only reading.
-const GIT_ONLY = { schema: 'eeh.profile/1', generator: { name: 'Employee Equivalent Headcount', by: 'David Arnoux', url: 'https://heyarnoux.com', version: '0.1.0' }, method_version: '1.0.0', window: { from: '2026-09-20', to: '2026-12-19', days: 90 }, humans: 3, sources: { claude_code: { used: false }, codex: { used: false }, git: { used: true, coverage: 1 }, self_report: { used: false } }, agents: { sessions: 0, subagent_runs: 0, active_hours: 0, peak_parallel: 0, output_tokens: 0, tool_calls: 0 }, departments: { product_eng: { skills_count: 2, artifacts: { commits: 500, bugs_fixed: 40, code_lines_surviving: 50000 }, evidence: { commits: 'measured', bugs_fixed: 'inferred', code_lines_surviving: 'measured' } }, marketing: { skills_count: 3 } }, coverage: 1 };
+const GIT_ONLY = { schema: 'eeh.profile/1', generator: { name: 'Employee Equivalent Headcount', url: 'https://github.com/darnoux/employee-equivalent-headcount', version: '0.1.0' }, method_version: '1.0.0', window: { from: '2026-09-20', to: '2026-12-19', days: 90 }, humans: 3, sources: { claude_code: { used: false }, codex: { used: false }, git: { used: true, coverage: 1 }, self_report: { used: false } }, agents: { sessions: 0, subagent_runs: 0, active_hours: 0, peak_parallel: 0, output_tokens: 0, tool_calls: 0 }, departments: { product_eng: { skills_count: 2, artifacts: { commits: 500, bugs_fixed: 40, code_lines_surviving: 50000 }, evidence: { commits: 'measured', bugs_fixed: 'inferred', code_lines_surviving: 'measured' } }, marketing: { skills_count: 3 } }, coverage: 1 };
 
 test('blend: geometric mean when A and B agree within 5x', () => {
   const d = run(base({ product_eng: { active_hours: 200, artifacts: { code_lines_surviving: 20000 }, evidence: { code_lines_surviving: 'measured' } } })).departments.product_eng;
@@ -197,8 +197,7 @@ function fakeDom() {
   return { doc, Node };
 }
 
-test('BRAND.showAuthor false: the mounted gaps section and the raise list carry no author name', async () => {
-  assert.equal(BRAND.showAuthor, false);
+test('the mounted gaps section and the raise list carry no author name', async () => {
   const { doc, Node } = fakeDom();
   const store = {};
   globalThis.document = doc;

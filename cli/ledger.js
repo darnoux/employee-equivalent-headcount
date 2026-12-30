@@ -1,4 +1,4 @@
-// Merge ledger for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Merge ledger for Employee Equivalent Headcount
 // A ledger (eeh.ledger/1) is an optional local file written by `eeh --ledger`. It lists the items behind one scan
 // (sessions, subagent runs, commits, pull requests, pages) under hashed ids, so `eeh merge` can combine scans from
 // several machines and count every item once. Ids are SHA-256 hashes cut to 16 hex characters (64 bits).

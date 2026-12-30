@@ -25,7 +25,7 @@ const dept = {
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   $id: 'https://github.com/darnoux/employee-equivalent-headcount/schema/profile.schema.json',
-  title: 'Employee Equivalent Headcount profile (eeh.profile/1), by David Arnoux, heyarnoux.com',
+  title: 'Employee Equivalent Headcount profile (eeh.profile/1)',
   description: 'Aggregate counts only. Numbers, booleans and fixed values. No paths, names, prompts or free text.',
   type: 'object',
   additionalProperties: false,
@@ -33,11 +33,10 @@ const schema = {
   properties: {
     schema: { type: 'string', const: 'eeh.profile/1' },
     generator: {
-      type: 'object', additionalProperties: false, required: ['name', 'by', 'url', 'version'],
+      type: 'object', additionalProperties: false, required: ['name', 'url', 'version'],
       properties: {
         name: { type: 'string', const: 'Employee Equivalent Headcount' },
-        by: { type: 'string', const: 'David Arnoux' },
-        url: { type: 'string', const: 'https://heyarnoux.com' },
+        url: { type: 'string', const: 'https://github.com/darnoux/employee-equivalent-headcount' },
         version: { type: 'string', pattern: SEMVER, maxLength: 11 }
       }
     },

@@ -274,7 +274,7 @@
       "id": "replace-clay",
       "department": "sales",
       "name": "Lead enrichment in Claude Code",
-      "what": "Enrich a company or lead list with Apify, Firecrawl or the looot MCP instead of a paid enrichment tool.",
+      "what": "Enrich a company or lead list with Apify, Firecrawl or an enrichment MCP server instead of a paid enrichment tool.",
       "role_keys": [
         "lead_researcher"
       ],

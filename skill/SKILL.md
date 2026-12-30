@@ -1,11 +1,11 @@
 ---
 name: eeh
-description: Employee Equivalent Headcount by David Arnoux (heyarnoux.com). Scans this machine's Claude Code, Codex and git history read only, then shows how many full-time people the agents add up to, by department, with a range. Use when the user says "/eeh", "employee equivalent", "how many people are my agents worth", "EEH" or "my agent org chart".
+description: Employee Equivalent Headcount. Scans this machine's Claude Code, Codex and git history read only, then shows how many full-time people the agents add up to, by department, with a range. Use when the user says "/eeh", "employee equivalent", "how many people are my agents worth", "EEH" or "my agent org chart".
 ---
 
 # Employee Equivalent Headcount
 
-Employee Equivalent Headcount · by David Arnoux · heyarnoux.com
+Employee Equivalent Headcount
 
 You run the local scanner, show the result and help the user fill in only the counts the scanner cannot see. Nothing is ever sent anywhere from this skill.
 
@@ -41,5 +41,5 @@ You run the local scanner, show the result and help the user fill in only the co
 
    Self reported counts show hatched in the app and never count toward a ranking.
 6. Show the final JSON to the user in full so they can see every field. Tell them it holds counts only.
-7. Point them to heyarnoux.com/eeh to load the file, see the isometric org chart, the empty desks and how they compare. Credit line on anything shared: "Employee Equivalent Headcount by David Arnoux · heyarnoux.com".
+7. Point them to the calculator page (web/ in the repository) to load the file, see the isometric org chart, the empty desks and how they compare. Credit line on anything shared: "Employee Equivalent Headcount".
 8. If the user wants to see which roles are missing, follow `skill/gaps.md`.

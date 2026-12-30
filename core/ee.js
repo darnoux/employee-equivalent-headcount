@@ -1,4 +1,4 @@
-// Employee Equivalent Headcount (EEH) core, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount (EEH) core
 // Pure functions. No Node imports, so the same file runs in Node, the browser and the GitHub Action.
 // Method: docs/METHOD.md. Interfaces: docs/INTERFACES.md.
 
@@ -13,7 +13,7 @@ export const DEPARTMENT_LABELS = {
 };
 export const EVIDENCE = ['measured', 'inferred', 'self_reported'];
 export const CONFIDENCE = ['high', 'medium', 'low', 'none'];
-export const GENERATOR = { name: 'Employee Equivalent Headcount', by: 'David Arnoux', url: 'https://heyarnoux.com' };
+export const GENERATOR = { name: 'Employee Equivalent Headcount', url: 'https://github.com/darnoux/employee-equivalent-headcount' };
 
 const RANK = { high: 3, medium: 2, low: 1, none: 0 };
 /** Highest confidence label version 1 can give. "high" needs a check against tracked human time and reviewed output first. */

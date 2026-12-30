@@ -1,4 +1,4 @@
-// Page and artifact tally for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Page and artifact tally for Employee Equivalent Headcount
 // Turns artifact events from the Claude and Codex scanners plus git bulk page adds into artifact counts.
 // Pages: one page per folder an agent created HTML in. A folder with 25 or more agent created HTML files
 // is a programmatic set (one template). Git commits that add 25 or more HTML files at once count the same way.

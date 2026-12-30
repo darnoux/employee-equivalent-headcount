@@ -1,4 +1,4 @@
-// `eeh merge` for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// `eeh merge` for Employee Equivalent Headcount
 // Combines scans from several machines into one profile. Each profile needs the ledger the scanner wrote next to it
 // with `eeh --ledger`. Items are counted once across machines: sessions by session id, subagent runs by spawn id,
 // tool calls by tool call id, commits by SHA, pull requests by repo and number. Ids are hashed. A page written in an

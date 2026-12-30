@@ -1,6 +1,6 @@
 # EEH interfaces
 
-Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+Employee Equivalent Headcount
 
 This is the contract between the core (`core/`, `schema/`) and everything built on it (CLI, web app, benchmarks, map, gap finder, leaderboard). If you need a change here, change the core and its tests first.
 
@@ -14,7 +14,7 @@ This is the contract between the core (`core/`, `schema/`) and everything built 
 | `core/validate.js` | Zero dependency validator for a JSON Schema subset. Rejects any free text. |
 | `core/integrity.js` | SHA-256 checksum for profiles. Catches hand edits only. |
 | `schema/profile.schema.json` | `eeh.profile/1`. Built from params by `node scripts/build-schema.mjs`. Never edit by hand. |
-| `schema/examples/*.json` | `empty`, `solo-builder`, `programmatic-10k-pages`, `david-real` (David's own scan, used by the live demo, not published in this repo). All sealed with a valid checksum. |
+| `schema/examples/*.json` | `empty`, `solo-builder`, `programmatic-10k-pages`, `david-real` (the maintainer's own scan, used by the live demo, not published in this repo). All sealed with a valid checksum. |
 | `docs/solo-builder.result.json` | Full `compute()` output for the solo builder example. |
 
 ## Functions
@@ -104,7 +104,7 @@ The `role` field in `params.artifacts` is there for the gap finder. Each key map
 ```json
 {
   "schema": "eeh.profile/1",
-  "generator": { "name": "Employee Equivalent Headcount", "by": "David Arnoux", "url": "https://heyarnoux.com", "version": "0.1.0" },
+  "generator": { "name": "Employee Equivalent Headcount", "url": "https://github.com/darnoux/employee-equivalent-headcount", "version": "0.1.0" },
   "method_version": "1.0.0",
   "archetype": "solo_builder",
   "window": { "from": "2026-09-20", "to": "2026-12-19", "days": 90 },
@@ -133,7 +133,7 @@ Numbers are raw floats. Round only for display, with `fmt()` or the ready-made `
 
 ```json
 {
-  "generator": { "name": "Employee Equivalent Headcount", "by": "David Arnoux", "url": "https://heyarnoux.com" },
+  "generator": { "name": "Employee Equivalent Headcount", "url": "https://github.com/darnoux/employee-equivalent-headcount" },
   "method_version": "1.0.0",
   "params_version": "1.0.0",
   "measured_only": false,
@@ -197,5 +197,5 @@ Field notes:
 1. Show the band next to every EEH number. Use `display.headline` or `display.eeh` plus `display.band`.
 2. Never put a scan result on the same axis as company or country benchmarks. Those use other methods (C and D in METHOD.md).
 3. Never convert tokens into people.
-4. Credit line on every shareable surface: "Employee Equivalent Headcount by David Arnoux · heyarnoux.com".
+4. Credit line on every shareable surface: "Employee Equivalent Headcount".
 5. Rank on `compute(profile, params, baselines, { measuredOnly: true })`, never on the default result.

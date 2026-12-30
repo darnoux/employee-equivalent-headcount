@@ -1,4 +1,4 @@
-// Empty desks, the gap finder view. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+// Empty desks, the gap finder view.
 // mount(el, result, profile, opts?) renders ghost cubes on the department floors, the ranked gap cards
 // and the "My top 3 empty desks" share card. Marks and edited volumes stay in localStorage on this device.
 // Everything is built with textContent or escaped strings. No network calls beyond three local JSON files.
@@ -82,7 +82,7 @@ export function floorSVG(gaps, opts = {}) {
   return out + ringOut;
 }
 
-/** Share card body for exportCard. 1200 x 1500, bottom 260 px left free for the house footer. */
+/** Share card body for exportCard. 1200 x 1500, bottom 260 px left free for the footer. */
 export function cardSVG(gaps, result) {
   const C = COPY.gaps || {};
   let s = `<rect width="1200" height="1500" fill="${PAPER}"/>`;

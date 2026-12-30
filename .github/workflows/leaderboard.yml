@@ -1,4 +1,4 @@
-# EEH leaderboard ingest. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+# EEH leaderboard ingest.
 # Security: issue and comment text reach the script only through env. No ${{ }} expression that carries
 # user text appears inside a run: block. Permissions are the minimum the job needs.
 name: leaderboard

@@ -1,8 +1,7 @@
 {
   "generator": {
     "name": "Employee Equivalent Headcount",
-    "by": "David Arnoux",
-    "url": "https://heyarnoux.com"
+    "url": "https://github.com/darnoux/employee-equivalent-headcount"
   },
   "reference_version": "1.0.0",
   "about": "The reference org behind the empty desks finder. 25 roles across five departments. Each role lists the artifact keys that prove someone or something does the work. A role with no signal shows up as an empty desk. Gaps are hypotheses from local data only.",

@@ -1,4 +1,4 @@
-// eeh merge tests for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// eeh merge tests for Employee Equivalent Headcount
 // Scans the same synthetic home as test/cli.test.mjs with --ledger, then merges scans as if they came from
 // several machines. Every item must count once: sessions by id, subagent runs by spawn id, tool calls by id, commits by SHA,
 // pull requests by repo and number, session pages by hashed path. Windows must match. Counts do not depend on file order.
@@ -167,7 +167,7 @@ const DAY = { from: '2026-09-20', to: '2026-12-19', days: 90 };
 function pairOf(sessions, commits, prs, o = {}) {
   const ledger = { schema: LEDGER_SCHEMA, profile_integrity: 'eeh1:0000000000000000', window: o.window || DAY, humans: 1, peak_parallel: o.peak || 1, coverage: 1,
     sources: { claude_code: { used: true, coverage: 1 } }, git: { used: o.git !== false, blame_complete: true }, skills: o.skills || {}, sessions, commits, prs };
-  const profile = { schema: 'eeh.profile/1', generator: { name: 'Employee Equivalent Headcount', by: 'David Arnoux', url: 'https://heyarnoux.com', version: '0.1.0' },
+  const profile = { schema: 'eeh.profile/1', generator: { name: 'Employee Equivalent Headcount', url: 'https://github.com/darnoux/employee-equivalent-headcount', version: '0.1.0' },
     method_version: '1.2.0', window: o.window || DAY, humans: o.humans || 1, sources: { claude_code: { used: true, coverage: 1 } }, agents: {}, departments: {}, coverage: 1 };
   return { profile, ledger };
 }

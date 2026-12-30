@@ -1,4 +1,4 @@
-// Tiny zero-dependency JSON Schema subset validator for EEH profiles, by David Arnoux · heyarnoux.com
+// Tiny zero-dependency JSON Schema subset validator for EEH profiles
 // Supports: type, const, enum, properties, required, additionalProperties (false or schema),
 // minimum, maximum, maxLength, pattern, items, maxItems. Used by the CLI, the web app and the leaderboard Action.
 // Privacy rule: every string in a profile must match an enum, a const or a pattern. Free text is rejected.

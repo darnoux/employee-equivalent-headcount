@@ -1,4 +1,4 @@
-// Copy sweep for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Copy sweep for Employee Equivalent Headcount
 // Every public text surface follows the house copy rules: no em dash, never the literal ", and",
 // no banned words and no "not just" antithesis. Compound hyphens (full-time, run-rate) are allowed.
 import test from 'node:test';

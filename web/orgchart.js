@@ -1,4 +1,4 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // Isometric org chart. One floor plate per department, a humans plate at the top, pen lines between them.
 // Humans = beige cubes inside a pen ring. Agent work = book pink robot cubes. Self reported = hatched cubes.
 // Empty desks (from the gap finder) = dashed ghost cubes. Above 60 cubes one cube stands for 10, 100 or 1,000 people.

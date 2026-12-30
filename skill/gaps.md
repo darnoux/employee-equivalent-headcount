@@ -5,7 +5,7 @@ description: Find the empty desks in your Employee Equivalent Headcount and draf
 
 # Empty desks, build this next
 
-Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+Employee Equivalent Headcount
 
 This skill reads your EEH profile, finds the roles where we saw no signal (the empty desks) and drafts a skill stub for each of the top 3. Every gap is a guess from local data. You decide what gets built.
 
@@ -42,7 +42,7 @@ This skill reads your EEH profile, finds the roles where we saw no signal (the e
    - a "What it needs" list from `suggestion.inputs`
    - a "Steps" section with 3 to 5 plain steps, every outward action (send, post, publish, pay) staged for the person to approve
    - a "Counts toward" line naming `suggestion.raises`, so the next EEH scan picks the output up
-   - the line `Suggested by Employee Equivalent Headcount by David Arnoux · heyarnoux.com`
+   - the line `Suggested by Employee Equivalent Headcount`
 
 7. Roles in `not_visible` (lead researcher, support agent, candidate screener) only show up through a named tool such as a helpdesk or an applicant tracking system. Leave them out of the top 3. Mention them in one line as "not visible to the scanner".
 

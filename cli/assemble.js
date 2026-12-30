@@ -1,4 +1,4 @@
-// Profile assembly for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Profile assembly for Employee Equivalent Headcount
 // Turns scanner aggregates (artifact events, git counts, PR count, department time) into artifact counts and the
 // departments block of an eeh.profile/1. Shared by the scanner (cli/index.js) and `eeh merge` (cli/merge.js),
 // so a merge of one machine gives the same counts as the scan that made it.

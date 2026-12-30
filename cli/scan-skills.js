@@ -1,4 +1,4 @@
-// Skill counter for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Skill counter for Employee Equivalent Headcount
 // Reads file and folder names only in .claude/commands, .claude/skills, .claude/agents (per project and in the
 // home folder) and ~/.codex/prompts. Counts skills per department. Names are matched in memory and dropped.
 import fs from 'node:fs';

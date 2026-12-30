@@ -1,5 +1,5 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
-// Isometric drawing kit in the GTM OS book look: cream paper, dark ink, navy pen, book pink for agents.
+// Employee Equivalent Headcount
+// Isometric drawing kit in the book look: cream paper, dark ink, navy pen, book pink for agents.
 // Ported from the book card kit (cube, robot, pen ring, hand wobble, hatch) plus the iso floor plates.
 // Every function returns an SVG string. No DOM access, so it also runs in Node tests.
 // No inline style attributes anywhere: the page runs under a strict Content Security Policy.

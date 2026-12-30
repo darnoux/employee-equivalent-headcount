@@ -1,4 +1,4 @@
-// Raise your number. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+// Raise your number.
 // Tools and practices GenAI Circle members share (web/data/recs.json), shown two ways:
 //   1. under each empty or thin desk, up to 3 that move that desk's own counted output (recsForRole, recBlockHtml)
 //   2. the "Raise your number" list: scan coverage fixes first, then recs ranked by the empty desks they fill (rankRecs, raiseHtml)

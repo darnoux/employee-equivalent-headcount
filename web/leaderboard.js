@@ -1,4 +1,4 @@
-// EEH leaderboard view, by David Arnoux · heyarnoux.com
+// EEH leaderboard view
 // mount(el, result, profile)
 //   el       the #leaderboard section
 //   result   the user's compute() result (measured only is used for the percentile; recomputed when needed)

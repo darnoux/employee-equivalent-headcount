@@ -1,4 +1,4 @@
-// Git scanner for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Git scanner for Employee Equivalent Headcount
 // Starts `git` only, with fixed arguments and no shell. Repos come from the folders agents worked in.
 // Keeps counts only: commits, code lines still alive at HEAD, bulk page adds. Commit text is matched in memory and dropped.
 import fs from 'node:fs';

@@ -1,4 +1,4 @@
-// Privacy allowlist test for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Privacy allowlist test for Employee Equivalent Headcount
 // docs/PRIVACY.md carries a fenced `allowlist` block of every path the scanner may list, check or read.
 // This test runs the scanner in process on a fake home folder, records every path it touches through node:fs,
 // and fails if one falls outside that block. It also checks the Codex file pattern and the skill folders in the code.

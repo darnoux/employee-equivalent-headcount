@@ -1,4 +1,4 @@
-// Data and benchmark tests for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Data and benchmark tests for Employee Equivalent Headcount
 // Covers web/data/companies.json (method C), web/data/countries.json (method D), web/bench.js and web/map.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';

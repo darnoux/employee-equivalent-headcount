@@ -3,8 +3,7 @@
   "method": "C",
   "label": "Revenue efficiency multiple, method C",
   "title": "Company benchmarks",
-  "by": "David Arnoux",
-  "url": "https://heyarnoux.com",
+  "url": "https://github.com/darnoux/employee-equivalent-headcount",
   "built": "2026-12-19",
   "formula": "revenue efficiency multiple = company revenue per employee / median revenue per employee of private B2B SaaS.",
   "benchmark": {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Leaderboard ingest for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Leaderboard ingest for Employee Equivalent Headcount
 //
 // Called by .github/workflows/leaderboard.yml. Every input comes through environment variables and is
 // parsed here in Node. Nothing from an issue or comment is ever placed in a shell command.
@@ -28,7 +28,7 @@ import { loadCore, writeBoard } from './build-leaderboard.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MIN_ACCOUNT_AGE_DAYS = 30;
 export const MAX_BODY_BYTES = 20000;
-const CREDIT = 'Employee Equivalent Headcount by David Arnoux · [heyarnoux.com](https://heyarnoux.com)';
+const CREDIT = 'Employee Equivalent Headcount';
 
 /** Splits an issue form body into { heading: text } sections. */
 export function sections(body) {
@@ -132,7 +132,7 @@ export function handleSubmit(input, ctx) {
   lines.push('- Window: ' + result.window.days + ' days. Method ' + result.method_version + ', params ' + result.params_version + '.');
   if (name.reason) lines.push('- The display name was left out (' + name.reason + '). Your GitHub handle shows instead.');
   if (company.reason) lines.push('- The company was left out (' + company.reason + ').');
-  if (company.value && !entry.company_verified) lines.push('- The company shows once David Arnoux checks it by hand.');
+  if (company.value && !entry.company_verified) lines.push('- The company shows once a maintainer checks it by hand.');
   if (pl.held) lines.push('- ' + pl.flags.find(f => f.severity === 'hold').message);
   lines.push('');
   lines.push('To remove your entry, comment `/remove` on this issue.');

@@ -1,4 +1,4 @@
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 // The primary company chart: our guesses of agent FTE at well-known companies, from public statements.
 // Each card carries the company logo (monochrome Simple Icons SVG, CC0, saved under web/img/logos/) or a plain wordmark.
 // One isometric card per company, drawn like the first screen cards. The tower stacks the people in cream

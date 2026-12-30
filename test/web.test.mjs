@@ -1,5 +1,5 @@
 // Web shell tests: copy register sweep, org chart plan, share card, share link, manual profile, CSP.
-// Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Employee Equivalent Headcount
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { encodeShare, decodeShare, buildManualProfile, ghostCounts, cardOptions,
 import { headMeta } from '../web/meta.js';
 import { BRAND, SITE_URL } from '../web/copy.js';
 import { existsSync as __exists } from 'node:fs';
-// David's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
+// The maintainer's own scan (schema/examples/david-real.json) powers the live demo but is not published here.
 // Without it, tests that only need a busy profile use solo-builder and tests pinned to his numbers skip.
 const HAS_REAL = __exists(new URL('../schema/examples/david-real.json', import.meta.url));
 const REAL = HAS_REAL ? 'david-real' : 'solo-builder';
@@ -52,50 +52,35 @@ test('copy register follows the house writing rules', () => {
   }
 });
 
-// run fn with BRAND.showAuthor set to v, then put it back
-function withAuthor(v, fn) { const was = BRAND.showAuthor; BRAND.showAuthor = v; try { return fn(); } finally { BRAND.showAuthor = was; } }
-
-test('copy carries the brand, credit and mark follow showAuthor', () => {
-  assert.equal(BRAND.showAuthor, false, 'author branding is off for now');
-  assert.equal(COPY.brand.by, 'David Arnoux');
-  assert.equal(COPY.brand.site, 'heyarnoux.com');
-  assert.equal(COPY.brand.bookUrl, 'https://heyarnoux.com/thegtmos');
-  withAuthor(true, () => {
-    assert.equal(COPY.brand.credit, 'Employee Equivalent Headcount by David Arnoux · heyarnoux.com');
-    assert.equal(BRAND.mark, 'EEH · heyarnoux.com');
-  });
-  withAuthor(false, () => {
-    assert.equal(COPY.brand.credit, 'Employee Equivalent Headcount');
-    assert.equal(BRAND.mark, 'EEH');
-  });
+test('copy carries the brand, credit and mark', () => {
+  assert.equal(COPY.brand.credit, 'Employee Equivalent Headcount');
+  assert.equal(BRAND.mark, 'EEH');
+  for (const k of ['by', 'site', 'url', 'bookUrl', 'showAuthor']) assert.equal(BRAND[k], undefined, k);
 });
 
-test('showAuthor false: masthead, footer and hero line carry no author', () => {
-  // the one link allowed out: the GTM OS book (heyarnoux.com/thegtmos) in the footer, with no name next to it
-  for (const html of [mastHtml(false), footHtml(false).split(BRAND.bookUrl).join(''), heroLine(result, 'demo', false)]) {
-    assert.ok(!/David|Arnoux|heyarnoux|<img/.test(html), html);
+test('masthead, footer and hero line carry no author and no outside link', () => {
+  for (const html of [mastHtml(), footHtml(), heroLine(result, 'demo', false)]) {
+    assert.ok(!/David|Arnoux|heyarnoux|<img|https?:/.test(html), html);
   }
-  assert.ok(footHtml(false).includes('href="' + BRAND.bookUrl + '"'), 'footer links the book');
-  assert.equal(BRAND.bookUrl, 'https://heyarnoux.com/thegtmos');
-  assert.ok(mastHtml(false).includes('href="#diy"'), 'Measure yours stays');
+  assert.ok(mastHtml().includes('href="#diy"'), 'Measure yours stays');
+  assert.ok(footHtml().includes(COPY.foot.license));
 });
 
-test('showAuthor true: byline, site link, headshot footer and book link come back', () => {
-  assert.ok(mastHtml(true).includes('by David Arnoux') && mastHtml(true).includes('heyarnoux.com'));
-  const f = footHtml(true);
-  for (const k of ['img/david-arnoux.png', 'David Arnoux', 'heyarnoux.com', BRAND.bookUrl]) assert.ok(f.includes(k), k);
-  assert.match(heroLine(result, 'demo', true), /David’s own scan/);
+test('web sources carry no author name, personal site, book link or repost line', () => {
+  for (const f of ['copy.js', 'app.js', 'share.js', 'meta.js', 'index.html', 'gaps.js', 'recs.js', 'leaderboard.js']) {
+    const src = readFileSync(join(root, 'web', f), 'utf8');
+    assert.ok(!/Arnoux|heyarnoux|thegtmos|repost|headshot/.test(src), f);
+  }
 });
 
-test('index.html head text matches showAuthor', () => {
+test('index.html head text matches web/meta.js', () => {
   const html = readFileSync(join(root, 'web/index.html'), 'utf8');
-  const m = headMeta(BRAND.showAuthor);
+  const m = headMeta();
   assert.ok(html.includes('<title>' + m.title + '</title>'));
   assert.ok(html.includes('og:title" content="' + m.ogTitle + '"'));
   assert.ok(html.includes('og:description" content="' + m.ogDescription + '"'));
   assert.equal(/name="author"/.test(html), !!m.author);
-  // the page's own address (docs.heyarnoux.com/eeh/) is allowed, a name or a byline is not
-  if (!BRAND.showAuthor) assert.ok(!/Arnoux|heyarnoux/.test(html.split('https://docs.heyarnoux.com/eeh/').join('')), 'no author in index.html');
+  assert.ok(!/Arnoux|heyarnoux/.test(html), 'no author in index.html');
 });
 
 test('cube unit keeps the chart at 60 cubes or fewer', () => {
@@ -177,40 +162,38 @@ test('ghost cubes count empty desks from the gap finder', async () => {
   } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
 });
 
-test('share card with showAuthor true bakes in the house footer and the credit', () => withAuthor(true, () => {
+test('share card draws the number and a plain footer', () => {
   const oc = orgChart(result, { measured });
-  const assets = { css: '', headshot: 'data:image/png;base64,AA==' };
+  const assets = { css: '' };
   for (const size of ['tall', 'wide']) {
     const { W, H, svg } = cardSVG(oc.inner, cardOptions(result, oc, size), assets);
     assert.deepEqual([W, H], size === 'tall' ? [1200, 1500] : [1200, 630]);
-    assert.ok(svg.includes('David Arnoux'));
-    assert.ok(svg.includes('heyarnoux.com'));
-    assert.ok(svg.includes(size === 'tall' ? 'EEH · heyarnoux.com' : 'heyarnoux.com/eeh'));
-    assert.ok(svg.includes(assets.headshot));
-    assert.ok(svg.includes('save and repost'));
     assert.ok(svg.includes(result.display.eeh));
+    assert.ok(svg.includes(size === 'tall' ? 'EEH' : 'full time people'));
+    assert.ok(!/<image|repost/.test(svg), 'no photo and no repost line');
   }
-  // full page drawings from other modules keep their own layout and still get the footer
+  // full page drawings from other modules keep their own layout and still get the footer rule
   const full = cardSVG('<rect width="1200" height="1500" fill="red"/>', { width: 1200, height: 1500, title: 'x' }, assets);
   assert.equal(full.W, 1200);
-  assert.ok(full.svg.includes('David Arnoux'));
-  assert.ok(footer(1200, 630, 'data:x', 'note').includes('to help your network'));
-}));
+  assert.ok(full.svg.includes('<line'));
+  assert.ok(footer(1200, 630, 'note').includes('note'));
+  assert.ok(!footer(1200, 630, '').includes('<text'));
+});
 
-test('share card with showAuthor false carries no headshot, name or site', () => withAuthor(false, () => {
+test('share card carries no photo, name or site for any source', () => {
   const oc = orgChart(result, { measured });
-  const assets = { css: '', headshot: 'data:image/png;base64,AA==' };
+  const assets = { css: '' };
   for (const size of ['tall', 'wide']) for (const src of ['demo', 'yours', 'manual']) {
     const { svg } = cardSVG(oc.inner, cardOptions(result, oc, size, src), assets);
     assert.ok(!/David|Arnoux|heyarnoux/.test(svg), size + ' ' + src);
-    assert.ok(!svg.includes(assets.headshot), 'no headshot');
-    assert.ok(svg.includes('save and repost') && svg.includes(result.display.eeh));
+    assert.ok(!svg.includes('<image'), 'no photo');
+    assert.ok(svg.includes(result.display.eeh));
     assert.ok(svg.includes('full time people') && !/people over/.test(svg));
     if (size === 'wide') assert.equal((svg.match(/full time people/g) || []).length, 1, 'the label says it once');
   }
   const full = cardSVG('<rect width="1200" height="1500" fill="red"/>', { width: 1200, height: 1500, title: 'x' }, assets);
   assert.ok(!/Arnoux|heyarnoux/.test(full.svg));
-}));
+});
 
 test('index.html has a strict CSP, no generator tag and no third-party loads', () => {
   const html = readFileSync(join(root, 'web/index.html'), 'utf8');
@@ -295,17 +278,16 @@ test('index.html absolute URLs all come from SITE_URL', () => {
   for (const k of ['rel="canonical" href="' + SITE_URL + '"', 'og:url" content="' + SITE_URL + '"', 'og:image" content="' + SITE_URL + 'og.png"', 'twitter:image" content="' + SITE_URL + 'og.png"']) assert.ok(html.includes(k), k);
 });
 
-test('cards made from someone else’s scan credit the method in the footer', () => withAuthor(true, () => {
+test('cards carry no footer note and speak in one voice', () => {
   const oc = orgChart(result, { measured });
-  assert.equal(cardOptions(result, oc, 'tall').note, COPY.share.cardMid);
-  for (const src of ['yours', 'shared', 'manual']) assert.equal(cardOptions(result, oc, 'wide', src).note, COPY.share.cardMidOther);
-  assert.match(COPY.share.cardMidOther, /^method by David Arnoux/);
+  assert.equal(cardOptions(result, oc, 'tall').note, '');
+  for (const src of ['yours', 'shared', 'manual']) assert.equal(cardOptions(result, oc, 'wide', src).note, '');
   const card = [cardOptions(result, oc, 'tall').headline, cardOptions(result, oc, 'tall').sub, cardOptions(result, oc, 'tall').figure, COPY.org.handNote, COPY.org.legendSelf].join(' ');
   assert.doesNotMatch(card, /\byour?\b/i, 'the card speaks in one voice');
-  assert.equal(COPY.hero.kicker, 'by David Arnoux · heyarnoux.com');
+  assert.equal(COPY.hero.kicker, undefined);
   assert.equal(COPY.hero.title, 'What’s your Employee Equivalent Headcount?');
   assert.equal(COPY.hero.people, 'full time people');
-}));
+});
 
 test('the window lives in the quiet line over the org chart', () => {
   const line = heroLine(result, 'demo', false);
@@ -326,7 +308,7 @@ test('share card subtitle wraps inside the card', () => {
   const oc = orgChart(result, { measured });
   const o = cardOptions(result, oc, 'tall');
   o.sub = o.sub + ' ' + o.sub;
-  const { svg } = cardSVG(oc.inner, o, { css: '', headshot: 'data:x' });
+  const { svg } = cardSVG(oc.inner, o, { css: '' });
   const lines = [...svg.matchAll(/<text[^>]*font-size="32"[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
   assert.ok(lines.length >= 2, 'subtitle wraps');
   for (const l of lines) assert.ok(l.length * 0.5 * 32 <= 1200 - 112 + 1, 'line fits: ' + l);

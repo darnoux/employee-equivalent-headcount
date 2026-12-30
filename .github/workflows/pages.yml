@@ -1,4 +1,4 @@
-# Deploys the EEH web app to GitHub Pages. Employee Equivalent Headcount by David Arnoux · heyarnoux.com
+# Deploys the EEH web app to GitHub Pages.
 # The site keeps the repo layout (web/, core/, docs/, schema/) so web/ can import ../core/ee.js.
 # The root index.html forwards to web/.
 # Pushes made by the leaderboard Action use GITHUB_TOKEN and do not trigger push workflows,
@@ -43,10 +43,10 @@ jobs:
           cat > _site/index.html <<'HTML'
           <!DOCTYPE html>
           <html lang="en"><head><meta charset="utf-8">
-          <title>Employee Equivalent Headcount by David Arnoux</title>
+          <title>Employee Equivalent Headcount</title>
           <meta http-equiv="refresh" content="0; url=web/">
           <link rel="canonical" href="web/">
-          </head><body><p><a href="web/">Employee Equivalent Headcount by David Arnoux · heyarnoux.com</a></p></body></html>
+          </head><body><p><a href="web/">Employee Equivalent Headcount</a></p></body></html>
           HTML
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

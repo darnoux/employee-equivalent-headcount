@@ -2,8 +2,7 @@
   "schema": "eeh.profile/1",
   "generator": {
     "name": "Employee Equivalent Headcount",
-    "by": "David Arnoux",
-    "url": "https://heyarnoux.com",
+    "url": "https://github.com/darnoux/employee-equivalent-headcount",
     "version": "0.1.0"
   },
   "method_version": "1.0.0",
@@ -30,5 +29,5 @@
   "agents": {},
   "departments": {},
   "coverage": 0,
-  "integrity": "eeh1:5a0f10dba4088dce"
+  "integrity": "eeh1:a3bf78d1baa7322d"
 }

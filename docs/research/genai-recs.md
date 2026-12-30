@@ -155,7 +155,7 @@ This is the research input. The shipped set lives in `web/data/recs.json`. Read 
 ## Sales
 
 ### Lead enrichment in Claude Code
-- What it does. Enrich a company or lead list with Apify, Firecrawl or the looot MCP instead of a paid enrichment tool.
+- What it does. Enrich a company or lead list with Apify, Firecrawl or an enrichment MCP server instead of a paid enrichment tool.
 - Empty desks it fills. lead_researcher
 - Input it raises. `artifacts.prospects_researched`
 - Effort. hours

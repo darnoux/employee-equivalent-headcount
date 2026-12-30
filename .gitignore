@@ -8,7 +8,7 @@ eeh-merged.json
 laptop.json
 desktop.json
 team.json
-# David's own scan powers the live demo and is not published
+# The maintainer's own scan powers the live demo and is not published
 schema/examples/david-real.json
 docs/david-real.result.json
 .env

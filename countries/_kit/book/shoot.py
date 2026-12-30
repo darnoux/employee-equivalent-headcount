@@ -3,7 +3,7 @@
 import sys, pathlib, struct, json
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(sys.argv[1]).resolve()
-outdir = root / 'png' / 'o120'
+outdir = root / 'png' / 'cards'
 outdir.mkdir(parents=True, exist_ok=True)
 
 def scrub(src, dst):

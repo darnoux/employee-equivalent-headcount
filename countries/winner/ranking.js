@@ -55,7 +55,7 @@ function build(){
  t='Whisker: low to high over the scenarios';s+=T(lx,ly,t,{size:16,w:500,fill:GREY});lx+=mw(t,16,500)+28;
  s+=T(lx,ly,'* Range economy, placed at a scenario value with no rank',{size:16,w:500,fill:GREY});
  const n=notes(ly);s+=n.svg;
- s+=footer(K.FOOTY,'save it before your 2027 headcount plan');
+ s+=footer(K.FOOTY);
  window.__values=rows.map(c=>[c.iso3,c.kind==='range'?'range':rankOf(c),noData(c)?'':dv(c,'eeh_mid'),noData(c)?'':dv(c,'per100')]);
  window.__notesBottom=n.bottom;
  return s;

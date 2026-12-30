@@ -1,4 +1,4 @@
-// Empty desks finder for Employee Equivalent Headcount, by David Arnoux · heyarnoux.com
+// Empty desks finder for Employee Equivalent Headcount
 // Pure ESM, no Node imports. Runs in Node 18+, browsers and GitHub Actions.
 //
 // findGaps(profile, result, ref, options) -> Gaps
