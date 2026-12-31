@@ -122,7 +122,7 @@ Main sources.
 - GitClear commits per developer, 878,592 developer-years. https://www.gitclear.com/research_studies
 - Orbit Media blogger survey on writing time. https://www.marketingprofs.com/charts/2022/48014/the-state-of-blogging-in-2022-post-length-and-writing-trends
 - Bridge Group SDR report 2025. https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group
-- HDI tickets per support agent. https://www.thinkhdi.com/library/supportworld/2019/metric-of-month-ticket-handle-time
+- Tickets per support agent per day (13, 20 and 25) are an EEH assumption. HDI gives handle times and monthly examples as context, it does not state this range. https://www.thinkhdi.com/library/supportworld/2019/metric-of-month-ticket-handle-time
 - Anthropic, Estimating AI productivity gains, 25 Nov 2025. https://www.anthropic.com/research/estimating-productivity-gains
 - Noy and Zhang, Science 2023, writing RCT. https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1_0.pdf
 - Peng et al. 2023, Copilot RCT. https://arxiv.org/abs/2302.06590
@@ -164,6 +164,8 @@ Company and country figures in the app are outside-in estimates. They sit on the
 - Method D, countries. Employed people x share using AI at work x share of hours saved, plus agent work converted from spend. See [METHOD-countries.md](METHOD-countries.md).
 
 ## Changelog
+
+- Company figures 1.3.0 (31 Dec 2026, scans stay on 1.2.0 and do not change). Merged agent pull requests use 4.163, 6.85 and 20.865 hours in the company figures only. Six companies added, IBM loses its rank. Tickets per agent per day are now labelled as an assumption, the values are the same. Every change is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures).
 
 - Company benchmark rules (31 Dec 2026, method stays 1.2.0, scans do not change). The company figures now come from a script with one rule per type of statement. The full list of moved figures is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures). Stated hours divide by 1,736, they used to divide by 1,389.
 

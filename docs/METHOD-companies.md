@@ -1,4 +1,4 @@
-# How many people do your agents add up to? Method 1.2.0 for companies and teams
+# How many people do your agents add up to? Method 1.2.0 for teams, 1.3.0 for well-known companies
 
 This is the short version. The full pre-registered method, with every rule, constant and changelog entry, is [METHOD.md](METHOD.md). The calculator page in [web/](../web/) links to that file, so it keeps its name.
 
@@ -44,41 +44,86 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 |---|---|---|---|
 | Stated FTE | the stated figure | the stated figure | half of it, an assumption |
 | Stated hours | hours / 1,736 | hours / 1,736 | half of it, an assumption |
-| Merged pull requests | count x 20.865 h / 1,736 | count x 27.821 h / 1,736 | count x 4.163 h / 1,736, the hours of a commit |
+| Merged agent pull requests | count x 6.85 h / 1,736 | count x 20.865 h / 1,736 | count x 4.163 h / 1,736 |
 | Resolved tickets | count x 0.405 h / 1,736 | count x 0.623 h / 1,736 | count x 0.324 h / 1,736 |
 | Share of code | middle share x middle engineer count | top of both ranges | bottom of both ranges |
 
-- Hours per unit are the registered values in `core/params.json`.
+- The hours per merged agent pull request are assumptions. The low is the hours of a commit (4.163). The mid (6.85) is our division of an estimate by one company, Delivery Hero, 250,000 hours over 100 merges a day x 365. The high (20.865) is a human rate derived from LinearB data.
+- The 6.85 hours apply to the company figures only. Scans keep the registered values in `core/params.json`. One company's estimate sets the mid of Block, Stripe, Shopify and Spotify, so treat those four as scenarios.
+- The hours per ticket come from 25, 20 and 13 tickets per agent per day, which is our assumption. HDI publishes [handle times and monthly examples](https://www.thinkhdi.com/library/supportworld/2019/metric-of-month-ticket-handle-time). It does not state this range.
+- 1,736 hours is our convention. A full time figure given by a company is taken as stated, its own working year can differ. Delivery Hero's 250,000 hours and 130 engineers work out at 1,923 hours each.
+- A resolved share has to cover the whole count. IBM's 94 percent covers common questions only, so IBM has no rank.
+- Two stated figures are staffing figures. Fin's 100 is headcount it says it avoided adding. The 4,000 at the top of the Salesforce range is the cut in its support staff.
 - Where a company has two or more readings, the mid is the lowest reading. The highest reading sets the top of the range. Statements at different dates count as separate readings and each code share uses the staff of its own date.
 - The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid. For Coinbase that is 4,795 at 30 Sep 2025.
 - A stated output uplift (OpenAI, Anthropic) is treated like a share of code.
 - Where no engineer count is published, the engineering share is a registered range (for example 40 to 60 percent of staff).
 - The chart comes in two orders, AI employees in total and AI employees per 100 staff. All companies sit in one list, largest first. Rows that rest on an assumption are hatched, carry an asterisk and have no rank. The rank numbers count only the other rows.
 
+### Dates and scope of single statements
+
+- Fin and Lightspeed. Their case pages carry no date. Fin's community posts that link them do, [15 Oct 2026](https://community.intercom.com/customer-success-stories-104/how-fin-reached-83-automation-rate-15730) for Fin and [23 Dec 2026](https://community.intercom.com/customer-success-stories-104/how-lightspeed-took-fin-from-chat-to-phone-support-16196) for Lightspeed. We use those dates. The Fin post repeats the 70,000 questions and the 83 percent. The avoided headcount is only on the page it links.
+- Block. Staff is 10,205 at 31 Dec 2025, the last count before the statement. Block announced a cut to just under 6,000 in Feb 2026. On 6,000 people the figure would be 5.1 per 100 staff.
+- Shopify. A person and the agent write these pull requests together. The figure gives the agent full credit.
+- MVB Bank. The 87,000 hours cover 37 digital workers, 30 of them built on Claude. Older automation (RPA) does the routine steps.
+- KBC. Two statements, 356 in Nov 2025 and 400 in Aug 2026. The lower one sets the mid.
+- Coinbase. It says its agents do the work of about 1,200 employees. The two readings by share of code need an assumed engineering share, so the row has no rank.
+- Delivery Hero. The three readings come from one company estimate. Its pull request reading matches its hours reading because the 6.85 hours come from those same numbers.
+
+### Left out
+
+| Company | Why |
+|---|---|
+| Wayfair | 40,000 merged pull requests, the start date of the count is not given |
+| Westpac | 150,000 hours, a second reader could not confirm that this is per year |
+| Mercado Libre | Small in-app actions are counted together with support questions |
+| Airtable | Work of about 95 agents, no official staff count |
+| ClickUp | Agent count only |
+| JPMorgan Chase | Assistant time, self reported |
+| Bank of America | Rules and ML assistant |
+| Amazon | One-off migration, 2024 |
+| Goldman Sachs | A plan only |
+
 ### Source rules, 31 Dec 2026
 
-These four rules were set on 31 Dec 2026, after the first version of the company figures was public. They apply to every company.
+These four rules were set on 31 Dec 2026, after the first version of the company figures was public. Version 1.3.0 made R2 stricter the same day. They apply to every company.
 
 - R1. A cumulative count is annualised over its own window (count x 365 / days).
-- R2. Staff is the figure closest to the date of the statement, from the cited source.
+- R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.
 - R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it has no rank and the reason is printed.
 - R4. Code share rows use the registered engineering range only. No hidden factors.
 
 The Salesforce window starts on 11 Oct 2024. The company's head of digital customer success gave that day as the [go live date](https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/) of the agent on the help site.
 
-Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions. IBM is an upper reading, because its 94 percent covers common questions and the figure applies it to every conversation.
+Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.
 
-The input is [companies/data/statements.json](../companies/data/statements.json). `npm run build:companies` rebuilds the data, the README tables and both chart images. The revenue chart (method C) is a separate view, see [BENCHMARKS.md](BENCHMARKS.md).
+The input is [companies/data/statements.json](../companies/data/statements.json). `npm run build:companies` rebuilds the data, the README tables and both chart images. The images show every company with a rank and the largest ones without. The page and the README show all of them. The revenue chart (method C) is a separate view, see [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Changelog of the company figures
 
-**31 Dec 2026.** Every statement was checked against its source again. The rules above replace the per card choices made before. AI employees read low / mid / high.
+**1.3.0, 31 Dec 2026.** The hours per agent pull request changed, R2 became stricter and six companies came in. The new mid was set after we saw what the old one did to large pull request counts. Rows that are not listed did not move. AI employees read low / mid / high, ranks are by total.
+
+| Company | Before (1.2.0) | After (1.3.0) | Why |
+|---|---|---|---|
+| Stripe | 162 / 812 / 1,083, rank 2 | 162 / 267 / 812, rank 5 | Hours per agent pull request |
+| Spotify | 88 / 439 / 585, rank 4 | 88 / 144 / 439, rank 7 | Hours per agent pull request |
+| IBM | 368 / 461 / 708, rank 3 | same, no rank | The 94 percent covers common questions only and the page has no date |
+| Salesforce | 330 / 412 / 4,000, rank 5 | same, rank 2 | Other rows moved |
+| Fin | 50 / 100 / 250, rank 6 | same, rank 10 | Statement dated 15 Oct 2026. Other rows moved |
+| KBC | not listed | 178 / 356 / 400, rank 3 | New |
+| Block | not listed | 187 / 308 / 937, rank 4 | New |
+| Shopify | not listed | 103 / 170 / 517, rank 6 | New |
+| Delivery Hero | not listed | 65 / 130 / 439, rank 8 | New |
+| Lightspeed | not listed | 90 / 112 / 172, rank 9 | New |
+| MVB Bank | not listed | 25 / 50 / 50, rank 11 | New |
+
+**1.2.0, 31 Dec 2026.** Every statement was checked against its source again. The rules above replace the per card choices made before. AI employees read low / mid / high.
 
 | Company | Before | After | Why |
 |---|---|---|---|
 | Klarna | 597 / 853 / 853 on 2,907 staff | 427 / 853 / 853 on 2,831 staff | Low is half of a stated figure, it was 70 percent. Staff at 31 Dec 2025 (R2). Confidence high to medium, because Klarna went back to human support staff in May 2025. The 853 was said after that, on 18 Nov 2025. Support agents were [mostly outsourced](https://www.cbsnews.com/news/klarna-ceo-ai-chatbot-replacing-workers-sebastian-siemiatkowski/) and sit outside this count |
 | Fin | 100 / 100 / 250 | 50 / 100 / 250 | Low is half of a stated figure. Renamed, part of Salesforce since 10 Sep 2026 |
-| Stripe | 162 / 812 / 1,083 on 8,677 staff | same on 10,487 staff | Staff of Q1 2026 (R2), a third party estimate retrieved 31 Dec 2026. The source revises its figures, so Stripe and Fin can swap places |
+| Stripe | 162 / 812 / 1,083 on 8,677 staff | same on 10,487 staff | Staff of Q1 2026 (R2), a third party estimate retrieved 31 Dec 2026. The source revises its figures |
 | Spotify | 88 / 439 / 585 on 7,287 staff | same on 7,258 staff | Staff at 31 Mar 2026 (R2), it was the 2025 average |
 | Salesforce | 392 / 392 / 4,000 | 330 / 412 / 4,000 | New statement of Jun 2026 (4.3 million handled, 70 percent resolved) scaled to one year (R1). Low uses the registered low hours |
 | IBM | 368 / 461 / 708 | same | The 94 percent covers common questions, so this is an upper reading. Confidence medium to low |

@@ -1,12 +1,15 @@
 // Company ranking card in the look of the country charts. It borrows text, emblem, hatch, audit and mount from countries/winner/kit.js.
 // Two cards from one script. window.MODE 'total' sorts by AI employees, 'per100' by AI employees per 100 staff.
-// All companies sit in one list, largest first. A row that rests on an assumption is hatched, with an asterisk and no rank.
+// One list, largest first. A row without a rank is hatched, with an asterisk. The image keeps every ranked row and the largest rows without
+// a rank, as many as fit at a readable size. A line under the title says how many are left out.
 // Every printed figure is a display string from data/companies.js, which scripts/build-agents.mjs writes.
 (function(){
 const {INK,GREY,BAR,WHISK,X0,X1,f,T,mw,esc,emblem,hatchDef,mount}=window.K;
 const SANS='"Inter Tight","Inter",system-ui,sans-serif';
 const C=window.COMPANIES,REPO='github.com/darnoux/employee-equivalent-headcount',NOTE='#A63D1E';
-const TOT=window.MODE!=='per100',ROWS=TOT?C.total:C.per100;
+const TOT=window.MODE!=='per100',ALL=TOT?C.total:C.per100;
+const FREE=C.image_rows-ALL.filter(r=>r.rank).length,ROWS=ALL.filter((r,i)=>r.rank||ALL.slice(0,i).filter(x=>!x.rank).length<FREE);
+const OUT=ALL.length-ROWS.length,LEFT=OUT?`Shown: every company with a rank and the largest without one. ${OUT} more without a rank are in the README.`:'';
 const TITLE=['Which company has the most',TOT?'AI employees?':'AI employees per 100 staff?'],SUB=C.subtitle;
 const DEFS=[...C.definition,...C.floors.split(/(?<=left out\.) /)];
 // main column follows the order of the card, the other figure sits next to it
@@ -43,10 +46,10 @@ function list(y0,rh){
 function build(){
  let s=`<defs>${hatchDef('hat','#C9D1EA','#1F3A93',2.2)}</defs>`;
  TITLE.forEach((t,i)=>{s+=`<text x="${X0}" y="${96+i*62}" font-family='${SANS}' font-weight="800" font-size="56" letter-spacing="-0.02em" fill="${i?BAR:INK}">${esc(t)}</text>`});
- s+=T(X0+2,198,SUB,{size:21,w:500,fill:GREY})+emblem();
- const h=(x,t,anchor)=>T(x,252,t,{size:16,w:700,fill:GREY,anchor});
+ s+=T(X0+2,196,SUB,{size:21,w:500,fill:GREY})+(LEFT?T(X0+2,221,LEFT,{size:17,w:500,fill:GREY}):'')+emblem();
+ const h=(x,t,anchor)=>T(x,254,t,{size:16,w:700,fill:GREY,anchor});
  s+=h(92,'#','end')+h(NAMEX,'Company')+h(BX0,HEAD[0])+h(COLR,HEAD[1],'end')+h(COLA,HEAD[2],'end')+h(COLS,'Staff','end');
- const a=list(268,71);s+=a.svg;
+ const a=list(268,923/ROWS.length);s+=a.svg;
  // the asterisk, right under the list
  let ns=19;while(mw(C.unranked_note,ns,700)>X1-X0-8)ns-=0.5;
  s+=T(X0+8,a.bottom+40,C.unranked_note,{size:ns,w:700});
@@ -55,7 +58,7 @@ function build(){
  const item=(mark,t)=>{s+=mark(lx)+T(lx+44,ly,t,{size:17,w:500,fill:GREY});lx+=44+mw(t,17,500)+30};
  item(x=>`<rect x="${x}" y="${ly-14}" width="34" height="16" rx="3" fill="${BAR}" opacity="0.9"/>`,'Bar: mid estimate');
  item(x=>whisker(x,x+34,ly-6),'Whisker: low to high estimate');
- item(x=>`<rect x="${x}" y="${ly-14}" width="34" height="16" rx="3" fill="url(#hat)" opacity="0.9"/>`,'Hatched: rests on an assumption');
+ item(x=>`<rect x="${x}" y="${ly-14}" width="34" height="16" rx="3" fill="url(#hat)" opacity="0.9"/>`,'Hatched: no rank');
  // definition and method
  let dy=ly+40,size=22;while(DEFS.some(t=>mw(t,size,700)>X1-X0-8))size-=0.5;
  DEFS.forEach(t=>{s+=T(X0+8,dy,t,{size,w:700});dy+=28});

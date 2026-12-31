@@ -169,8 +169,8 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   const ids = ag.companies.map(c => c.id);
   const ranked = ag.companies.filter(c => c.ranked).map(c => c.id).sort();
   const hatched = ag.companies.filter(c => !c.ranked).map(c => c.id).sort();
-  assert.deepEqual(ranked, ['fin', 'ibm', 'klarna', 'salesforce', 'spotify', 'stripe']);
-  assert.deepEqual(hatched, ['anthropic', 'coinbase', 'google', 'mckinsey', 'microsoft', 'openai', 'ramp']);
+  assert.deepEqual(ranked, ['block', 'deliveryhero', 'fin', 'kbc', 'klarna', 'lightspeed', 'mvb', 'salesforce', 'shopify', 'spotify', 'stripe']);
+  assert.deepEqual(hatched, ['anthropic', 'coinbase', 'google', 'ibm', 'mckinsey', 'microsoft', 'openai', 'ramp']);
   for (const gone of ['clickup', 'jpmorgan', 'bankofamerica', 'amazon', 'goldman']) assert.ok(!ids.some(i => i.includes(gone)), gone + ' dropped');
   const by = Object.fromEntries(ag.companies.map(c => [c.id, c]));
   for (const c of ag.companies) {
@@ -187,7 +187,7 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   // stated hours divide by the 1,736 hour year
   assert.equal(by.mckinsey.agent_fte.mid, Math.round(1.5e6 / params.fte_hours_year.value));
   assert.equal(by.mckinsey.agent_fte.mid, 864);
-  assert.deepEqual([by.klarna.agent_fte.mid, by.stripe.agent_fte.mid, by.spotify.agent_fte.mid, by.ibm.agent_fte.mid], [853, 812, 439, 461]);
+  assert.deepEqual([by.klarna.agent_fte.mid, by.stripe.agent_fte.mid, by.spotify.agent_fte.mid, by.ibm.agent_fte.mid], [853, 267, 144, 461]);
   assert.equal(by.klarna.flag.code, 'walked_back');
   // OpenAI headcount 4,500 in both files
   assert.equal(by.openai.humans, 4500);

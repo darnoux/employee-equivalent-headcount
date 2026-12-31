@@ -24,7 +24,7 @@ COPY.agents = {
   axisPer100: 'AI employees per 100 staff, log scale. Each line is ten times the one before.',
   legendBar: 'Estimate',
   legendBand: 'Low to high',
-  legendHatch: 'Rests on an assumption',
+  legendHatch: 'No rank',
   band: (lo, hi) => (lo === hi ? lo : lo + ' to ' + hi),
   sum: (people, agents, eeh) => [people, 'people', agents, 'AI employees', eeh, 'EEH'],
   picture: v => 'For every 100 staff, ' + v + (+v === 1 ? ' AI employee' : ' AI employees'),

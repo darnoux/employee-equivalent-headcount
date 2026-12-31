@@ -6,11 +6,11 @@ It works for a company and for a country.
 
 <table>
 <tr>
-<td width="50%"><a href="companies/png/ranking-total-2400x3000.png"><img src="companies/png/ranking-total-1200x1500.png" alt="Thirteen companies by number of AI employees. Six have a rank, seven carry an asterisk because the figure rests on an assumption"></a></td>
+<td width="50%"><a href="companies/png/ranking-total-2400x3000.png"><img src="companies/png/ranking-total-1200x1500.png" alt="Companies by number of AI employees. Eleven with a rank and the three largest of the eight without one"></a></td>
 <td width="50%"><a href="countries/png/winner/ranking-total-1200x1500.png"><img src="countries/png/winner/ranking-total-1200x1500.png" alt="Countries ranked by AI employees, 24 estimates and 12 ranges"></a></td>
 </tr>
 <tr>
-<td><b>Companies.</b> Thirteen companies with a public statement about an agent program, 2025 and 2026. The same chart <a href="companies/png/ranking-per-100-2400x3000.png">per 100 staff</a>.</td>
+<td><b>Companies.</b> Nineteen companies with a public statement about an agent program, 2025 and 2026. The same chart <a href="companies/png/ranking-per-100-2400x3000.png">per 100 staff</a>.</td>
 <td><b>Countries.</b> The AI employees of a whole economy, modelled from surveys and agent spend.</td>
 </tr>
 </table>
@@ -60,19 +60,22 @@ These figures come from public statements. Nobody scanned these companies. Each 
 | Rank | Company | Agent program | AI employees | Range | Staff | Per 100 staff |
 |---|---|---|---|---|---|---|
 | 1 | Klarna | Support assistant. Said after Klarna rehired some human support | 853 | 427 to 853 | 2,831 | 30 |
-| 2 | Stripe | Minions coding agents | 812 | 162 to 1,083 | 10,487 | 7.7 |
-| 3 | IBM | AskHR assistant. Upper reading | 461 | 368 to 708 | 264,300 | 0.17 |
-| 4 | Spotify | Honk coding agent | 439 | 88 to 585 | 7,258 | 6.0 |
-| 5 | Salesforce | Agentforce support | 412 | 330 to 4,000 | 83,334 | 0.49 |
-| 6 | Fin (formerly Intercom) | Its own support team. Part of Salesforce since Sep 2026 | 100 | 50 to 250 | 1,400 | 7.1 |
+| 2 | Salesforce | Agentforce support. The high end is a cut in support staff | 412 | 330 to 4,000 | 83,334 | 0.49 |
+| 3 | KBC | Kate, customer assistant | 356 | 178 to 400 | 39,803 | 0.89 |
+| 4 | Block | Builderbot coding agent. Staff counted before the 2026 job cuts | 308 | 187 to 937 | 10,205 | 3.0 |
+| 5 | Stripe | Minions coding agents | 267 | 162 to 812 | 10,487 | 2.5 |
+| 6 | Shopify | River coding agent. Coauthored by a person and the agent | 170 | 103 to 517 | 7,600 | 2.2 |
+| 7 | Spotify | Honk coding agent | 144 | 88 to 439 | 7,258 | 2.0 |
+| 8 | Delivery Hero | Herogen coding agent | 130 | 65 to 439 | 54,000 | 0.24 |
+| 9 | Lightspeed | Fin on chat and phone support. Staff count includes contractors | 112 | 90 to 172 | 3,400 | 3.3 |
+| 10 | Fin (formerly Intercom) | Its own support team. People it says it avoided adding | 100 | 50 to 250 | 1,400 | 7.1 |
+| 11 | MVB Bank | 37 digital workers, back office. Includes older automation (RPA) | 50 | 25 to 50 | 403 | 12 |
 
 <!-- companies ranked end -->
 
-IBM applies a rate for common questions to every conversation, so its figure is an upper reading.
-
 Klarna said its figure in November 2025, after it went back to human support staff in May 2025. Support agents were mostly outsourced and sit outside this count.
 
-Seven more companies have no rank, because the figure rests on something the company did not say itself. The charts mark them with an asterisk.
+Eight more companies have no rank. The table gives the reason for each. The charts mark them with an asterisk.
 
 <!-- companies unranked start, written by npm run build:companies -->
 
@@ -85,8 +88,13 @@ Seven more companies have no rank, because the figure rests on something the com
 | McKinsey | Secondhand report, credits AI in general | 864 | 432 to 864 | 40,000 | 2.2 |
 | Coinbase | Assumed engineering share | 815 | 671 to 2,052 | 4,795 | 17 |
 | Ramp | Assumed engineering share | 527 | 422 to 633 | 1,900 | 28 |
+| IBM | Rate covers only common questions, no date | 461 | 368 to 708 | 264,300 | 0.17 |
 
 <!-- companies unranked end -->
+
+Coinbase itself says its agents do the coding work of about 1,200 employees. Its mid is lower because its older share of code counts too. That one needs an assumed engineering share. The IBM figure applies a rate for common questions to every conversation, so it is an upper reading.
+
+The weakest input is the time per merged pull request. The mid of 6.85 hours is our division of an estimate by one company, Delivery Hero. Block, Stripe, Shopify and Spotify depend on it. The range runs from 4.163 to 20.865 hours.
 
 Every statement, date and source sits in one file, [companies/data/statements.json](companies/data/statements.json). Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank. To change a figure, edit that file and rebuild the data, both tables and both charts. The chart step needs Python with Playwright and Chrome.
 
@@ -168,7 +176,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). New data needs a primary source. Nobody'
 
 ## Cite as
 
-darnoux (2026). Employee Equivalent Headcount (EEH), company method 1.2.0 and country method O-1.2.0. https://github.com/darnoux/employee-equivalent-headcount
+darnoux (2026). Employee Equivalent Headcount (EEH), team method 1.2.0, company figures 1.3.0 and country method O-1.2.0. https://github.com/darnoux/employee-equivalent-headcount
 
 ## License
 

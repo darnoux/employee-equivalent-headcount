@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { DEFINITION, INPUT, FLOORS, RULES, SOURCE_RULES, SUBTITLE, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
+import { COMPANY_METHOD, DEFINITION, IMAGE_ROWS, INPUT, FLOORS, PR_MID, PR_NOTE, RULES, SOURCE_RULES, subtitle, word, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
 
 const root = new URL('..', import.meta.url);
 const readText = p => fs.readFileSync(new URL(p, root), 'utf8');
@@ -20,10 +20,11 @@ test('rules by statement type', () => {
   const near = (r, want) => ['low', 'mid', 'high'].forEach((k, i) => assert.ok(Math.abs(r[k] - want[i]) < 0.01, k + ' ' + r[k]));
   near(RULES.stated_fte({ quantity: 100 }, ctx), [50, 100, 100]);
   near(RULES.stated_hours({ quantity: 173600 }, ctx), [50, 100, 100]);
-  near(RULES.output_count({ unit: 'prs_merged', quantity: 1736, times_a_year: 1 }, ctx), [4.163, 20.865, 27.821]);
+  near(RULES.output_count({ unit: 'prs_merged', quantity: 1736, times_a_year: 1 }, ctx), [4.163, 6.85, 20.865]);
   near(RULES.output_count({ unit: 'tickets_resolved', quantity: 3472, times_a_year: 1, accepted_share: 0.5 }, ctx), [0.324, 0.405, 0.623]);
   near(RULES.code_share({ quantity: 0.5, engineering_share: [0.2, 0.4] }, ctx), [100, 150, 200]);
   near(RULES.code_share({ quantity: [0.2, 0.3], engineers: 1000 }, ctx), [200, 250, 300]);
+  near(RULES.output_count({ unit: 'prs_merged', quantity: 1736, window_days: 73 }, ctx), [4.163 * 5, 6.85 * 5, 20.865 * 5]);
   // a cumulative count is scaled to one year over its own window
   assert.equal(days(['2024-01-01', '2024-12-31']), 365);
   const window = ['2023-01-01', '2024-12-31'];
@@ -31,12 +32,14 @@ test('rules by statement type', () => {
 });
 
 test('a row ranks only on a direct statement that credits agents and needs no engineer count', () => {
-  const ok = { report: 'company', credits_agents: true, readings: [{ type: 'stated_fte' }] };
+  const ok = { report: 'company', credits_agents: true, readings: [{ type: 'stated_fte', date: '2026-01-01' }] };
   assert.equal(unrankedReason(ok), null);
   assert.equal(unrankedReason({ ...ok, report: 'direct' }), null);
   assert.ok(unrankedReason({ ...ok, report: 'secondhand' }));
   assert.ok(unrankedReason({ ...ok, credits_agents: false }));
   assert.ok(unrankedReason({ ...ok, readings: [{ type: 'code_share', engineers: 10 }] }));
+  assert.equal(unrankedReason({ ...ok, readings: [{ type: 'stated_fte', date: null }] }), 'No date');
+  assert.match(unrankedReason({ ...ok, readings: [{ type: 'output_count', date: '2026-01-01', share_covers: 'common questions' }] }), /only common questions/);
 });
 
 test('no rule reads a company: renaming every company moves no figure', () => {
@@ -49,8 +52,9 @@ test('the source rules read the same in the code and in the method doc, the date
   const doc = readText('docs/METHOD-companies.md');
   assert.equal(SOURCE_RULES.length, 4);
   for (const r of SOURCE_RULES) assert.ok(doc.includes('- ' + r + '\n') && agents.meta.rules.includes(r), r);
-  assert.ok(README.includes(SUBTITLE));
-  assert.ok(input.companies.length === 13 && SUBTITLE.startsWith('Thirteen'));
+  const SUBTITLE = subtitle(input.companies.length), k = agents.companies.filter(c => c.ranked).length;
+  assert.ok(README.includes(SUBTITLE) && SUBTITLE.startsWith(word(input.companies.length) + ' '));
+  assert.ok(README.includes(word(input.companies.length - k) + ' more companies have no rank'), 'count without a rank');
   for (const c of input.companies) for (const r of c.readings) if (r.date) assert.ok(SUBTITLE.includes(r.date.slice(0, 4)), c.id + ' ' + r.date);
 });
 
@@ -83,8 +87,9 @@ test('published figures after the source check of 31 Dec 2026', () => {
   assert.equal(by.openai.low, 1260);
   assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 2052 });
   const ranked = order => rows(agents, order).filter(r => r.rank).map(r => r.id);
-  assert.deepEqual(ranked('total'), ['klarna', 'stripe', 'ibm', 'spotify', 'salesforce', 'fin']);
-  assert.deepEqual(ranked('per100'), ['klarna', 'stripe', 'fin', 'spotify', 'salesforce', 'ibm']);
+  assert.deepEqual(ranked('total'), ['klarna', 'salesforce', 'kbc', 'block', 'stripe', 'shopify', 'spotify', 'deliveryhero', 'lightspeed', 'fin', 'mvb']);
+  assert.deepEqual(ranked('per100'), ['klarna', 'mvb', 'fin', 'lightspeed', 'block', 'stripe', 'shopify', 'spotify', 'kbc', 'salesforce', 'deliveryhero']);
+  assert.deepEqual([by.stripe, by.spotify, by.block, by.shopify, by.kbc, by.deliveryhero].map(f => [f.low, f.mid, f.high]), [[162, 267, 812], [88, 144, 439], [187, 308, 937], [103, 170, 517], [178, 356, 400], [65, 130, 439]]);
 });
 
 test('the chart data equals agents.json and the chart types no figure', () => {
@@ -151,4 +156,32 @@ test('README country figures match the country data', () => {
   const q4 = d.scenarios.t_q4.per_country, sum = d.order.rank24.reduce((s, i) => s + q4[i].eeh, 0);
   assert.ok(README.includes(`On the newer Q4 rates the 24 add up to ${M(sum)} and the US has ${M(q4.USA.eeh)}.`));
   assert.ok(README.includes('| Per 100 full time workers |'));
+});
+
+test('company method 1.3.0: the pull request hours are ours, stated as such, scans keep their own', () => {
+  const doc = readText('docs/METHOD-companies.md');
+  assert.equal(agents.meta.method_version, COMPANY_METHOD);
+  assert.ok(doc.includes(COMPANY_METHOD) && README.includes('company figures ' + COMPANY_METHOD));
+  assert.equal(PR_MID, +(250000 / (100 * 365)).toFixed(2));
+  assert.deepEqual([params.artifacts.commits.hours.mid, params.artifacts.prs_merged.hours.mid, params.artifacts.prs_merged.hours.high], [4.163, 20.865, 27.821]);
+  assert.ok(doc.includes('- ' + PR_NOTE + '\n') && agents.meta.rules.includes(PR_NOTE));
+  const tickets = readJ('core/baselines.json').claims.find(b => b.id === 'ops.tickets_per_day');
+  assert.ok(tickets.confidence === 'illustrative' && /assumption/.test(tickets.sample));
+});
+
+test('the method doc lists every company with its band, the left out list and the changelog match the data', () => {
+  const doc = readText('docs/METHOD-companies.md'), n = x => x.toLocaleString('en-US'), log = doc.slice(doc.indexOf('**1.3.0, 31 Dec 2026.**'), doc.indexOf('**1.2.0, 31 Dec 2026.**'));
+  const ranks = Object.fromEntries(rows(agents).map(r => [r.name.replace(/ \(.*/, ''), r.rank]));
+  for (const l of log.split('\n').filter(l => /^\| [A-Z]/.test(l) && !l.startsWith('| Company'))) {
+    const [, name, , after] = l.split('|').map(x => x.trim()), c = agents.companies.find(x => x.name.startsWith(name)), f = c.agent_fte;
+    if (!after.startsWith('same')) assert.ok(after.startsWith(`${n(f.low)} / ${n(f.mid)} / ${n(f.high)}`), name);
+    assert.ok(after.endsWith(ranks[name] ? 'rank ' + ranks[name] : 'no rank'), name + ' rank');
+  }
+  for (const d of input.dropped) assert.ok(doc.includes('| ' + d.replace(/ \(.*/, '') + ' |'), d);
+});
+
+test('the image keeps every ranked row and says how many are left out', () => {
+  const k = agents.companies.filter(c => c.ranked).length;
+  assert.ok(k <= IMAGE_ROWS, 'the ranked rows no longer fit');
+  assert.ok(readText('companies/ranking.js').includes('more without a rank are in the README'));
 });
