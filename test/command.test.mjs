@@ -14,16 +14,17 @@ test('team size: whole numbers from 1, anything else is refused', () => {
 });
 
 test('the field rewrites every command, a wrong value keeps the last good one', () => {
-  const els = ['scan', 'merge'].map(cmd => ({ dataset: { cmd }, textContent: '' })), doc = { querySelectorAll: () => els };
+  const els = ['scan', 'merge'].map(cmd => ({ dataset: { cmd }, innerHTML: '' })), doc = { querySelectorAll: () => els };
+  const plain = el => el.innerHTML.replace(/<\/span><span class="cl">/g, '\n').replace(/<[^>]+>/g, '');
   assert.equal(teamSize(), 1);
   assert.ok(setTeam('5', doc));
-  assert.equal(els[0].textContent, scanCommand(5));
+  assert.equal(plain(els[0]), scanCommand(5));
   assert.equal(scanCommand(), scanCommand(5), 'copy uses the same number');
-  assert.equal((els[1].textContent.match(/--humans 5/g) || []).length, 3);
+  assert.equal((plain(els[1]).match(/--humans 5/g) || []).length, 3);
   assert.equal(setTeam('0', doc), false);
-  assert.equal(els[0].textContent, scanCommand(5));
+  assert.equal(plain(els[0]), scanCommand(5));
   setTeam('1', doc);
-  assert.equal(els[1].textContent, COMMANDS.merge(1));
+  assert.equal(plain(els[1]), COMMANDS.merge(1));
 });
 
 test('every machine is scanned over the same window, with flags the scanner knows', () => {

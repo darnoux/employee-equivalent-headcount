@@ -23,11 +23,14 @@ export const mergeCommands = (n = team, o = {}) => {
 };
 export const COMMANDS = { scan: n => scanCommand(n), merge: n => mergeCommands(n).join('\n') };
 
+/** One block per command. A flag never breaks across two lines. The text has no user input, only digits and fixed words. */
+export const commandHtml = text => text.split('\n').map(l => '<span class="cl">' + l.replace(/--[a-z]+/g, '<span class="fl">$&</span>') + '</span>').join('');
+
 /** Set the team size and rewrite every command on the page. An unusable value changes nothing and returns false. */
 export function setTeam(v, doc = document) {
   const n = readTeam(v);
   if (!n) return false;
   team = n;
-  doc.querySelectorAll('[data-cmd]').forEach(el => { el.textContent = COMMANDS[el.dataset.cmd](n); });
+  doc.querySelectorAll('[data-cmd]').forEach(el => { el.innerHTML = commandHtml(COMMANDS[el.dataset.cmd](n)); });
   return true;
 }

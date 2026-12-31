@@ -7,7 +7,7 @@
 // Pure functions that return markup, so Node tests can render them. No inline style attributes (CSP), every string escaped.
 
 import { COPY } from './copy.js';
-import { COMMANDS, teamSize } from './command.js';
+import { COMMANDS, commandHtml, teamSize } from './command.js';
 
 export const EFFORTS = ['an hour', 'a day', 'a week'];
 export const MAX_PER_DESK = 3, TOP_N = 5;
@@ -139,7 +139,7 @@ export function raiseHtml(ranked, data, o = {}) {
   return `<div class="fig-h"><span class="n">${esc(R.figure)}</span><span class="t">${esc(R.figureSub)}</span></div>
 <h2 class="rc-title">${esc(R.title)}</h2>
 <p class="rc-lead">${esc(R.lead)}</p>
-<div class="rc-first"><p class="rc-k">${esc(R.firstKicker)}</p><h3>${esc(lead.title)}</h3><p>${esc(lead.how)}</p><pre class="rc-cmd"><code data-cmd="merge">${esc(cmd)}</code></pre></div>
+<div class="rc-first"><p class="rc-k">${esc(R.firstKicker)}</p><h3>${esc(lead.title)}</h3><p>${esc(lead.how)}</p><pre class="rc-cmd"><code data-cmd="merge">${commandHtml(esc(cmd))}</code></pre></div>
 <h3 class="rc-sub">${esc(R.topTitle)}</h3>
 ${items.length ? `<ol class="rc-top">${items.join('')}</ol>` : `<p>${esc(R.none)}</p>`}`;
 }

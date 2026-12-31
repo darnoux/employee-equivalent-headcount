@@ -224,6 +224,9 @@ details.dept .body{padding:0 16px 16px}
 .team input[aria-invalid="true"]{border-color:#9B2C1C}
 #team-msg{font-size:16px;color:#9B2C1C}
 .team + .cmd{margin-top:12px}
+.cl{display:block}
+.cl + .cl{margin-top:8px}
+.fl{white-space:nowrap}
 details.manual > summary,details.perdept > summary,.rules > summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 17px var(--sans);color:var(--pen)}
 details.manual > summary::before,details.perdept > summary::before,.rules > summary::before{content:"+";width:20px;font:500 20px/1 var(--mono)}
 details.manual[open] > summary::before,details.perdept[open] > summary::before,.rules[open] > summary::before{content:"\2212"}

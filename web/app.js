@@ -16,7 +16,7 @@ import { heroExampleHtml } from './examples.js';
 import { PATHS } from './paths.js';
 import { initViews } from './views.js';
 import { titleHtml, definitionHtml } from './shared.js';
-import { scanCommand, setTeam, teamSize } from './command.js';
+import { commandHtml, scanCommand, setTeam, teamSize } from './command.js';
 import { load as loadAgents, mount as mountAgents } from './agents.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -311,7 +311,7 @@ export function measureHtml(pub) {
   return `<div class="act" id="measure"><h2>${h(COPY.diy.title)}</h2>
       <p>${h(COPY.diy.sub)}</p>
       <div class="team"><label for="team">${h(COPY.diy.team)}</label><input type="number" id="team" min="1" step="1" value="${teamSize()}" inputmode="numeric" autocomplete="off" aria-describedby="team-msg"><span id="team-msg" role="status"></span></div>
-      <div class="cmd"><code id="cli-cmd" data-cmd="scan">${h(scanCommand())}</code><button class="copy" id="cli-copy" type="button">${h(COPY.diy.copy)}</button></div>
+      <div class="cmd"><code id="cli-cmd" data-cmd="scan">${commandHtml(scanCommand())}</code><button class="copy" id="cli-copy" type="button">${h(COPY.diy.copy)}</button></div>
       <div class="act-row"><label class="file"><input type="file" id="upload" accept="application/json,.json">${h(COPY.diy.upload)}</label>${manual}</div>
       <p class="small">${h(COPY.diy.uploadNote)}</p>
       <div class="msg" id="msg-file" role="status"></div></div>`;
