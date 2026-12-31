@@ -1,6 +1,8 @@
 # Employee Equivalent Headcount (EEH)
 
-EEH counts your people plus the work your AI does, in full time people. For a company or for a country.
+Employee Equivalent Headcount (EEH) is your people plus the work your AI agents do, counted in full time people. 5 people whose agents do the work of 3 more have an EEH of 8.
+
+It works for a company and for a country.
 
 <table>
 <tr>
@@ -8,7 +10,7 @@ EEH counts your people plus the work your AI does, in full time people. For a co
 <td width="50%"><a href="countries/png/winner/ranking-total-1200x1500.png"><img src="countries/png/winner/ranking-total-1200x1500.png" alt="Countries ranked by AI employees, 24 estimates and 12 ranges"></a></td>
 </tr>
 <tr>
-<td><b>Companies.</b> From public statements about their agent programs, 2025 and 2026.</td>
+<td><b>Companies.</b> Thirteen companies with a public statement about an agent program, 2025 and 2026.</td>
 <td><b>Countries.</b> The AI employees of a whole economy, modelled from surveys and agent spend.</td>
 </tr>
 </table>
@@ -18,10 +20,12 @@ Both charts use the same unit. They measure different things, so please do not c
 Measure your own team. Node 18 or newer, no dependencies.
 
 ```sh
-npx github:darnoux/employee-equivalent-headcount
+npx github:darnoux/employee-equivalent-headcount --humans 5
 ```
 
-**One AI employee is the accepted work one full time person does in a year (1,736 paid hours, OECD 2025). EEH is people plus AI employees.** For example, 5 people whose agents do the work of 3 more have an EEH of 8.
+Replace 5 with the number of people on your team.
+
+**One AI employee is 1,736 hours of accepted work a year, the average hours a worker puts in (OECD 2025). EEH is people plus AI employees.**
 
 Live version: [docs.heyarnoux.com/eeh/](https://docs.heyarnoux.com/eeh/). To run the page from this repo, serve the folder over http and open `web/`.
 
@@ -38,22 +42,24 @@ Everything runs on your machine. Nothing leaves it unless you press Submit. You 
 Agents often run on more than one machine. Scan each one with `--ledger`, copy every profile with the `.ledger.json` file next to it to one machine, then merge them.
 
 ```sh
-npx github:darnoux/employee-equivalent-headcount --ledger --out laptop.json
-npx github:darnoux/employee-equivalent-headcount --ledger --out desktop.json
-npx github:darnoux/employee-equivalent-headcount merge laptop.json desktop.json --out team.json
+npx github:darnoux/employee-equivalent-headcount --humans 5 --now 2026-12-30 --days 90 --ledger --out laptop.json
+npx github:darnoux/employee-equivalent-headcount --humans 5 --now 2026-12-30 --days 90 --ledger --out desktop.json
+npx github:darnoux/employee-equivalent-headcount merge laptop.json desktop.json --humans 5 --out team.json
 ```
 
-`eeh merge` counts every item once (sessions, subagent runs, tool calls, commits, pull requests and pages). Every profile must cover the same window. The ledger stores counts and identifier hashes only. It stays on your machines and never goes into a profile, a share link or a leaderboard entry.
+`--now` is the last day of the window and `--days` its length. Use the same two values on every machine. Without `--now` each scan starts at its own first log. The merge refuses profiles with different windows. `--humans` is the size of the whole team.
+
+`eeh merge` counts sessions, subagent runs, tool calls, commits and pull requests once, by their id. Pages match on the recorded path, so the same page under two different folder paths counts twice. The ledger stores counts and identifier hashes only. It stays on your machines and never goes into a profile, a share link or a leaderboard entry.
 
 ### Well-known companies
 
-These figures come from public statements. Nobody scanned these companies. Most figures cover one agent program, so they are floors. The table gives AI employees only, add the staff to get the EEH.
+These figures come from public statements. Nobody scanned these companies. Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions. The table gives AI employees only, add the staff to get the EEH.
 
 <!-- companies ranked start, written by npm run build:companies -->
 
 | Rank | Company | Agent program | AI employees | Range | Staff | Per 100 staff |
 |---|---|---|---|---|---|---|
-| 1 | Klarna | Support assistant. Partly walked back in 2025 | 853 | 427 to 853 | 2,831 | 30 |
+| 1 | Klarna | Support assistant. Said after Klarna rehired some human support | 853 | 427 to 853 | 2,831 | 30 |
 | 2 | Stripe | Minions coding agents | 812 | 162 to 1,083 | 10,487 | 7.7 |
 | 3 | Fin (formerly Intercom) | Its own support team. Part of Salesforce since Sep 2026 | 100 | 50 to 250 | 1,400 | 7.1 |
 | 4 | Spotify | Honk coding agent | 439 | 88 to 585 | 7,258 | 6.0 |
@@ -62,7 +68,9 @@ These figures come from public statements. Nobody scanned these companies. Most 
 
 <!-- companies ranked end -->
 
-IBM is the exception to the floor. Its figure applies a rate for common questions to every conversation, so it is an upper reading.
+IBM applies a rate for common questions to every conversation, so its figure is an upper reading.
+
+Klarna said its figure in November 2025, after it went back to human support staff in May 2025. Support agents were mostly outsourced and sit outside this count.
 
 Seven more companies have no rank, because the public statement needs an assumption.
 
@@ -71,7 +79,7 @@ Seven more companies have no rank, because the public statement needs an assumpt
 | Company | Why it has no rank | AI employees | Range | Staff | Per 100 staff |
 |---|---|---|---|---|---|
 | Anthropic | Assumed engineering share | 2,385 | 1,908 to 22,260 | 5,300 | 45 |
-| Coinbase | Assumed engineering share | 815 | 671 to 1,995 | 4,795 | 17 |
+| Coinbase | Assumed engineering share | 815 | 671 to 2,052 | 4,795 | 17 |
 | Google | Assumed engineering share | 47,450 | 36,500 to 58,400 | 194,668 | 24 |
 | McKinsey | Secondhand report, credits AI in general | 864 | 432 to 864 | 40,000 | 2.2 |
 | Microsoft | Counts all product R&D staff as engineers | 20,000 | 16,000 to 24,000 | 228,000 | 8.8 |
@@ -80,7 +88,7 @@ Seven more companies have no rank, because the public statement needs an assumpt
 
 <!-- companies unranked end -->
 
-Every statement, date and source sits in one file, [companies/data/statements.json](companies/data/statements.json). The rules apply by type of statement. No company has its own factor. To change a figure, edit that file and rebuild the data, both tables and the chart. The chart step needs Python with Playwright and Chrome.
+Every statement, date and source sits in one file, [companies/data/statements.json](companies/data/statements.json). Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank. To change a figure, edit that file and rebuild the data, both tables and the chart. The chart step needs Python with Playwright and Chrome.
 
 ```sh
 npm run build:companies
@@ -92,7 +100,7 @@ A model for 36 economies, 24 estimates and 12 ranges, built from public surveys,
 
 The 24 estimated economies add up to about **11.1 million AI employees** (low 6.2M, high 19.4M). The US is first of the 24 in every one of the 34 scenarios.
 
-This uses the survey rates of Q2 2026. On the newer Q4 rates the 24 add up to 8.9M and the US has 3.1M.
+This uses the US survey rates of Q2 2026. On the newer Q4 rates the 24 add up to 8.9M and the US has 3.1M.
 
 | Rank | Economy | AI employees | Range | Per 100 full time workers |
 |---|---|---|---|---|
@@ -107,17 +115,23 @@ This uses the survey rates of Q2 2026. On the newer Q4 rates the 24 add up to 8.
 | 9 | Canada | 370k | 180k to 770k | 1.8 |
 | 10 | United Arab Emirates | 350k | 170k to 710k | 3.5 |
 
-A full time worker here is a full time equivalent, 1,736 paid hours a year. Ranges are the low and high ends of the base calculation. A named scenario can land outside them.
+Per 100 full time workers means per 100 full time equivalents of 1,736 hours. Ranges are the low and high ends of the base calculation. A named scenario can land outside them.
 
 China (2.2M to 16M) and India (0.45M to 8.3M) get ranges and no rank, because the survey transfer cannot be checked there. The figure counts hours of work. It says nothing about jobs lost.
 
-Rebuild everything from the inputs.
+Rebuild the data and the pages from the inputs.
 
 ```sh
 cd countries
 node compute.mjs          # the model, writes data/
 node build-countries.mjs  # one card per economy
 node build-method.mjs     # the method page
+```
+
+These commands leave the charts in `countries/png/` as they are. Render the ranking at the top of this page from the same folder. It needs Python with Playwright and Chrome.
+
+```sh
+python3 winner/shoot.py . --plain --outdir png/winner winner/ranking-total.html:ranking-total:1500
 ```
 
 ## Method
@@ -133,7 +147,7 @@ Every constant is registered with a date and a source. Public evidence is linked
 cli/        local scanner (eeh)
 core/       company compute (ee.js), constants (params.json), claim register (baselines.json), validator, checksum
 schema/     eeh.profile/1 and example profiles
-web/        the calculator page, org chart, benchmarks, map, empty desks, leaderboard
+web/        the calculator page, org chart, benchmarks, empty desks, leaderboard
 companies/  company statements, chart and its data
 countries/  country model (compute.mjs), data, tests, method page, cards and charts
 docs/       method, privacy, sensitivity, interfaces

@@ -6,7 +6,7 @@ const {INK,GREY,BAR,WHISK,X0,X1,f,T,mw,esc,wrap,emblem,hatchDef,mount}=window.K;
 const SANS='"Inter Tight","Inter",system-ui,sans-serif';
 const C=window.COMPANIES,REPO='github.com/darnoux/employee-equivalent-headcount',NOTE='#A63D1E';
 const TITLE=['Which company has the most','AI employees per 100 staff?'],SUB=C.subtitle;
-const DEFS=['One AI employee is the accepted work one full time person does in a year (1,736 paid hours, OECD 2025).',C.floors];
+const DEFS=[...C.definition,...C.floors.split(/(?<=left out\.) /)];
 const LO=0.1,HI=1000,BX0=424,BX1=804,COLR=904,COLA=1032,COLS=X1,NAMEX=112;
 const TICKS=[[0.1,'0.1'],[1,'1'],[10,'10'],[100,'100'],[1000,'1,000']];
 const bx=v=>BX0+(Math.log10(Math.min(Math.max(v,LO),HI))-Math.log10(LO))/(Math.log10(HI)-Math.log10(LO))*(BX1-BX0);
@@ -55,8 +55,8 @@ function build(){
  item(x=>whisker(x,x+34,ly-6),'Whisker: low to high estimate');
  item(x=>`<rect x="${x}" y="${ly-14}" width="34" height="16" rx="3" fill="url(#hat)" opacity="0.9"/>`,'Hatched: mid estimate, unranked');
  // definition and method
- let dy=ly+44,size=22;while(mw(DEFS[0],size,700)>X1-X0-8)size-=0.5;
- DEFS.forEach(t=>{s+=T(X0+8,dy,t,{size,w:700});dy+=31});
+ let dy=ly+40,size=22;while(DEFS.some(t=>mw(t,size,700)>X1-X0-8))size-=0.5;
+ DEFS.forEach(t=>{s+=T(X0+8,dy,t,{size,w:700});dy+=28});
  s+=`<text x="${X0+8}" y="${dy+9}" font-family='${SANS}' font-size="27" letter-spacing="-0.01em"><tspan font-weight="600" fill="${INK}">Method </tspan><tspan font-weight="800" fill="${BAR}">${REPO}</tspan></text>`;
  if(dy+9>1470)(window.__miss=window.__miss||[]).push('method row too low '+(dy+9));
  window.__bottom=dy+9;

@@ -20,12 +20,13 @@
       "readings": [
         { "type": "stated_fte", "quantity": 853, "date": "2025-11-18", "url": "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/" }
       ],
-      "staff": { "value": 2831, "note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025.", "url": "https://stockanalysis.com/stocks/klar/employees/" },
+      "staff": { "value": 2831, "note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025. Support agents were mostly outsourced and sit outside this count (the CEO to CBS News, Mar 2024).", "url": "https://stockanalysis.com/stocks/klar/employees/" },
       "confidence": "medium",
-      "chart_note": "Partly walked back in 2025",
+      "chart_note": "Said after Klarna rehired some human support",
+      "also": "https://www.cbsnews.com/news/klarna-ceo-ai-chatbot-replacing-workers-sebastian-siemiatkowski/",
       "flag": {
         "code": "walked_back",
-        "text": "Walked back in part. Klarna rehired human support staff in 2025 after quality complaints.",
+        "text": "Klarna went back to human support staff in May 2025 after quality complaints. The 853 was said after that, on 18 Nov 2025.",
         "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396"
       }
     },
@@ -57,7 +58,7 @@
       "readings": [
         { "type": "output_count", "unit": "prs_merged", "quantity": 1300, "times_a_year": 52, "date": "2026-02-19", "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" }
       ],
-      "staff": { "value": 10487, "note": "Revelio Labs third-party estimate for Q1 2026 (no official figure). The same page shows 9,741 for Q4 2025 and 11,741 for June 2026. On the June 2026 staff Stripe falls below Fin.", "url": "https://www.reveliolabs.com/companies/stripe/employees/" },
+      "staff": { "value": 10487, "note": "Revelio Labs, Q1 2026. Third party estimate, retrieved 31 Dec 2026. The source revises its figures and Stripe and Fin can swap places.", "url": "https://www.reveliolabs.com/companies/stripe/employees/" },
       "confidence": "medium"
     },
     {
@@ -95,7 +96,7 @@
       "report": "company",
       "credits_agents": true,
       "readings": [
-        { "type": "output_count", "unit": "tickets_resolved", "quantity": 4300000, "window": ["2024-10-11", "2026-06-25"], "accepted_share": 0.7, "date": "2026-06-25", "url": "https://www.salesforce.com/news/stories/agentforce-help-agent-announcement/" },
+        { "type": "output_count", "unit": "tickets_resolved", "quantity": 4300000, "window": ["2024-10-11", "2026-06-25"], "window_url": "https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/", "accepted_share": 0.7, "date": "2026-06-25", "url": "https://www.salesforce.com/news/stories/agentforce-help-agent-announcement/" },
         { "type": "stated_fte", "quantity": 4000, "date": "2025-09-02", "url": "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/" }
       ],
       "staff": { "value": 83334, "note": "FY26 10-K, employees at 31 Jan 2026", "url": "https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf" },
@@ -175,14 +176,15 @@
       "name": "Coinbase",
       "logo": "img/logos/coinbase.svg",
       "program": "AI-generated code",
-      "statement": "About 40 percent of daily code was AI-generated in Sep 2025. 95 to 100 percent is written by or with LLMs in Jul 2026.",
+      "statement": "About 40 percent of daily code was AI-generated in Sep 2025. In Jul 2026 it was 95 to 100 percent, written by or with LLMs, with agents doing the coding work of about 1,200 employees.",
       "report": "direct",
       "credits_agents": true,
       "readings": [
         { "type": "code_share", "quantity": 0.4, "engineering_share": [0.35, 0.5], "date": "2025-09-04", "url": "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai" },
-        { "type": "code_share", "quantity": 0.95, "engineering_share": [0.35, 0.5], "date": "2026-07-14", "url": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai", "staff": { "value": 4200, "url": "https://sec-api.io/insights/coinbase-coin-q3-2026-earnings-sec-filing-analysis" } }
+        { "type": "code_share", "quantity": 0.95, "engineering_share": [0.35, 0.5], "date": "2026-07-14", "url": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai", "staff": { "value": 4321, "url": "https://s27.q4cdn.com/397450999/files/doc_financials/2026/q2/Q2-26-Earnings-Deck.pdf" } },
+        { "type": "stated_fte", "quantity": 1200, "date": "2026-07-14", "url": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai" }
       ],
-      "staff": { "value": 4795, "note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The statement of 14 Jul 2026 uses about 4,200, which is about 4,900 at end 2025 minus about 700 cut in May 2026. That one is not official, a filing analysis gives 4,204 at 30 Sep 2026.", "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm" },
+      "staff": { "value": 4795, "note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The per 100 figure and both ends of its range use this count. The code share of 14 Jul 2026 uses 4,321, employees at 30 Jun 2026 in the Q2 2026 earnings deck.", "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm" },
       "confidence": "low"
     },
     {

@@ -3,21 +3,21 @@
   "title": "Agent FTE at well-known companies",
   "built": "2026-12-31",
   "method_version": "1.2.0",
-  "formula": "EEH = humans + agent FTE. Agent FTE converts one public statement about one agent program.",
+  "formula": "EEH = humans + agent FTE. Agent FTE converts public statements about one agent program or one function.",
   "rules": [
-   "Rules apply by type of statement. No company has its own factor.",
-   "A stated FTE or stated hours figure is taken as given for the mid and the high. Stated hours divide by 1,736 paid hours a year. The low end is half of the stated figure, which is an assumption.",
+   "Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank.",
+   "A stated FTE or stated hours figure is taken as given for the mid and the high. Stated hours divide by 1,736 hours a year. The low end is half of the stated figure, which is an assumption.",
    "A count of agent output (merged pull requests, resolved tickets) is priced at the registered EEH hours per unit and divides by 1,736. The low end prices a pull request as a commit and a ticket at its registered low.",
-   "A share of code is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band.",
-   "Where a company has two readings, the mid is the lower reading and the higher reading sets the top of the band. The scan blend rule does not apply.",
+   "A share of code, or a stated output uplift, is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band.",
+   "Where a company has two or more readings, the mid is the lowest reading and the highest reading sets the top of the band. The scan blend rule does not apply.",
    "R1. A cumulative count is annualised over its own window (count x 365 / days).",
    "R2. Staff is the figure closest to the date of the statement, from the cited source.",
    "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it goes in the unranked block with the reason.",
    "R4. Code share rows use the registered engineering range only. No hidden factors.",
-   "Two statements at two dates each use the staff of their own date. The per 100 figure uses the staff of the statement that sets the mid.",
+   "Code shares said at different dates each use the staff of their own date. The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid.",
    "Ranked rows sort by agent FTE per 100 employees."
   ],
-  "floors": "Most figures cover one agent program, so they are floors.",
+  "floors": "Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.",
   "input": "companies/data/statements.json",
   "research": "docs/research/agents-famous.md",
   "dropped": [
@@ -34,7 +34,7 @@
    "name": "Klarna",
    "program": "Support assistant",
    "humans": 2831,
-   "humans_note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025.",
+   "humans_note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025. Support agents were mostly outsourced and sit outside this count (the CEO to CBS News, Mar 2024).",
    "agent_fte": {
     "low": 427,
     "mid": 853,
@@ -45,13 +45,14 @@
    "confidence": "medium",
    "ranked": true,
    "assumed_engineering_share": false,
-   "chart_note": "Partly walked back in 2025",
+   "chart_note": "Said after Klarna rehired some human support",
    "flag": {
     "code": "walked_back",
-    "text": "Walked back in part. Klarna rehired human support staff in 2025 after quality complaints."
+    "text": "Klarna went back to human support staff in May 2025 after quality complaints. The 853 was said after that, on 18 Nov 2025."
    },
    "src": [
     "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/",
+    "https://www.cbsnews.com/news/klarna-ceo-ai-chatbot-replacing-workers-sebastian-siemiatkowski/",
     "https://stockanalysis.com/stocks/klar/employees/",
     "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396"
    ],
@@ -86,7 +87,7 @@
    "name": "Stripe",
    "program": "Minions coding agents",
    "humans": 10487,
-   "humans_note": "Revelio Labs third-party estimate for Q1 2026 (no official figure). The same page shows 9,741 for Q4 2025 and 11,741 for June 2026. On the June 2026 staff Stripe falls below Fin.",
+   "humans_note": "Revelio Labs, Q1 2026. Third party estimate, retrieved 31 Dec 2026. The source revises its figures and Stripe and Fin can swap places.",
    "agent_fte": {
     "low": 162,
     "mid": 812,
@@ -137,7 +138,7 @@
     "high": 864
    },
    "statement": "A press report of Jan 2026 says AI that automates search and synthesis saved McKinsey 1.5 million hours in one year. The firm runs about 25,000 agents.",
-   "how": "1.5 million stated hours / 1,736 paid hours a year. The low end is half of the stated figure, our assumption.",
+   "how": "1.5 million stated hours / 1,736 hours a year. The low end is half of the stated figure, our assumption.",
    "confidence": "low",
    "ranked": false,
    "assumed_engineering_share": false,
@@ -165,6 +166,7 @@
    "src": [
     "https://www.salesforce.com/news/stories/agentforce-help-agent-announcement/",
     "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/",
+    "https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/",
     "https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf"
    ]
   },
@@ -285,14 +287,14 @@
    "name": "Coinbase",
    "program": "AI-generated code",
    "humans": 4795,
-   "humans_note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The statement of 14 Jul 2026 uses about 4,200, which is about 4,900 at end 2025 minus about 700 cut in May 2026. That one is not official, a filing analysis gives 4,204 at 30 Sep 2026.",
+   "humans_note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The per 100 figure and both ends of its range use this count. The code share of 14 Jul 2026 uses 4,321, employees at 30 Jun 2026 in the Q2 2026 earnings deck.",
    "agent_fte": {
     "low": 671,
     "mid": 815,
-    "high": 1995
+    "high": 2052
    },
-   "statement": "About 40 percent of daily code was AI-generated in Sep 2025. 95 to 100 percent is written by or with LLMs in Jul 2026.",
-   "how": "Two readings. 0.4 x engineers, assumed at 35 to 50 percent of 4,795 = 815. 0.95 x engineers, assumed at 35 to 50 percent of 4,200 = 1,696. The mid is the lower one, the band runs to 1,995.",
+   "statement": "About 40 percent of daily code was AI-generated in Sep 2025. In Jul 2026 it was 95 to 100 percent, written by or with LLMs, with agents doing the coding work of about 1,200 employees.",
+   "how": "Three readings. 0.4 x engineers, assumed at 35 to 50 percent of 4,795 = 815. 1,200 stated FTE, taken as given. 0.95 x engineers, assumed at 35 to 50 percent of 4,321 = 1,745. The mid is the lowest one, the band runs to 2,052.",
    "confidence": "low",
    "ranked": false,
    "assumed_engineering_share": true,
@@ -301,7 +303,7 @@
     "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai",
     "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai",
     "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm",
-    "https://sec-api.io/insights/coinbase-coin-q3-2026-earnings-sec-filing-analysis"
+    "https://s27.q4cdn.com/397450999/files/doc_financials/2026/q2/Q2-26-Earnings-Deck.pdf"
    ],
    "logo": "img/logos/coinbase.svg"
   },
