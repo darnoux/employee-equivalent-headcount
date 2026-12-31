@@ -14,6 +14,7 @@ const DATA = fs.readdirSync(new URL('web/data/', root)).filter(f => f.endsWith('
 export const FILES = [
   'web/copy.js', 'web/meta.js', 'web/bench.js', 'web/agents.js', 'web/examples.js', 'web/map.js', 'web/gaps.js', 'web/recs.js', 'cli/index.js',
   'core/reference-org.json', 'README.md', 'CONTRIBUTING.md', 'countries/method.html',
+  'companies/data/statements.json', 'companies/ranking.js', 'companies/data/companies.js',
   ...DOCS, ...DATA
 ];
 

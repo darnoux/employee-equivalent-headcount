@@ -16,6 +16,7 @@ import { compute } from '../core/ee.js';
 import { mergeLedgers, readPair, WINDOW_MISMATCH, defaultHumans } from '../cli/merge.js';
 import { hid, prKey, ledgerPathFor, sessionRecord, checkLedger, LEDGER_SCHEMA } from '../cli/ledger.js';
 import { parseMergeArgs } from '../cli/index.js';
+import { scanTmp } from '../scripts/lib/scan-tmp.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = path.join(ROOT, 'test', 'fixtures');
@@ -33,8 +34,7 @@ function sh(cmd, args, opts) {
 }
 
 function buildHome() {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'eeh-home-'));
-  const real = fs.realpathSync(home);
+  const real = scanTmp('eeh-home-');
   const repo = path.join(real, 'CanaryRepoZeta');
   fs.mkdirSync(path.join(repo, 'src'), { recursive: true });
   fs.mkdirSync(path.join(repo, 'test'), { recursive: true });

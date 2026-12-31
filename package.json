@@ -16,6 +16,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "build:companies": "node scripts/build-agents.mjs && python3 countries/winner/shoot.py companies --plain --scale 2 --outdir png ranking.html:ranking:1500",
     "schema": "node scripts/build-schema.mjs",
     "meta": "node scripts/build-meta.mjs && node scripts/build-og.mjs",
     "sensitivity": "node scripts/sensitivity.mjs"

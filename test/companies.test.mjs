@@ -1,0 +1,125 @@
+// Company benchmarks: the generator, its rules, the chart data and every figure the README prints.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { INPUT, RULES, SOURCE_RULES, SUBTITLE, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
+
+const root = new URL('..', import.meta.url);
+const readText = p => fs.readFileSync(new URL(p, root), 'utf8');
+const readJ = p => JSON.parse(readText(p));
+const agents = readJ('web/data/agents.json'), input = readJ(INPUT), params = readJ('core/params.json');
+const README = readText('README.md');
+const by = Object.fromEntries(agents.companies.map(c => [c.id, c.agent_fte]));
+
+test('regenerating the company files changes nothing (npm run build:companies when this fails)', () => {
+  for (const [p, text] of Object.entries(outputs())) assert.ok(readText(p) === text, p + ' is out of date');
+});
+
+test('rules by statement type', () => {
+  const ctx = { year: 1736, artifacts: params.artifacts, staff: 1000 };
+  const near = (r, want) => ['low', 'mid', 'high'].forEach((k, i) => assert.ok(Math.abs(r[k] - want[i]) < 0.01, k + ' ' + r[k]));
+  near(RULES.stated_fte({ quantity: 100 }, ctx), [50, 100, 100]);
+  near(RULES.stated_hours({ quantity: 173600 }, ctx), [50, 100, 100]);
+  near(RULES.output_count({ unit: 'prs_merged', quantity: 1736, times_a_year: 1 }, ctx), [4.163, 20.865, 27.821]);
+  near(RULES.output_count({ unit: 'tickets_resolved', quantity: 3472, times_a_year: 1, accepted_share: 0.5 }, ctx), [0.324, 0.405, 0.623]);
+  near(RULES.code_share({ quantity: 0.5, engineering_share: [0.2, 0.4] }, ctx), [100, 150, 200]);
+  near(RULES.code_share({ quantity: [0.2, 0.3], engineers: 1000 }, ctx), [200, 250, 300]);
+  // a cumulative count is scaled to one year over its own window
+  assert.equal(days(['2024-01-01', '2024-12-31']), 365);
+  const window = ['2023-01-01', '2024-12-31'];
+  assert.equal(RULES.output_count({ unit: 'tickets_resolved', quantity: 1000, window }, ctx).mid, 1000 * (365 / days(window)) * 0.405 / 1736);
+});
+
+test('a row ranks only on a direct statement that credits agents and needs no engineer count', () => {
+  const ok = { report: 'company', credits_agents: true, readings: [{ type: 'stated_fte' }] };
+  assert.equal(unrankedReason(ok), null);
+  assert.equal(unrankedReason({ ...ok, report: 'direct' }), null);
+  assert.ok(unrankedReason({ ...ok, report: 'secondhand' }));
+  assert.ok(unrankedReason({ ...ok, credits_agents: false }));
+  assert.ok(unrankedReason({ ...ok, readings: [{ type: 'code_share', engineers: 10 }] }));
+});
+
+test('no rule reads a company: renaming every company moves no figure', () => {
+  const masked = structuredClone(input);
+  masked.companies.forEach((c, i) => { c.id = 'x' + i; c.name = 'X' + i; });
+  assert.deepEqual(buildAgents(masked, params).companies.map(c => c.agent_fte), agents.companies.map(c => c.agent_fte));
+});
+
+test('the source rules read the same in the code and in the method doc, the dates fit the subtitle', () => {
+  const doc = readText('docs/METHOD-companies.md');
+  assert.equal(SOURCE_RULES.length, 4);
+  for (const r of SOURCE_RULES) assert.ok(doc.includes('- ' + r + '\n') && agents.meta.rules.includes(r), r);
+  assert.ok(README.includes(SUBTITLE));
+  for (const c of input.companies) for (const r of c.readings) if (r.date) assert.ok(SUBTITLE.includes(r.date.slice(0, 4)), c.id + ' ' + r.date);
+});
+
+test('every statement has a source, a date field and a known type', () => {
+  for (const c of input.companies) {
+    assert.ok(['company', 'direct', 'secondhand'].includes(c.report) && typeof c.credits_agents === 'boolean', c.id);
+    for (const r of c.readings) {
+      assert.ok(RULES[r.type] && /^https:\/\//.test(r.url), c.id);
+      assert.ok(r.date === null || /^\d{4}-\d{2}(-\d{2})?$/.test(r.date), c.id + ' date');
+    }
+  }
+});
+
+test('published figures after the source check of 31 Dec 2026', () => {
+  assert.deepEqual(by.klarna, { low: 427, mid: 853, high: 853 });
+  assert.deepEqual(by.mckinsey, { low: 432, mid: 864, high: 864 });
+  assert.deepEqual(by.salesforce, { low: 330, mid: 412, high: 4000 });
+  assert.equal(by.openai.low, 1260);
+  assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 1995 });
+  assert.deepEqual(rows(agents).ranked.map(r => r.id), ['klarna', 'stripe', 'fin', 'spotify', 'salesforce', 'ibm']);
+});
+
+test('the chart data equals agents.json and the chart types no figure', () => {
+  const w = {};
+  new Function('window', readText('companies/data/companies.js'))(w);
+  for (const r of [...w.COMPANIES.ranked, ...w.COMPANIES.unranked]) {
+    const c = agents.companies.find(x => x.id === r.id);
+    assert.deepEqual([r.fte, r.staff, r.name], [c.agent_fte, c.humans, c.name]);
+    assert.equal(r.display.fte, c.agent_fte.mid.toLocaleString('en-US'));
+  }
+  assert.equal(w.COMPANIES.ranked.length + w.COMPANIES.unranked.length, agents.companies.length);
+  const src = readText('companies/ranking.js');
+  for (const c of agents.companies) for (const n of [c.agent_fte.mid, c.humans]) if (n >= 150) assert.ok(!src.includes(String(n)) && !src.includes(n.toLocaleString('en-US')), c.id + ' figure typed in the chart');
+});
+
+test('company PNGs exist at both sizes and carry pixels only', () => {
+  for (const [w, h] of [[1200, 1500], [2400, 3000]]) {
+    const d = fs.readFileSync(new URL(`companies/png/ranking-${w}x${h}.png`, root));
+    assert.deepEqual([d.readUInt32BE(16), d.readUInt32BE(20)], [w, h]);
+    for (let i = 8; i < d.length; i += 12 + d.readUInt32BE(i)) assert.ok(['IHDR', 'IDAT', 'IEND'].includes(d.toString('latin1', i + 4, i + 8)));
+  }
+});
+
+test('README company tables match agents.json', () => {
+  const t = readmeTables(agents);
+  assert.ok(README.includes(t.ranked) && README.includes(t.unranked));
+  for (const c of agents.companies) {
+    const line = README.split('\n').find(l => l.startsWith('|') && l.includes('| ' + c.name + ' |')), f = c.agent_fte, n = x => x.toLocaleString('en-US');
+    assert.ok(line && line.includes(`| ${n(f.mid)} | ${n(f.low)} to ${n(f.high)} | ${n(c.humans)} |`), c.id);
+  }
+});
+
+test('README opens with companies, then countries', () => {
+  const at = s => { const i = README.indexOf(s); assert.ok(i >= 0, s); return i; };
+  assert.ok(at('companies/png/ranking-1200x1500.png') < at('countries/png/winner/ranking-total-1200x1500.png'));
+  assert.ok(at('\n## Companies') < at('\n## Countries'));
+  for (const m of README.matchAll(/(?:href|src)="([^"#]+)"|\]\((?!https?:)([^)#]+)/g)) assert.ok(fs.existsSync(new URL(m[1] || m[2], root)), 'dead link ' + (m[1] || m[2]));
+});
+
+test('README country figures match the country data', () => {
+  const d = readJ('countries/data/countries-eeh.json'), M = x => (x / 1e6).toFixed(1) + 'M';
+  const c = id => d.countries.find(x => x.iso3 === id), h = d.headline.sum24;
+  const lines = README.split('\n').filter(l => /^\| \d+ \| .* \| [\d.]+[kM] \|/.test(l));
+  assert.equal(lines.length, 10);
+  lines.forEach((l, i) => {
+    const r = c(d.order.rank24[i]), v = r.display;
+    assert.equal(l, `| ${i + 1} | ${r.name} | ${v.eeh_mid} | ${v.eeh_low} to ${v.eeh_high} | ${v.per100} |`);
+  });
+  assert.ok(README.includes(`**${(h.mid / 1e6).toFixed(1)} million AI employees** (low ${M(h.low)}, high ${M(h.high)})`));
+  const q4 = d.scenarios.t_q4.per_country, sum = d.order.rank24.reduce((s, i) => s + q4[i].eeh, 0);
+  assert.ok(README.includes(`On the newer Q4 rates the 24 add up to ${M(sum)} and the US has ${M(q4.USA.eeh)}.`));
+  assert.ok(README.includes('| Per 100 full time workers |'));
+});

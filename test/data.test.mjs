@@ -214,23 +214,24 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   const ids = ag.companies.map(c => c.id);
   const ranked = ag.companies.filter(c => c.ranked).map(c => c.id).sort();
   const hatched = ag.companies.filter(c => !c.ranked).map(c => c.id).sort();
-  assert.deepEqual(ranked, ['fin', 'ibm', 'klarna', 'mckinsey', 'salesforce', 'spotify', 'stripe']);
-  assert.deepEqual(hatched, ['anthropic', 'coinbase', 'google', 'microsoft', 'openai', 'ramp']);
+  assert.deepEqual(ranked, ['fin', 'ibm', 'klarna', 'salesforce', 'spotify', 'stripe']);
+  assert.deepEqual(hatched, ['anthropic', 'coinbase', 'google', 'mckinsey', 'microsoft', 'openai', 'ramp']);
   for (const gone of ['clickup', 'jpmorgan', 'bankofamerica', 'amazon', 'goldman']) assert.ok(!ids.some(i => i.includes(gone)), gone + ' dropped');
   const by = Object.fromEntries(ag.companies.map(c => [c.id, c]));
   for (const c of ag.companies) {
     const f = c.agent_fte;
     assert.ok(f.low <= f.mid && f.mid <= f.high, c.id + ' band order');
     assert.ok(c.humans > 0 && c.src.length && c.src.every(u => URL_RE.test(u)), c.id + ' humans and sources');
-    assert.equal(c.assumed_engineering_share, !c.ranked, c.id + ' hatched rows are the assumed engineering share rows');
+    assert.ok(!(c.ranked && c.assumed_engineering_share), c.id + ' a share of code never ranks');
+    assert.equal(!c.ranked, !!c.unranked_reason, c.id + ' an unranked row says why');
   }
   // Two readings: mid = the lower one, the higher one sets the top of the band. No blend rule for companies.
-  assert.deepEqual([by.anthropic.agent_fte.mid, by.salesforce.agent_fte.mid, by.fin.agent_fte.mid], [2385, 392, 100]);
+  assert.deepEqual([by.anthropic.agent_fte.mid, by.salesforce.agent_fte.mid, by.fin.agent_fte.mid], [2385, 412, 100]);
   assert.equal(by.salesforce.agent_fte.high, 4000);
   assert.ok(by.anthropic.agent_fte.high >= 18550);
-  // p touches McKinsey only: stated hours on the task divide by 1,736 x 0.80
-  assert.equal(by.mckinsey.agent_fte.mid, Math.round(1.5e6 / (params.fte_hours_year.value * params.productive_share.value)));
-  assert.equal(by.mckinsey.agent_fte.mid, 1080);
+  // stated hours divide by paid hours
+  assert.equal(by.mckinsey.agent_fte.mid, Math.round(1.5e6 / params.fte_hours_year.value));
+  assert.equal(by.mckinsey.agent_fte.mid, 864);
   assert.deepEqual([by.klarna.agent_fte.mid, by.stripe.agent_fte.mid, by.spotify.agent_fte.mid, by.ibm.agent_fte.mid], [853, 812, 439, 461]);
   assert.equal(by.klarna.flag.code, 'walked_back');
   // OpenAI headcount 4,500 in both files
@@ -242,12 +243,11 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   for (let i = 1; i < rows.ranked.length; i++) assert.ok(rows.ranked[i - 1].p.mid >= rows.ranked[i].p.mid, 'sorted by agent FTE per 100');
   const html = agentsHtml(ag);
   assert.ok(!/style=/.test(html), 'no inline style under the CSP');
-  assert.ok(html.includes('Company figures are floors from public statements about one program each. A scan reads every agent log.'));
-  assert.equal((html.match(/class="ag-card"/g) || []).length, 7);
-  assert.equal((html.match(/class="ag-card ag-unranked"/g) || []).length, 6);
+  assert.equal((html.match(/class="ag-card"/g) || []).length, ranked.length);
+  assert.equal((html.match(/class="ag-card ag-unranked"/g) || []).length, hatched.length);
   const order = [...html.matchAll(/data-id="([a-z]+)"/g)].map(m => m[1]);
   assert.deepEqual(order, [...rows.ranked, ...rows.unranked].map(r => r.c.id), 'cards keep the rank order from the data');
-  assert.equal(ag.meta.floors, 'Company figures are floors from public statements about one program each. A scan reads every agent log.');
+  assert.equal(ag.meta.floors, 'Most figures cover one agent program, so they are floors.');
 });
 
 test('company cards: every card is tagged a guess, towers match the data at the stated scale', async () => {
@@ -260,7 +260,7 @@ test('company cards: every card is tagged a guess, towers match the data at the 
   for (const card of cards) {
     const id = card.match(/data-id="([a-z]+)"/)[1], c = by[id], pl = companyPlan(c);
     assert.ok(card.includes('>Guess from public statements<'), id + ' carries the guess tag');
-    if (!c.ranked) assert.ok(card.includes('>Assumed engineering share<'), id + ' hatched tag');
+    if (c.assumed_engineering_share) assert.ok(card.includes('>Assumed engineering share<'), id + ' hatched tag');
     if (id === 'klarna') assert.ok(card.includes('>Partly walked back<'));
     const unit = +card.match(/data-unit="(\d+)"/)[1];
     assert.equal(unit, pl.unit);
