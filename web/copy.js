@@ -71,7 +71,7 @@ export const COPY = {
     unchecked: reading => 'No agent logs in this scan. Output-only reading ' + reading + ', unchecked.',
     noEeh: 'No EEH yet'
   },
-  // the action box next to the example, and the form it opens
+  // the action box next to the example plus the form it opens
   diy: {
     title: 'Measure yours',
     sub: 'Run this in your terminal. It reads your logs on your machine and nothing leaves it.',

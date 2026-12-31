@@ -41,6 +41,9 @@ h1{font:400 clamp(32px,5.2vw,64px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .h1-ul path{vector-effect:non-scaling-stroke}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* nothing drawn yet, or no scripts */
+.fig:empty,.hero:empty,.foot:empty{display:none}
+
 /* figure panels */
 .fig{background:var(--sheet);border:1.5px solid var(--line);padding:32px;margin:32px 0}
 .fig-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 24px}
@@ -135,7 +138,7 @@ details.dept .body{padding:0 16px 16px}
   .wrap{padding:0 16px}
   .hero{padding:24px 0}
   h1{font-size:32px}
-  .h1-name{font-size:max(16px,calc((100vw - 40px) / 16.8))}
+  .h1-name{color:var(--acc-text);font-size:max(16px,calc((100vw - 40px) / 16.8))}
   .h1-ul path{stroke-width:1.8}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -326,7 +329,7 @@ details[open] > summary .chev{transform:rotate(180deg)}
 .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;margin:16px 0 0}
 .ct-grid .cp{order:2;position:sticky;top:16px}
 .cts{margin:0}
-.ct{display:grid;grid-template-columns:28px 28px 176px minmax(0,1fr) 64px;align-items:center;gap:0 8px;width:100%;min-height:36px;padding:0 8px 0 0;border:0;background:none;font:500 17px/1.2 var(--sans);color:var(--ink);text-align:left;cursor:pointer}
+.ct{display:grid;grid-template-columns:28px 28px 176px minmax(0,1fr) 64px;align-items:center;gap:0 8px;width:100%;min-height:44px;padding:0 8px 0 0;border:0;background:none;font:500 17px/1.2 var(--sans);color:var(--ink);text-align:left;cursor:pointer}
 .ct:hover{background:var(--panel)}
 .ct[aria-pressed="true"]{background:var(--acc-tint);box-shadow:0 0 0 1.5px var(--acc-text)}
 .ct-rank{font:500 16px var(--mono);color:var(--ink3);text-align:right}
@@ -355,7 +358,8 @@ details[open] > summary .chev{transform:rotate(180deg)}
 .links-end .btn{color:var(--paper);text-decoration:none}
 
 @media (max-width:1000px){
-  .ct{min-height:44px}
+  .views-tabs{flex:1 1 100%}
+  .views-note{flex-basis:100%;max-width:none}
   .ct-grid{grid-template-columns:minmax(0,1fr)}
   .ct-grid .cp{order:0;position:static}
   .start{grid-template-columns:minmax(0,1fr)}

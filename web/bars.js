@@ -1,5 +1,5 @@
 // Employee Equivalent Headcount
-// The two drawings both views share: a flat iso bar on a log axis with a low to high whisker, and the "for every 100"
+// The two drawings both views share: a flat iso bar on a log axis with a low to high whisker plus the "for every 100"
 // picture, a floor of 100 people with the AI employees stacked on it.
 // Pure functions that return SVG strings. Bar positions are percentages, so a bar fits any width with no measuring.
 // No inline style attributes: the page runs under a strict Content Security Policy.
@@ -88,11 +88,11 @@ export function per100Svg(v, o = {}) {
   return { svg: `<svg class="p100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" focusable="false">${inner}</svg>`, w, h, people: 100, whole, part };
 }
 
-/** Two significant figures, no trailing noise: 29, 9.4, 0.17. */
+/** Two significant figures, the display rule of scripts/build-agents.mjs: 30, 7.7, 6.0, 0.17. */
 export function sig2(x) {
   if (!(x > 0)) return '0';
-  if (x >= 100) return Math.round(+x.toPrecision(2)).toLocaleString('en-US');
-  return String(+x.toPrecision(2));
+  if (x >= 100) return Math.round(x).toLocaleString('en-US');
+  return x.toPrecision(2);
 }
 
 export default { logAxis, barSvg, axisSvg, per100Svg, sig2, NAVY, PALS };

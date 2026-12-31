@@ -10,6 +10,7 @@ export const PATHS = {
   founderScan: false,
   example: src => '../' + src,
   methodCompanies: '../docs/METHOD.md',
+  methodChart: '../docs/METHOD-companies.md#well-known-companies',
   privacy: '../docs/PRIVACY.md',
   countriesData: '../countries/data/countries-eeh.public.js',
   countriesMethod: '../countries/method.html',

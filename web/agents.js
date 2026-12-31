@@ -7,6 +7,7 @@
 
 import { esc } from './iso.js';
 import { COPY } from './copy.js';
+import { PATHS } from './paths.js';
 import { logAxis, barSvg, axisSvg, per100Svg, sig2 } from './bars.js';
 
 COPY.agents = {
@@ -22,7 +23,7 @@ COPY.agents = {
   colValue: 'Per 100 staff',
   band: (lo, hi) => (lo === hi ? lo : lo + ' to ' + hi),
   sum: (people, agents, eeh) => [people, 'people', agents, 'AI employees', eeh, 'EEH'],
-  picture: v => 'For every 100 staff, ' + v + (v === '1' ? ' AI employee' : ' AI employees'),
+  picture: v => 'For every 100 staff, ' + v + (+v === 1 ? ' AI employee' : ' AI employees'),
   label: (name, v, lo, hi) => name + ', ' + v + ' AI employees per 100 staff, low ' + lo + ', high ' + hi + '.',
   rankLabel: n => 'Rank ' + n + '. ',
   noRank: 'No rank. ',
@@ -37,7 +38,8 @@ COPY.agents = {
   sources: 'Sources',
   logos: 'Logos belong to their owners. No affiliation.',
   dropped: 'Left out',
-  rules: 'Rules for these figures'
+  rules: 'Rules for these figures',
+  method: 'Read the method for these figures'
 };
 const A = COPY.agents;
 
@@ -121,7 +123,7 @@ export function agentsHtml(data) {
     <ul class="cos">${unranked.map(r => row(r, 0, ax)).join('')}</ul>
     ${axis}` : ''}
     <div class="key"><span><span class="key-bar">${barSvg(key, { ...ax, ticks: [] }, { h: 12 })}</span>${esc(A.legendBar)}</span><span><svg width="40" height="14" aria-hidden="true"><g stroke="#141210" stroke-width="2.2" stroke-linecap="round"><path d="M2 7H38M2 2V12M38 2V12"/></g></svg>${esc(A.legendBand)}</span><span>${esc(A.axis)}</span></div>
-    ${(m.rules || []).length ? `<details class="rules"><summary>${esc(A.rules)}</summary><ul>${m.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${(m.dropped || []).length ? `<p><strong>${esc(A.dropped)}.</strong> ${esc(m.dropped.join('. '))}.</p>` : ''}<p>${esc(A.logos)}</p></details>` : `<p class="small">${esc(A.logos)}</p>`}`;
+    ${(m.rules || []).length ? `<details class="rules"><summary>${esc(A.rules)}</summary><ul>${m.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${(m.dropped || []).length ? `<p><strong>${esc(A.dropped)}.</strong> ${esc(m.dropped.join('. '))}.</p>` : ''}<p><a class="more-a" href="${esc(PATHS.methodChart)}">${esc(A.method)}</a></p><p>${esc(A.logos)}</p></details>` : `<p class="small">${esc(A.logos)}</p>`}`;
 }
 
 /** The data file. app.js loads it once and also prints meta.floors in the definition. */
