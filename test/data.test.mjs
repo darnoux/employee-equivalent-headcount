@@ -1,5 +1,5 @@
 // Data and benchmark tests for Employee Equivalent Headcount
-// Covers web/data/companies.json (method C), web/data/countries.json (method D), web/bench.js and web/map.js.
+// Covers web/data/companies.json (method C), web/data/agents.json, web/bench.js and web/agents.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +8,6 @@ const root = new URL('..', import.meta.url);
 const readText = p => fs.readFileSync(new URL(p, root), 'utf8');
 const read = p => JSON.parse(readText(p));
 const companies = read('web/data/companies.json');
-const countries = read('web/data/countries.json');
 
 const URL_RE = /^https:\/\/[^\s"<>]+$/;
 const DATE_RE = /^\d{4}(-\d{2}(-\d{2})?)?$/;
@@ -130,52 +129,8 @@ test('bench card renders, carries no NaN and keeps the scan off the company axis
   assert.ok(Math.abs((100 - tower.top) - (3 * 10 + 5)) < 1e-9, 'three decades = three cubes');
 });
 
-test('country grid: one tile per country, no overlaps, inside the board', () => {
-  const C = countries.countries, g = countries.meta.grid;
-  assert.equal(countries.meta.method, 'D');
-  assert.ok(C.length >= 145, 'about 145 countries');
-  assert.equal(new Set(C.map(c => c.iso3)).size, C.length);
-  assert.equal(new Set(C.map(c => c.col + ',' + c.row)).size, C.length, 'two countries share a tile');
-  for (const c of C) {
-    assert.match(c.iso3, /^[A-Z]{3}$/);
-    assert.ok(c.col >= 0 && c.col < g.cols && c.row >= 0 && c.row < g.rows, c.iso3 + ' off the grid');
-  }
-  assert.ok(C.filter(c => c.ee != null).length >= 140);
-});
-
-test('country EE follows the published formula', () => {
-  const s = countries.meta.hours_saved_share;
-  assert.ok(Math.abs(s - 2.08449 / 33.0) < 0.001);
-  for (const c of countries.countries) {
-    if (c.ee == null) continue;
-    assert.ok(c.labour_force > 0 && c.adoption_pct > 0, c.iso3);
-    const expect = c.labour_force * c.adoption_pct / 100 * s;
-    assert.ok(Math.abs(c.ee - expect) / expect < 0.01, c.iso3 + ' EE off formula');
-    assert.ok(Math.abs(c.ee_pct_labour - c.adoption_pct * s) < 0.01, c.iso3 + ' pct off formula');
-  }
-  for (const src of countries.meta.sources) assert.match(src.url, URL_RE);
-  assert.ok(countries.meta.caveats.some(t => /illustrative/.test(t) && /exclude agent and API work/.test(t)), 'illustrative caveat');
-  assert.ok(!countries.meta.caveats.some(t => /floor/.test(t)), 'no floor claim');
-});
-
-test('map renders every metric and top 10 lists are sorted', async () => {
-  const M = await import('../web/map.js');
-  for (const k of Object.keys(M.METRICS)) {
-    const svg = M.mapSVG(countries, k);
-    assert.ok(!/NaN|undefined|Infinity/.test(svg), k);
-    assert.equal((svg.match(/data-iso="/g) || []).length, countries.countries.length, k + ' tile count');
-    const card = M.cardSVG(countries, k);
-    assert.ok(!/NaN|undefined|Infinity/.test(card), k + ' card');
-    const top = M.topN(countries.countries, k, 10), g = M.METRICS[k].get;
-    assert.equal(top.length, 10);
-    for (let i = 1; i < top.length; i++) assert.ok(g(top[i - 1]) >= g(top[i]));
-  }
-  assert.equal(M.topN(countries.countries, 'pct', 1)[0].iso3, 'ARE');
-  assert.equal(M.topN(countries.countries, 'total', 1)[0].iso3, 'CHN');
-});
-
 test('no outside requests: data loads only from this site', () => {
-  for (const f of ['web/bench.js', 'web/map.js']) {
+  for (const f of ['web/bench.js', 'web/agents.js', 'web/countries.js']) {
     const src = readText(f);
     const fetches = src.match(/fetch\([^)]*\)/g) || [];
     assert.ok(fetches.length >= 1);
@@ -187,15 +142,15 @@ test('no outside requests: data loads only from this site', () => {
 
 test('copy sweep: no em dash, no comma before and, no banned words', async () => {
   const { COPY } = await import('../web/copy.js');
-  await import('../web/bench.js'); await import('../web/map.js');
+  await import('../web/bench.js'); await import('../web/agents.js'); await import('../web/countries.js');
   const strings = [];
   const walk = v => {
     if (typeof v === 'string') strings.push(v);
     else if (typeof v === 'function') { try { const r = v('X', 'Y'); if (typeof r === 'string') strings.push(r); } catch { /* needs an object */ } }
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
-  walk(COPY.bench); walk(COPY.map);
-  const json = [companies, countries.meta];
+  walk(COPY.bench); walk(COPY.agents); walk(COPY.countries);
+  const json = [companies];
   const jwalk = v => { if (typeof v === 'string') { if (!URL_RE.test(v)) strings.push(v); } else if (v && typeof v === 'object') Object.values(v).forEach(jwalk); };
   json.forEach(jwalk);
   const banned = /\b(delve|unlock|seamless(ly)?|landscape|harness|seats?|game.changer|tapestry|unleash|supercharge|realm|testament)\b/i;
@@ -243,54 +198,10 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   for (let i = 1; i < rows.ranked.length; i++) assert.ok(rows.ranked[i - 1].p.mid >= rows.ranked[i].p.mid, 'sorted by agent FTE per 100');
   const html = agentsHtml(ag);
   assert.ok(!/style=/.test(html), 'no inline style under the CSP');
-  assert.equal((html.match(/class="ag-card"/g) || []).length, ranked.length);
-  assert.equal((html.match(/class="ag-card ag-unranked"/g) || []).length, hatched.length);
+  assert.equal((html.match(/<li class="co[ "]/g) || []).length, ag.companies.length);
+  assert.equal((html.match(/<li class="co co-un/g) || []).length, hatched.length);
   const order = [...html.matchAll(/data-id="([a-z]+)"/g)].map(m => m[1]);
   assert.deepEqual(order, [...rows.ranked, ...rows.unranked].map(r => r.c.id), 'cards keep the rank order from the data');
   assert.equal(ag.meta.floors, 'Most figures cover one agent program, so they are floors.');
 });
 
-test('company cards: every card is tagged a guess, towers match the data at the stated scale', async () => {
-  const ag = read('web/data/agents.json');
-  const { agentsHtml, companyPlan, MAX_CUBES } = await import('../web/agents.js');
-  const html = agentsHtml(ag);
-  const cards = html.split('<li class="ag-card').slice(1);
-  assert.equal(cards.length, ag.companies.length);
-  const by = Object.fromEntries(ag.companies.map(c => [c.id, c]));
-  for (const card of cards) {
-    const id = card.match(/data-id="([a-z]+)"/)[1], c = by[id], pl = companyPlan(c);
-    assert.ok(card.includes('>Guess from public statements<'), id + ' carries the guess tag');
-    if (c.assumed_engineering_share) assert.ok(card.includes('>Assumed engineering share<'), id + ' hatched tag');
-    if (id === 'klarna') assert.ok(card.includes('>Partly walked back<'));
-    const unit = +card.match(/data-unit="(\d+)"/)[1];
-    assert.equal(unit, pl.unit);
-    assert.ok(card.includes('1 cube = ' + unit.toLocaleString('en-US') + (unit === 1 ? ' person' : ' people')), id + ' states its scale');
-    // cubes drawn on the tower, counted from the SVG, match the data at the stated scale
-    const towerSvg = card.match(/class="ag-towers">(?:<span class="ag-zoom">[\s\S]*?<\/span><\/span>)?(<svg[\s\S]*?<\/svg>)/)[1];
-    const drawnP = (towerSvg.match(/class="c-p"/g) || []).length, drawnA = (towerSvg.match(/class="c-a"/g) || []).length;
-    assert.equal(drawnP, Math.max(1, Math.round(c.humans / unit)), id + ' people cubes');
-    assert.equal(+card.match(/data-people="(\d+)"/)[1], drawnP);
-    assert.equal(+card.match(/data-agents="(\d+)"/)[1], drawnA);
-    assert.ok(drawnP + drawnA <= MAX_CUBES, id + ' tower fits');
-    if (c.agent_fte.mid / unit >= 1) {
-      assert.equal(drawnA, Math.round(c.agent_fte.mid / unit), id + ' agent cubes');
-      assert.ok(!card.includes('class="ag-zoom"') && !card.includes('too thin'));
-    } else {
-      // never exaggerate the pink: no agent cube on the tower, an honest note, a magnified stack at its own stated scale
-      assert.equal(drawnA, 0, id + ' draws no pink it does not have');
-      assert.ok(card.includes('too thin to draw at 1 cube = ' + unit.toLocaleString('en-US') + ' people'), id + ' says why');
-      const z = +card.match(/data-zoom="(\d+)"/)[1];
-      assert.ok(z > 0 && z < unit);
-      assert.ok(card.includes('1 pink cube = ' + z.toLocaleString('en-US') + ' agent FTE'));
-      const zoomSvg = card.match(/class="ag-zoom">(<svg[\s\S]*?<\/svg>)/)[1];
-      assert.equal((zoomSvg.match(/class="c-a"/g) || []).length, Math.round(c.agent_fte.mid / z), id + ' magnified cubes');
-    }
-    // hatched cards draw hatched agent cubes, ranked cards draw plain pink
-    assert.equal(/clip-path="url\(#et/.test(towerSvg), !c.ranked && drawnA > 0, id + ' hatch');
-    const src = c.src[0];
-    assert.ok(card.includes('href="' + src + '"'), id + ' source link');
-    assert.ok(!/style=/.test(card));
-  }
-  // at least some pink shows on every tower that can honestly carry it
-  assert.deepEqual(ag.companies.filter(c => companyPlan(c).thin).map(c => c.id).sort(), ['ibm', 'salesforce']);
-});

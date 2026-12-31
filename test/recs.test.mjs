@@ -102,9 +102,9 @@ test('the lead tells the truth: no promised gain, coverage first, quality checke
 });
 
 test('merge command follows cliPublic', () => {
-  assert.equal(mergeCommand({ cliPublic: true }), 'npx eeh merge');
+  assert.equal(mergeCommand({ cliPublic: true, cli: BRAND.cli }), BRAND.cli + ' merge');
   assert.equal(mergeCommand({ cliPublic: false }), 'node cli/index.js merge');
-  assert.equal(mergeCommand(), BRAND.cliPublic ? 'npx eeh merge' : 'node cli/index.js merge');
+  assert.equal(mergeCommand(), BRAND.cliPublic ? BRAND.cli + ' merge' : 'node cli/index.js merge');
 });
 
 for (const name of [REAL, 'solo-builder', 'empty']) {

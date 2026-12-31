@@ -160,12 +160,13 @@ test('company cards: local logo files or a plain wordmark, the notice and the un
       const svg = fs.readFileSync(new URL('web/' + c.logo, root), 'utf8');
       assert.match(svg, /^<svg [^>]*viewBox="0 0 24 24"/);
       assert.ok(!/<script|href=|style=/.test(svg), c.id + ' logo is plain');
-      assert.ok(html.includes('src="' + c.logo + '"'), c.id);
-    } else assert.ok(logoHtml(c).includes('class="ag-name ag-word"'), c.id + ' wordmark');
+      // a mark, or no image at all when the file only spells the name
+      assert.equal(html.includes('src="' + c.logo + '"'), logoHtml(c) !== '', c.id);
+    } else assert.equal(logoHtml(c), '', c.id + ' has no image');
+    assert.ok(html.includes('<span>' + c.name), c.id + ' name');
   }
   assert.ok(html.includes('Logos belong to their owners. No affiliation.'));
-  assert.ok(html.includes('No logs were scanned, so by our own rules these are unchecked readings.'));
-  assert.ok(html.includes('Our guesses of Employee Equivalent Headcount at well-known companies'));
+  assert.ok(html.includes('We scanned none of these companies.'));
   assert.ok(!/>x\d/.test(html), 'no x10 label');
   assert.ok(!/https?:\/\/(?!www\.|[a-z0-9.-]+\/)/.test(html.match(/src="[^"]*"/g).join(' ')), 'no remote image');
   assert.ok(!html.match(/src="[^"]*"/g).some(s => /^src="https?:/.test(s)), 'no hotlinked logo');
@@ -192,7 +193,7 @@ function fakeDom() {
   return { doc, Node };
 }
 
-test('the mounted gaps section and the raise list carry no author name', async () => {
+test('the mounted gaps section and the raise list carry no author name outside the command', async () => {
   const { doc, Node } = fakeDom();
   const store = {};
   globalThis.document = doc;
@@ -204,7 +205,7 @@ test('the mounted gaps section and the raise list carry no author name', async (
       const profile = read('schema/examples/' + name + '.json');
       const el = new Node('section'), raiseEl = new Node('section');
       await mount(el, run(profile), profile, { ref, params, recs: read('web/data/recs.json'), raiseEl });
-      const all = el.text() + ' ' + raiseEl.text();
+      const all = (el.text() + ' ' + raiseEl.text()).split(BRAND.cli).join('');
       assert.ok(all.length > 2000, name + ' rendered');
       assert.ok(!/David|Arnoux|heyarnoux|his own/i.test(all), name + ': ' + (all.match(/.{40}(David|Arnoux|heyarnoux|his own).{40}/i) || [''])[0]);
       assert.ok(all.includes('The reference mix is our opinion. No survey backs it.'));
