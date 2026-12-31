@@ -1,5 +1,5 @@
 // Raise your number.
-// Tools and practices GenAI Circle members share (web/data/recs.json), shown two ways:
+// Tools and practices from people who build with agents (web/data/recs.json), shown two ways:
 //   1. under each empty or thin desk, up to 3 that move that desk's own counted output (recsForRole, recBlockHtml)
 //   2. the "Raise your number" list: scan coverage fixes first, then recs ranked by the empty desks they fill (rankRecs, raiseHtml)
 // A recommendation raises the number only when it ships more finished work the scanner counts. Agent hours, sessions and
@@ -12,10 +12,10 @@ export const EFFORTS = ['an hour', 'a day', 'a week'];
 export const MAX_PER_DESK = 3, TOP_N = 5;
 
 COPY.recs = {
-  figure: 'GENAI CIRCLE',
-  figureSub: 'tools and habits members share',
+  figure: 'NEXT STEPS',
+  figureSub: 'tools and habits that worked for others',
   title: 'Raise your number',
-  lead: 'Your number counts the finished work the scanner can see in your logs. Start by making sure it sees all of it. The tools and habits below come from what GenAI Circle members share, ranked by the empty desks they fill in this scan. Each one counts only when it ships more of that work, so we put no figure on it. Check the work before you count on it.',
+  lead: 'Your number counts the finished work the scanner can see in your logs. Start by making sure it sees all of it. The tools and habits below come from people who build with agents, ranked by the empty desks they fill in this scan. Each one counts only when it ships more of that work, so we put no figure on it. Check the work before you count on it.',
   firstKicker: 'Start here',
   firstTitle: 'Scan every machine your agents run on and merge the scans.',
   firstBody: 'Each laptop, server or second account keeps its own logs. The scanner reads only the machine it runs on. Scan each one with -\u2060-\u2060ledger over the same days. Copy the profiles with their ledger files to one machine and merge them.',
@@ -25,8 +25,8 @@ COPY.recs = {
   moves: label => 'Moves ' + label + '.',
   fills: titles => 'Fills ' + titles.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.',
   effort: e => 'Takes ' + e,
-  deskHead: 'From GenAI Circle',
-  none: 'No GenAI Circle tool fits the empty desks in this scan yet.',
+  deskHead: 'What worked for others',
+  none: 'No tool on our list fits the empty desks in this scan yet.',
   source: 'Source',
   now: {
     zero: 'None in this scan.',
@@ -45,7 +45,7 @@ const DEPTS = ['product_eng', 'marketing', 'sales', 'ops_finance', 'people', 'un
 
 /** The merge command for the first coverage fix. Public: the npx form. Private repo: the local form the README uses. */
 export function mergeCommand(brand = BRAND) {
-  return brand.cliPublic ? 'npx eeh merge' : 'node cli/index.js merge';
+  return brand.cliPublic ? brand.cli + ' merge' : 'node cli/index.js merge';
 }
 
 /** Counter key and per month reference for every artifact key that is a desk counter in the reference org. */

@@ -4,8 +4,8 @@
 
 // Where the page lives. index.html carries the same absolute URLs (canonical, og:url, og:image, twitter:image) and
 // test/web.test.mjs checks they start with SITE_URL. Change it here, then run `npm run meta` to rewrite index.html.
-// The GitHub Pages address that .github/workflows/pages.yml deploys to. Point it at your own host when you deploy elsewhere.
-export const SITE_URL = 'https://darnoux.github.io/employee-equivalent-headcount/web/';
+// Point it at your own host when you deploy elsewhere.
+export const SITE_URL = 'https://docs.heyarnoux.com/eeh/';
 
 export const BRAND = {
   name: 'Employee Equivalent Headcount',
@@ -16,16 +16,27 @@ export const BRAND = {
   method: 'https://github.com/darnoux/employee-equivalent-headcount/blob/main/docs/METHOD.md',
   privacy: 'https://github.com/darnoux/employee-equivalent-headcount/blob/main/docs/PRIVACY.md',
   cli: 'npx github:darnoux/employee-equivalent-headcount',
-  // The one switch for going public. false while the repository is private: step 1 opens the manual form, the file
-  // drop step is hidden and the page carries no GitHub links. true brings back the 3 steps (scan, drop the file, result).
-  cliPublic: false,
-  skill: 'https://github.com/darnoux/employee-equivalent-headcount/tree/main/skill',
-  methodLocal: '../docs/METHOD.md',
-  privacyLocal: '../docs/PRIVACY.md'
+  // The one switch for the scanner. true shows the command, the file picker and the GitHub links.
+  // false leaves only the form where rough numbers are typed in.
+  cliPublic: true,
+  skill: 'https://github.com/darnoux/employee-equivalent-headcount/tree/main/skill'
 };
 
 export const COPY = {
   brand: BRAND,
+  // the toggle right under the masthead
+  views: {
+    label: 'Choose a view',
+    companies: 'Companies',
+    countries: 'Countries',
+    note: 'Both views use the same unit. Please do not compare a company with a country.',
+    titles: { companies: 'What’s your Employee Equivalent Headcount?', countries: 'Which country has the highest Employee Equivalent Headcount?' }
+  },
+  // the definition both views print. The hours come from core/params.json.
+  define: {
+    unit: hours => 'One AI employee is the accepted work one full time person does in a year (' + hours + ' paid hours, OECD 2025).',
+    eeh: 'EEH is people plus AI employees.'
+  },
   hero: {
     title: 'What’s your Employee Equivalent Headcount?',
     // the first screen sets the title on two lines: the lead, then the name in pink with a hand drawn underline
@@ -38,13 +49,10 @@ export const COPY = {
       yours: days => 'Your scan, measured on ' + days + ' days of work.',
       shared: days => 'A shared scan, measured on ' + days + ' days of work.',
       manual: days => 'Typed in by hand, ' + days + ' days of work.',
-      example: (days, label) => (label || 'An example') + ', measured on ' + days + ' days of work.'
+      example: (days, label) => (label || 'An example') + ', ' + days + ' days of work.'
     },
     range: (band, conf) => 'Range ' + band + ', ' + conf + '.',
     rangeHint: 'How it is counted',
-    // the call to action follows BRAND.cliPublic: run the scan once it is public, type rough numbers in until then
-    get cta() { return BRAND.cliPublic ? 'Take the scan' : 'Estimate yours'; },
-    get sub() { return BRAND.cliPublic ? 'Runs on your machine. Nothing leaves it.' : 'Type rough numbers in. The scanner opens soon.'; },
     lede: 'The people on your team plus the full time people your agents add up to.'
   },
   // first screen examples: team cubes next to a tower of Employee Equivalent Headcount
@@ -61,46 +69,49 @@ export const COPY = {
     legendAgents: 'agents',
     // method 1.2.0: an example scanned without agent logs shows its output-only reading under the card
     unchecked: reading => 'No agent logs in this scan. Output-only reading ' + reading + ', unchecked.',
-    noEeh: 'No EEH yet',
-    // the ghost card next to a single example on the first screen
-    ghostTag: 'Yours',
-    ghostTitle: 'Your scan goes here',
-    ghostBody: pub => (pub ? 'Run the scan on your machine' : 'Type rough numbers in') + ' and your own org chart lands here, next to this one.',
-    ghostCta: 'Measure yours'
+    noEeh: 'No EEH yet'
   },
+  // the action box next to the example, and the form it opens
   diy: {
-    title: n => 'Measure yours in ' + n + ' steps',
-    sub: 'Nothing leaves your machine.',
-    step1: 'Run the scan in your terminal.',
-    step1Note: 'Needs Node 18 or newer. It writes eeh-profile.json. Counts only.',
-    step1Manual: 'Type rough numbers in.',
-    step1ManualNote: 'A few numbers per department. The scanner opens to everyone soon.',
+    title: 'Measure yours',
+    sub: 'Run this in your terminal. It reads your logs on your machine and nothing leaves it.',
     copy: 'Copy',
     copied: 'Copied',
     copyFail: 'Select the line and copy it by hand.',
-    step2: 'Drop eeh-profile.json here.',
-    upload: 'Choose the file',
-    drop: 'or drag it onto this box',
-    paste: 'Paste it instead',
-    step3: 'Your number and org chart replace the example. Share the card.',
+    upload: 'Open your result file',
+    uploadNote: 'The scan needs Node 18 or newer and writes eeh-profile.json. Open that file here, or drop it on this box.',
+    manual: 'Type rough numbers in',
+    manualOnly: 'A few numbers per department are enough for a first estimate.',
+    manualTitle: 'Type rough numbers in',
+    moreTitle: 'More ways to run it',
+    paste: 'Paste the result file',
     tipHumans: 'Team of five? Add --humans 5',
     tipExclude: 'Leave a client out with --exclude name',
     tipAgent: 'Run it inside Claude Code or Codex',
-    tipManual: 'No terminal? Type rough numbers in',
-    manualTitle: 'Type rough numbers in',
     demo: 'Show the example again',
     perDept: 'Count per department'
   },
+  // closed disclosures at the end of the companies view. Each one loads when it opens.
+  more: {
+    title: 'Go deeper',
+    raise: ['Raise your number', 'What to try next, ranked by the empty desks in this scan.'],
+    gaps: ['Empty desks', 'The roles where the scan saw no agent work.'],
+    bench: ['Revenue per employee', 'A second reading of well-known companies.'],
+    leaderboard: ['Leaderboard', 'Teams that sent in their count.'],
+    how: ['How this number is counted', 'What it means, its limits, the sources and the method.']
+  },
   demo: {
-    label: 'Solo founder, 80 days',
+    label: 'Solo founder',
     note: 'Real scan of one founder’s own Claude Code and git history.',
+    illustrative: 'An illustrative solo builder',
+    illustrativeNote: 'An illustrative profile. Scan your own to replace it.',
     shared: 'Shared result',
     sharedNote: 'Opened from a share link. The link holds counts only.',
     yours: 'Your result',
     manual: 'Typed in by hand'
   },
   nav: {
-    skip: 'Skip to the result',
+    skip: 'Skip to the page',
     diy: 'Measure yours'
   },
   result: {
@@ -141,6 +152,7 @@ export const COPY = {
   org: {
     figure: 'FIGURE 2',
     title: 'YOUR ORG CHART',
+    heading: yours => (yours ? 'Your org chart, people and agents' : 'An example org chart, people and agents'),
     humansPlate: 'Humans',
     people: n => n === 1 ? '1 person' : n.toLocaleString('en-US') + ' people',
     acrossDepts: n => n + ' across departments',
@@ -156,11 +168,11 @@ export const COPY = {
   },
   share: {
     png: 'Share my org chart',
-    pngHint: 'PNG, 1200 x 1500, for LinkedIn',
+    pngHint: 'PNG for LinkedIn, 1200 x 1500',
     wide: 'Wide card',
-    wideHint: 'PNG, 1200 x 630, for X and link previews',
+    wideHint: 'PNG for X, 1200 x 630',
     link: 'Copy share link',
-    linkHint: 'The link holds your counts only. No names, no paths.',
+    linkHint: 'Counts only. No names.',
     copied: 'Link copied',
     copyFail: 'Copy failed. Select the address bar and copy it.',
     fail: 'The image could not be drawn in this browser. Try Chrome or Firefox.',
@@ -184,7 +196,7 @@ export const COPY = {
     badJson: 'This is not valid JSON.',
     edited: 'This file changed since the scanner sealed it. The number still computes, it just carries that note.',
     sealed: 'Checksum matches this file’s content. It catches accidental edits. It cannot show who made the file.',
-    manualLead: 'No scanner yet? Type rough numbers in. Everything typed counts as self reported, shows hatched and stays out of rankings.',
+    manualLead: 'Everything typed counts as self reported, shows hatched and stays out of rankings.',
     days: 'Days in the window',
     country: 'Country for full-time hours',
     countryDefault: 'OECD average (1,736 hours a year)',
@@ -223,6 +235,7 @@ export const COPY = {
     license: 'MIT licence. Fonts under the SIL Open Font License.'
   },
   errors: {
+    part: 'This part could not load.',
     load: 'The page could not load its data files. Serve it over http, opening the file directly will not work.'
   }
 };

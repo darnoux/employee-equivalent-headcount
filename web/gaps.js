@@ -2,7 +2,7 @@
 // mount(el, result, profile, opts?) renders ghost cubes on the department floors, the ranked gap cards
 // and the "My top 3 empty desks" share card. Marks and edited volumes stay in localStorage on this device.
 // Everything is built with textContent or escaped strings. No network calls beyond three local JSON files.
-// GenAI Circle recommendations (recs.js) sit under each empty or thin desk. The ranked list fills #raise when the page has it.
+// Recommendations (recs.js) sit under each empty or thin desk. The ranked list fills #raise when the page has it.
 
 import { findGaps } from '../core/gaps.js';
 import { DEPARTMENT_LABELS, fmt } from '../core/ee.js';
@@ -244,7 +244,7 @@ export async function mount(el, result, profile, opts = {}) {
     }
   }
 
-  /** Up to 3 GenAI Circle recommendations for one desk, or nothing when none fit (recruiting desks today). */
+  /** Up to 3 recommendations for one desk, or nothing when none fit (recruiting desks today). */
   function recDiv(r) {
     if (!recs) return null;
     const html = recBlockHtml(recsForRole(r, recs));

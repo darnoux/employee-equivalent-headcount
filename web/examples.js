@@ -1,7 +1,7 @@
 // Employee Equivalent Headcount
 // The first screen examples: a few team cubes bottom left, the Employee Equivalent Headcount as a tall stepped cube tower
 // on the right with the number above it. The tower stacks the team in cream at the base and the agent part in pink above it.
-// Same cube size on every card, so the towers compare at a glance. Only examples with hero !== false show here.
+// One example shows, next to the box that measures yours: the first one with hero !== false, else the first in the list.
 // Pure functions that return markup, so Node tests can count the cubes without a browser.
 // No inline style attributes: the page runs under a strict Content Security Policy.
 
@@ -129,43 +129,11 @@ export function exampleCard(ex, result, i, o = {}) {
   </a>`;
 }
 
-/** A dashed tower of n ghost cubes, the empty slot on the ghost card. */
-export function ghostTowerSvg(n, u = HERO_CUBE) {
-  const cubes = towerCubes(n, 0), pad = 3;
-  const pos = cubes.map(c => ({ x: (c.i - c.j) * C * u, y: ((c.i + c.j + 1) * 0.5 - (c.z + 1)) * u }));
-  const x0 = Math.min(...pos.map(p => p.x)) - C * u - pad, y0 = Math.min(...pos.map(p => p.y)) - u / 2 - pad;
-  const w = Math.ceil(Math.max(...pos.map(p => p.x)) + C * u + pad - x0), h = Math.ceil(Math.max(...pos.map(p => p.y)) + 1.5 * u + pad - y0);
-  return svgWrap(w, h, pos.map(p => cube(p.x - x0, p.y - y0, u, PAL.beige, { ghost: true, sw: 1.4, ink: COL.ink3 })).join(''));
+/** The example that stands next to the action box: the first with hero !== false, else the first one there is. Returns HTML. */
+export function heroExampleHtml(items, o = {}) {
+  let i = items.findIndex(it => it.ex.hero !== false);
+  if (i < 0) i = 0;
+  return items[i] ? exampleCard(items[i].ex, items[i].result, i, o) : '';
 }
 
-/**
- * The card next to a single example: an empty slot that says where your own scan lands. Links to Measure yours.
- * o.pub follows BRAND.cliPublic (run the scan, or type rough numbers in).
- */
-export function ghostCard(o = {}) {
-  const E = COPY.examples;
-  return `<a class="ex ex-ghost" href="#diy">
-    <span class="ex-head">
-      <span class="ex-tag">${esc(E.ghostTag)}</span>
-      <h3 class="ex-t">${esc(E.ghostTitle)}</h3>
-    </span>
-    <span class="ex-ghost-pic" aria-hidden="true">${ghostTowerSvg(9, o.u || HERO_CUBE)}</span>
-    <span class="ex-ghost-body">${esc(E.ghostBody(!!o.pub))}</span>
-    <span class="ex-unit ex-ghost-cta">${esc(E.ghostCta)} &rarr;</span>
-  </a>`;
-}
-
-/**
- * The examples row. items = [{ ex, result }]. Examples with hero: false stay in the data and off the first screen.
- * With one example left, a ghost card sits next to it, so the row reads as "an example, then yours".
- */
-export function examplesHtml(items, o = {}) {
-  const shown = items.map((it, i) => ({ it, i })).filter(({ it }) => it.ex.hero !== false);
-  if (!shown.length) return '';
-  const cards = shown.map(({ it, i }) => exampleCard(it.ex, it.result, i, o));
-  if (shown.length === 1) cards.push(ghostCard(o));
-  return `<h2 class="sr">${esc(COPY.examples.title)}</h2>
-    <div class="exs exs-${cards.length}${shown.length === 1 ? ' exs-one' : ''}">${cards.join('')}</div>`;
-}
-
-export default { exampleUnit, cubesAt, towerCubes, towerSvg, ghostTowerSvg, teamSvg, swatch, legendHtml, cardPlan, exampleCard, ghostCard, examplesHtml };
+export default { exampleUnit, cubesAt, towerCubes, towerSvg, teamSvg, swatch, legendHtml, cardPlan, exampleCard, heroExampleHtml };
