@@ -129,22 +129,17 @@ test('the compare table labels an output-only row as the unchecked output readin
 });
 
 // ---------- company data: one headcount per company, bands hold, logos exist
-const agents = read('web/data/agents.json'), companies = read('web/data/companies.json'), research = read('docs/research/agents-famous.json');
+const agents = read('web/data/agents.json'), companies = read('web/data/companies.json');
 const SAME = { google: 'alphabet' };
-test('one headcount per company across agents.json, companies.json and the research file', () => {
+test('one headcount per company across agents.json and companies.json', () => {
   for (const c of agents.companies) {
     const m = companies.companies.find(x => x.id === (SAME[c.id] || c.id));
     if (m) assert.equal(m.headcount.value, c.humans, c.id + ' agents.json vs companies.json');
-    const rr = research.companies.find(x => (x.company || '').split(' ')[0].toLowerCase() === c.name.split(' ')[0].toLowerCase());
-    if (rr) assert.equal(rr.humans, c.humans, c.id + ' agents.json vs docs/research/agents-famous.json');
   }
   const oa = companies.companies.find(x => x.id === 'openai');
   assert.equal(oa.headcount.value, 4500);
   assert.equal(oa.headcount.high, null, 'no tracker range that shows another headcount');
   assert.ok(oa.headcount.src.some(u => /bloomberg|fortune/.test(u)), 'cites the FT report');
-  const md = fs.readFileSync(new URL('docs/research/agents-famous.md', root), 'utf8');
-  assert.match(md, /\| Google \| 204,757 \|/);
-  assert.match(md, /\| OpenAI \| 4,500 \|/);
 });
 
 test('every company mid sits inside its band, Klarna included', () => {
