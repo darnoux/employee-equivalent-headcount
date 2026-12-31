@@ -357,3 +357,43 @@ test('--now pins the window: two machines whose logs start on different days sti
   assert.deepEqual(m.window, wa);
   assert.equal(m.agents.sessions, 2);
 });
+
+test('a tool call id that sits in two sessions counts once, in a merge and in one scan', () => {
+  const session = (rawId, ids) => sessionRecord({ kind: 'claude', rawId, sub: false, deptMs: { product_eng: 6e4 }, tokens: 10, toolCalls: ids.length, tools: ids.map(id => [id, [], 0]) });
+  const window = { from: '2026-10-01', to: '2026-12-30', days: 90 };
+  const machine = sessions => ({ profile: { window, humans: 1, sources: {}, generator: {} }, ledger: { sessions, commits: [], prs: [], skills: {}, git: { used: false } } });
+  // tu_1 was copied into a second session, on another machine and on the same one
+  const a = session('s-a', ['tu_1', 'tu_2']), b = session('s-b', ['tu_1', 'tu_3']);
+  assert.equal(mergeLedgers([machine([a]), machine([b])], params).profile.agents.tool_calls, 3);
+  assert.equal(mergeLedgers([machine([b]), machine([a])], params).profile.agents.tool_calls, 3, 'any order');
+  assert.equal(mergeLedgers([machine([a, b])], params).profile.agents.tool_calls, 3);
+  // an older ledger lists only the calls with output. The others still count.
+  assert.equal(mergeLedgers([machine([{ ...a, tool_calls: 9 }]), machine([b])], params).profile.agents.tool_calls, 10);
+  // the scanner itself: the same call in two session files
+  const home = scanTmp('eeh-twice-'), dir = path.join(home, '.claude', 'projects', '-Users-x-repo'), cx = path.join(home, '.codex', 'sessions', '2026', '12', '10');
+  fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(cx, { recursive: true });
+  const row = (id, min) => JSON.stringify({ type: 'assistant', timestamp: `2026-12-10T10:0${min}:00.000Z`, message: { id: 'm_' + id, content: [{ type: 'tool_use', id, name: 'Read', input: {} }] } });
+  const t = new Date('2026-12-10T12:00:00Z');
+  const put = (f, rows) => { fs.writeFileSync(f, rows.join('\n') + '\n'); fs.utimesSync(f, t, t); };
+  put(path.join(dir, 'one.jsonl'), [row('tu_1', 1), row('tu_2', 2)]);
+  put(path.join(dir, 'two.jsonl'), [row('tu_1', 1), row('tu_3', 3)]);
+  const call = (id, min) => JSON.stringify({ timestamp: `2026-12-10T10:0${min}:00.000Z`, type: 'response_item', payload: { type: 'function_call', name: 'shell', call_id: id, arguments: '{}' } });
+  put(path.join(cx, 'rollout-one.jsonl'), [call('call_1', 1), call('call_2', 2)]);
+  put(path.join(cx, 'rollout-two.jsonl'), [call('call_1', 1), call('call_3', 3)]);
+  const run = out => spawnSync(process.execPath, [CLI, '--home', home, '--now', '2026-12-19', '--days', '90', '--no-git', '--quiet', '--ledger', '--out', path.join(OUT, out)], { encoding: 'utf8', env: { ...process.env, HOME: home } });
+  for (const out of ['twice-1.json', 'twice-2.json']) { const r = run(out); assert.equal(r.status, 0, r.stderr); }
+  const one = readJ(path.join(OUT, 'twice-1.json'));
+  assert.equal(one.agents.sessions, 4);
+  assert.equal(one.agents.tool_calls, 6, 'three Claude Code ids and three Codex ids');
+  const r = merge([path.join(OUT, 'twice-1.json'), path.join(OUT, 'twice-2.json')]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(readJ(path.join(OUT, 'merged.json')).agents.tool_calls, 6);
+});
+
+test('a scan without --humans says that the team size is 1', () => {
+  assert.match(A.stdout, /Team size is 1, because --humans was not given/);
+  const r = scan('team.json', ['--humans', '5']);
+  assert.equal(r.status, 0, r.stderr);
+  assert.doesNotMatch(r.stdout, /was not given/);
+  assert.equal(readJ(path.join(OUT, 'team.json')).humans, 5);
+});

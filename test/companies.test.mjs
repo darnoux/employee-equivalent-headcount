@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { INPUT, RULES, SOURCE_RULES, SUBTITLE, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
+import { DEFINITION, INPUT, FLOORS, RULES, SOURCE_RULES, SUBTITLE, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
 
 const root = new URL('..', import.meta.url);
 const readText = p => fs.readFileSync(new URL(p, root), 'utf8');
@@ -50,7 +50,20 @@ test('the source rules read the same in the code and in the method doc, the date
   assert.equal(SOURCE_RULES.length, 4);
   for (const r of SOURCE_RULES) assert.ok(doc.includes('- ' + r + '\n') && agents.meta.rules.includes(r), r);
   assert.ok(README.includes(SUBTITLE));
+  assert.ok(input.companies.length === 13 && SUBTITLE.startsWith('Thirteen'));
   for (const c of input.companies) for (const r of c.readings) if (r.date) assert.ok(SUBTITLE.includes(r.date.slice(0, 4)), c.id + ' ' + r.date);
+});
+
+test('one definition and one caveat, the same words everywhere', () => {
+  for (const f of ['README.md', 'docs/METHOD-companies.md', 'docs/METHOD-countries.md']) {
+    const text = readText(f);
+    assert.ok(text.includes(DEFINITION.join(' ')), f);
+    assert.doesNotMatch(text, /paid hours a year|1,736 paid|full time person/, f);
+  }
+  for (const f of ['README.md', 'docs/METHOD-companies.md']) assert.ok(readText(f).includes(FLOORS), f);
+  const coin = agents.companies.find(c => c.id === 'coinbase');
+  assert.match(coin.how, /^Three readings\. /);
+  assert.match(coin.how, /The mid is the lowest one/);
 });
 
 test('every statement has a source, a date field and a known type', () => {
@@ -68,7 +81,7 @@ test('published figures after the source check of 31 Dec 2026', () => {
   assert.deepEqual(by.mckinsey, { low: 432, mid: 864, high: 864 });
   assert.deepEqual(by.salesforce, { low: 330, mid: 412, high: 4000 });
   assert.equal(by.openai.low, 1260);
-  assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 1995 });
+  assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 2052 });
   assert.deepEqual(rows(agents).ranked.map(r => r.id), ['klarna', 'stripe', 'fin', 'spotify', 'salesforce', 'ibm']);
 });
 

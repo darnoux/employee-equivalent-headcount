@@ -2,7 +2,7 @@
 
 Employee Equivalent Headcount
 
-This is the contract between the core (`core/`, `schema/`) and everything built on it (CLI, web app, benchmarks, map, gap finder, leaderboard). If you need a change here, change the core and its tests first.
+This is the contract between the core (`core/`, `schema/`) and everything built on it (CLI, web app, benchmarks, gap finder, leaderboard). If you need a change here, change the core and its tests first.
 
 ## Files
 

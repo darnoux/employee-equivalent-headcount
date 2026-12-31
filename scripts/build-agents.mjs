@@ -12,7 +12,7 @@ const readJ = p => JSON.parse(readText(p));
 export const INPUT = 'companies/data/statements.json';
 export const LOW_SHARE = 0.5; // assumption: a company's own figure can be twice the accepted work
 export const UNRANKED = 'Unranked, the public statement needs an assumption (A to Z)';
-export const SUBTITLE = 'From public statements about their agent programs, 2025 and 2026.';
+export const SUBTITLE = 'Thirteen companies with a public statement about an agent program, 2025 and 2026.';
 /** Set on 31 Dec 2026, after the first version of these figures was public. */
 export const SOURCE_RULES = [
   'R1. A cumulative count is annualised over its own window (count x 365 / days).',
@@ -20,7 +20,9 @@ export const SOURCE_RULES = [
   'R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it goes in the unranked block with the reason.',
   'R4. Code share rows use the registered engineering range only. No hidden factors.'
 ];
-export const FLOORS = 'Most figures cover one agent program, so they are floors.';
+/** The unit, one line each. The chart prints both, the README and the method docs carry the same words. */
+export const DEFINITION = ['One AI employee is 1,736 hours of accepted work a year, the average hours a worker puts in (OECD 2025).', 'EEH is people plus AI employees.'];
+export const FLOORS = 'Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.';
 const LOW_HOURS = { prs_merged: a => a.commits.hours.mid, tickets_resolved: a => a.tickets_resolved.hours.low };
 const UNIT_TEXT = { prs_merged: ['merged pull requests', 'pull request'], tickets_resolved: ['resolved tickets', 'ticket'] };
 
@@ -41,7 +43,7 @@ export const RULES = {
   }),
   stated_hours: (r, { year }) => ({
     low: r.quantity * LOW_SHARE / year, mid: r.quantity / year, high: r.quantity / year,
-    how: amount(r.quantity) + ' stated hours / ' + num(year) + ' paid hours a year', half: true
+    how: amount(r.quantity) + ' stated hours / ' + num(year) + ' hours a year', half: true
   }),
   output_count: (r, { year, artifacts }) => {
     const perYear = r.window ? 365 / days(r.window) : r.times_a_year;
@@ -64,7 +66,9 @@ export const RULES = {
   }
 };
 
-/** Every reading of a company, then one band. Two readings: the mid is the lower one, the higher one sets the top. */
+const COUNT = { 2: 'Two', 3: 'Three', 4: 'Four' };
+
+/** Every reading of a company, then one band. Several readings: the mid is the lowest one, the highest one sets the top. */
 export function band(c, params) {
   const ctx = { year: params.fte_hours_year.value, artifacts: params.artifacts, staff: c.staff.value }, R = Math.round;
   const all = c.readings.map(r => ({ type: r.type, upper: r.upper, ...RULES[r.type](r, ctx) })).sort((a, b) => a.mid - b.mid);
@@ -72,7 +76,7 @@ export function band(c, params) {
   const fte = { low: R(lead.low), mid: R(lead.mid), high: R(top.high) };
   const how = all.length === 1
     ? [cap(lead.how) + '.']
-    : ['Two readings.', ...all.map(x => cap(x.how) + (x.type === 'stated_fte' ? '.' : ' = ' + num(R(x.mid)) + '.')), 'The mid is the lower one, the band runs to ' + num(fte.high) + '.'];
+    : [(COUNT[all.length] || all.length) + ' readings.', ...all.map(x => cap(x.how) + (x.type === 'stated_fte' ? '.' : ' = ' + num(R(x.mid)) + '.')), 'The mid is the ' + (all.length > 2 ? 'lowest' : 'lower') + ' one, the band runs to ' + num(fte.high) + '.'];
   how.push(lead.half ? 'The low end is half of the stated figure, our assumption.' : lead.lowText, ...all.map(x => x.upper));
   return { fte, how: how.filter(Boolean).join(' ') };
 }
@@ -92,15 +96,15 @@ export function buildAgents(input = readJ(INPUT), params = readJ('core/params.js
       title: 'Agent FTE at well-known companies',
       built: input.updated,
       method_version: params.method_version,
-      formula: 'EEH = humans + agent FTE. Agent FTE converts one public statement about one agent program.',
+      formula: 'EEH = humans + agent FTE. Agent FTE converts public statements about one agent program or one function.',
       rules: [
-        'Rules apply by type of statement. No company has its own factor.',
-        'A stated FTE or stated hours figure is taken as given for the mid and the high. Stated hours divide by ' + year + ' paid hours a year. The low end is half of the stated figure, which is an assumption.',
+        'Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank.',
+        'A stated FTE or stated hours figure is taken as given for the mid and the high. Stated hours divide by ' + year + ' hours a year. The low end is half of the stated figure, which is an assumption.',
         'A count of agent output (merged pull requests, resolved tickets) is priced at the registered EEH hours per unit and divides by ' + year + '. The low end prices a pull request as a commit and a ticket at its registered low.',
-        'A share of code is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band.',
-        'Where a company has two readings, the mid is the lower reading and the higher reading sets the top of the band. The scan blend rule does not apply.',
+        'A share of code, or a stated output uplift, is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band.',
+        'Where a company has two or more readings, the mid is the lowest reading and the highest reading sets the top of the band. The scan blend rule does not apply.',
         ...SOURCE_RULES,
-        'Two statements at two dates each use the staff of their own date. The per 100 figure uses the staff of the statement that sets the mid.',
+        'Code shares said at different dates each use the staff of their own date. The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid.',
         'Ranked rows sort by agent FTE per 100 employees.'
       ],
       floors: FLOORS,
@@ -110,7 +114,7 @@ export function buildAgents(input = readJ(INPUT), params = readJ('core/params.js
     },
     companies: input.companies.map(c => {
       const { fte, how } = band(c, params), reason = unrankedReason(c);
-      const src = [...c.readings.map(r => r.url), c.also, c.staff.url, ...c.readings.map(r => r.staff && r.staff.url), c.flag && c.flag.url].filter(Boolean);
+      const src = [...c.readings.map(r => r.url), ...c.readings.map(r => r.window_url), c.also, c.staff.url, ...c.readings.map(r => r.staff && r.staff.url), c.flag && c.flag.url].filter(Boolean);
       return {
         id: c.id, name: c.name, program: c.program,
         humans: c.staff.value, humans_note: c.staff.note,
@@ -145,7 +149,7 @@ export function rows(agents) {
 }
 
 export const chartJs = agents => '// Generated by scripts/build-agents.mjs from the same rows as web/data/agents.json. Do not edit.\nwindow.COMPANIES = '
-  + JSON.stringify({ built: agents.meta.built, subtitle: SUBTITLE, unranked_label: UNRANKED, floors: FLOORS, ...rows(agents) }, null, 1) + ';\n';
+  + JSON.stringify({ built: agents.meta.built, subtitle: SUBTITLE, unranked_label: UNRANKED, definition: DEFINITION, floors: FLOORS, ...rows(agents) }, null, 1) + ';\n';
 
 export function readmeTables(agents) {
   const { ranked, unranked } = rows(agents);

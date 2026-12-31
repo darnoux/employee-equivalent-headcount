@@ -1,10 +1,10 @@
-# Benchmarks and the country map
+# Company benchmarks
 
 Employee Equivalent Headcount
 
-Two outside-in views sit next to your scan on the page. They use different methods from the scan (methods C and D in `docs/METHOD.md`), so each has its own chart. Your own number stays off these charts and their PNGs.
+The revenue chart is an outside-in view next to your scan on the page. It uses a different method from the scan (method C in `docs/METHOD.md`), so it has its own chart. Your own number stays off this chart and its PNG. The country model is in [METHOD-countries.md](METHOD-countries.md).
 
-Data files: `web/data/companies.json` and `web/data/countries.json`. Renderers: `web/bench.js` and `web/map.js`. Tests: `test/data.test.mjs`. Built and checked on 19 Dec 2026.
+Data file: `web/data/companies.json`. Renderer: `web/bench.js`. Tests: `test/data.test.mjs`. Built and checked on 19 Dec 2026.
 
 ## Method C, the revenue efficiency multiple
 
@@ -93,51 +93,6 @@ The closest neighbour is the Anthropic Institute post of 15 Dec 2026 (https://ww
 - Instagram (13 people, 2012) was dropped. It had no revenue, so method C gives zero.
 - Sector notes. Anthropic and OpenAI (AI labs), Higgsfield, Midjourney and Perplexity (consumer AI), Telegram and WhatsApp (consumer messaging), Alphabet (advertising) and Accenture (services) sit outside B2B SaaS and say so on their cards.
 
-## Method D, the country map (illustrative)
-
-```
-EE        = labour force x share of working-age people using generative AI x s
-EE share  = adoption share x s
-s         = 2.08449 / 33.0 = 0.0632
-```
-
-s is the share of work hours one AI user saves. 2.08449 percent of all US work hours saved comes from the St. Louis Fed Real-Time Population Survey (FRED RPSGENAITSALL, Q3 2026). 33.0 percent is US adoption in the Microsoft AI Diffusion Report 2026 Q2. Calibrating on the US makes the US EE match the Fed's measured time savings. That is about 2.5 hours of a 40 hour week per user. The Fed's own users-only figure was 5.4 percent of hours (Nov 2024 survey).
-
-### Caveats shown on the page
-
-- Chat use only. These figures exclude agent and API work. The shared US hours-saved constant can overstate or understate any country, so the results are illustrative.
-- Adoption is a share of the working-age population, applied to the labour force.
-- One hours-saved constant, calibrated on the US, is used for every country.
-- Time saved is self reported in the Fed survey. Some of it may go to leisure.
-- The Anthropic AI Usage Index (AUI) is Claude.ai only, divided by working-age population share, 1.0 = proportional. It is a separate toggle and stays out of EE.
-- Dashed ghost tiles have no published adoption share or no labour force. 159 tiles, 145 with EE, 121 with AUI.
-
-### The grid
-
-A hand-placed tile grid of 29 columns and 15 rows, one tile per country by approximate position. Tiles are not to scale. Cube height is EE share (linear), total EE (square root scale so small countries stay visible) or AUI (linear). Colour uses five equal steps of the same scale. The top three countries for the active metric get a pen note. A country picker gives the same detail as hover or tap, for keyboard and screen reader users.
-
-### Top results (Q2 2026 adoption)
-
-- Share of the labour force: United Arab Emirates 4.63%, Singapore 4.06%, Ireland 3.15%, France 3.13%, Norway 3.12%.
-- Total EE: China 8.5 million, India 7.2 million, United States 3.6 million, Brazil 1.4 million, Indonesia 1.4 million.
-
-### Sources
-
-- Microsoft AI Diffusion Report 2026 Q2 (per-country table, 147 economies). https://www.microsoft.com/en-us/research/wp-content/uploads/2026/09/Microsoft-AI-Diffusion-Report-2026-Q2.pdf
-- Microsoft AI Diffusion Report 2026 Q1 (kept as a second column). https://www.microsoft.com/en-us/research/wp-content/uploads/2026/05/Microsoft-AI-Diffusion-Report-2026-Q1.pdf
-- Microsoft, The continued state of global AI diffusion in 2026 (21 Sep 2026). https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/
-- Microsoft report hub. https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/reports/global-ai-diffusion-report/
-- World Bank labour force total, SL.TLF.TOTL.IN, latest non-empty year (2025 for nearly all). https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?format=json&mrnev=1
-- St. Louis Fed, FRED RPSGENAITSALL, time saved as a percent of all work hours. https://fred.stlouisfed.org/series/RPSGENAITSALL
-- St. Louis Fed, FRED RPSGENAIUSAGESHAREALL, US adult adoption. https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREALL
-- St. Louis Fed, The Impact of Generative AI on Work Productivity (Feb 2025). https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity
-- St. Louis Fed, The State of Generative AI Adoption in 2025 (Nov 2025). https://www.stlouisfed.org/on-the-economy/2025/nov/state-generative-ai-adoption-2025
-- Anthropic Economic Index dataset, release 2026-06-26, country rows, metric usage_per_capita_index. https://huggingface.co/datasets/Anthropic/EconomicIndex
-- Anthropic, Estimating AI productivity gains from Claude conversations (25 Nov 2025). https://www.anthropic.com/research/estimating-productivity-gains
-- OECD average annual hours actually worked (43 countries, kept as a column, used only for hours totals). OECD warns these figures suit trends within a country better than comparisons of levels between countries. https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0/all?startPeriod=2022
-
-Gaps. No per-country ChatGPT or Similarweb table was used (paywalled). Taiwan and French Guiana have no World Bank labour force. Twelve countries have AEI data but no Microsoft share (LUX, ISL, TTO, PSE, EST, PRI, LVA, CYP, MUS, BHR, MLT, MKD).
-
 ## Sharing
 
-Both panels export through `exportCard()` in `web/share.js` as 1200 x 1500 PNGs with a plain footer rule. The company card rings Anthropic in navy pen. The map card carries the illustrative caveat and the top 10 for the active metric.
+The panel exports through `exportCard()` in `web/share.js` as a 1200 x 1500 PNG with a plain footer rule. The company card rings Anthropic in navy pen.

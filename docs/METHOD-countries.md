@@ -9,7 +9,7 @@ The full page with every table, input and source is `countries/method.html`. Ope
 - The 24 estimated economies add up to about **11.1 million AI employees** (low 6.2M, high 19.4M). Assisted work is 10.5M. Agents working on their own are about 0.64M.
 - Over the 34 named scenarios that sum runs from 7.8M to 18M.
 - The US is first of the 24 in every scenario, with about 4.2M AI employees, 2.4 for every 100 full time workers.
-- Every per 100 figure is per 100 full time workers. A full time worker is a full time equivalent of 1,736 paid hours a year.
+- Every per 100 figure is per 100 full time workers, which means per 100 full time equivalents of 1,736 hours.
 - China gets a range, 2.2M to 16M. So does India, 0.45M to 8.3M. Their order against the US stays open.
 - The basis line is Q2 2026 savings rate, 2025 employment and modelled 2026 agent spend.
 
@@ -17,9 +17,9 @@ The figure counts hours of work. It says nothing about jobs lost.
 
 ## 1. What is counted
 
-One AI employee is 1,736 hours of accepted work in a year. That is the OECD average for a worker in 2025.
+One AI employee is 1,736 hours of accepted work a year, the average hours a worker puts in (OECD 2025). EEH is people plus AI employees. The OECD figure is hours actually worked per worker, part time workers included.
 
-The country figure counts AI employees only. EEH is people plus AI employees.
+The country figure counts AI employees only.
 
 The target is the human hours a piece of accepted work would have taken, minus the human hours still spent on it, divided by 1,736. Work is counted in the country of the establishment whose work it is.
 
@@ -60,13 +60,15 @@ A converts what is spent on agents into hours, by two routes.
 
 The two routes share inputs, so their agreement is internal consistency only. The world pool is their geometric mean less the overlap with assisted work. World pool 253,688 low, 730,599 mid, 2,104,063 high full time equivalents. Every A figure carries the label "Spend conversion scenario. Order of magnitude."
 
-The pool is shared out by spend keys. Outside China the base key is the renormalised geometric mean of capped OpenRouter agentic spend and an allocation key from usage and revenue data. China's domestic stack gets its own term from its domestic inference revenue. The AI labs' internal agent output is added where the labs sit.
+The pool is shared out by spend keys. Outside China the base key is the scaled geometric mean of capped OpenRouter agentic spend and an allocation key from usage and revenue data. China's domestic stack gets its own term from its domestic inference revenue. The AI labs' internal agent output is added where the labs sit.
 
 ```
 outside China   A_c  = world pool x (1 - s_CNw) x key_c + lab_c
 China           A_CN = world pool x ((D x cal / rho) / S + s_CNw) + lab_CN
-base key_c      = sqrt(or_capped_c x s_rec_c), renormalised over the 35
+base key_c      = sqrt(or_capped_c x s_rec_c), scaled so the 35 keys add up to 0.904
 ```
+
+The 35 economies outside China hold 0.904 of the pool that is shared by key. The other 0.096 is the rest of the world. It stays unallocated and enters no country figure.
 
 ### The 12 range economies
 
@@ -75,14 +77,15 @@ For classes C and D the survey transfer cannot be checked. Each of these economi
 ```
 P1_c     = Hfte_c x a_c x tau, with m = 1                 the people reading
 O_c      = sqrt(O_sci_c x O_code_c)                        the output reading (China uses O_sci alone)
-S_c      = N_US x s_rec_c x 0.791 / 0.485                  the index reading
+S_c      = N_US x s_rec_c x 0.791 / 0.485                  the index reading, outside China
+S_CN     = N_US x ( (D / rho) / (190 x 0.485) + s_rec_CN x 0.791 / 0.485 )   the index reading for China
 factor_c = clip( sqrt(O_c / P1_c), 0.5, 2 )
 Pmid_c   = P1_c x factor_c                                 scenario cd_geo
 Plow_c   = min(S_c, O_c, Pmid_c)
 Phigh_c  = max(P at the high adoption value with m = 1, Pmid_c)
 ```
 
-O_sci is the economy's share of AI science papers and O_code its share of developer activity, both scaled to the assisted total of the 24. China's code reading is left out because GitHub misses Gitee. Nigeria and Ethiopia have no national adoption data, so their cards print no figure.
+O_sci is the economy's share of AI science papers and O_code its share of developer activity, both scaled to the assisted total of the 24. China's code reading is left out because GitHub misses Gitee. China's index reading adds a domestic term. D is its domestic inference revenue in billion USD, rho its price level against the West and 190 the Western spend in billion USD. Nigeria and Ethiopia have no national adoption data, so their cards print no figure.
 
 ## 3. Scenarios
 
@@ -103,7 +106,7 @@ The sum of all 36 economies is a conditional scenario only. It is 27.2M under th
 - **Spend is an input.** A is a conversion of spend into hours and is labelled as an order of magnitude.
 - **One US survey rate is carried to 35 other economies.** That is the weakest assumption. The m band prints on every estimate outside the US.
 - **An hour is an hour across occupations and wages.** No wage weighted results yet.
-- **Q2 versus Q4.** The adoption inputs are from Q2 2026, so the savings rate comes from the same quarter. On the Q4 rates the 24 add up to 8.9M and the US has 3.1M.
+- **Q2 versus Q4.** The base uses the Q2 2026 US savings rate and the Q2 2026 Microsoft diffusion rates, next to official adoption surveys from other periods (2025 for Switzerland, March 2026 for Canada, August to September 2026 for Korea). Each input keeps its own date. On the Q4 US rates the 24 add up to 8.9M and the US has 3.1M.
 
 ## 6. What stays open
 
@@ -122,7 +125,7 @@ Pull requests that close any of these are welcome. See `CONTRIBUTING.md`.
 |---|---|
 | `countries/compute.mjs` | The model. Reads `data/inputs.json`, writes every output in `data/` |
 | `countries/data/inputs.json` | Every input with its source id, value, period and verification status |
-| `countries/data/source-register.json` | One row per input with the primary URL and the exact passage |
+| `countries/data/source-register.json` | Sources and verification status for single or grouped inputs, 120 rows. 59 have no exact passage. Some rely on unpublished notes |
 | `countries/data/countries-eeh.json` | The full result, all 36 economies and 34 scenarios |
 | `countries/data/countries-eeh.public.js` | The same result as a script the cards load |
 | `countries/data/sensitivity.md`, `holdout.md`, `transfer-test.md` | Generated test write ups |
@@ -131,7 +134,7 @@ Pull requests that close any of these are welcome. See `CONTRIBUTING.md`.
 | `countries/winner/` | The four share charts and their shoot script |
 | `countries/png/` | The rendered charts |
 
-Some inputs cite research notes that are not published (marked `unpublished:research-note`). Their values are in `inputs.json` with their status, so every number can be checked and challenged.
+Some inputs cite research notes that are not published (marked `unpublished:research-note`). Their values are in `inputs.json` with their status. The notes behind them cannot be checked from this repo.
 
 A model. Savings are self reported. Agent work is converted from spend. Factory robots are not counted.
 

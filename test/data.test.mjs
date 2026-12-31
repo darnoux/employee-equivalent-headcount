@@ -184,7 +184,7 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   assert.deepEqual([by.anthropic.agent_fte.mid, by.salesforce.agent_fte.mid, by.fin.agent_fte.mid], [2385, 412, 100]);
   assert.equal(by.salesforce.agent_fte.high, 4000);
   assert.ok(by.anthropic.agent_fte.high >= 18550);
-  // stated hours divide by paid hours
+  // stated hours divide by the 1,736 hour year
   assert.equal(by.mckinsey.agent_fte.mid, Math.round(1.5e6 / params.fte_hours_year.value));
   assert.equal(by.mckinsey.agent_fte.mid, 864);
   assert.deepEqual([by.klarna.agent_fte.mid, by.stripe.agent_fte.mid, by.spotify.agent_fte.mid, by.ibm.agent_fte.mid], [853, 812, 439, 461]);
@@ -202,6 +202,6 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   assert.equal((html.match(/<li class="co co-un/g) || []).length, hatched.length);
   const order = [...html.matchAll(/data-id="([a-z]+)"/g)].map(m => m[1]);
   assert.deepEqual(order, [...rows.ranked, ...rows.unranked].map(r => r.c.id), 'cards keep the rank order from the data');
-  assert.equal(ag.meta.floors, 'Most figures cover one agent program, so they are floors.');
+  assert.equal(ag.meta.floors, 'Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.');
 });
 
