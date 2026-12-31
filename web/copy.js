@@ -34,7 +34,7 @@ export const COPY = {
   },
   // the definition both views print. The hours come from core/params.json.
   define: {
-    unit: hours => 'One AI employee is the accepted work one full time person does in a year (' + hours + ' paid hours, OECD 2025).',
+    unit: hours => 'One AI employee is ' + hours + ' hours of accepted work a year, the average hours a worker puts in (OECD 2025).',
     eeh: 'EEH is people plus AI employees.'
   },
   hero: {
@@ -53,7 +53,7 @@ export const COPY = {
     },
     range: (band, conf) => 'Range ' + band + ', ' + conf + '.',
     rangeHint: 'How it is counted',
-    lede: 'The people on your team plus the full time people your agents add up to.'
+    lede: 'Your people plus the work your AI agents do, counted in full time people. 5 people whose agents do the work of 3 more have an EEH of 8.'
   },
   // first screen examples: team cubes next to a tower of Employee Equivalent Headcount
   examples: {
@@ -75,6 +75,8 @@ export const COPY = {
   diy: {
     title: 'Measure yours',
     sub: 'Run this in your terminal. It reads your logs on your machine and nothing leaves it.',
+    team: 'People on your team',
+    teamBad: 'Use a whole number, 1 or more.',
     copy: 'Copy',
     copied: 'Copied',
     copyFail: 'Select the line and copy it by hand.',
@@ -85,7 +87,6 @@ export const COPY = {
     manualTitle: 'Type rough numbers in',
     moreTitle: 'More ways to run it',
     paste: 'Paste the result file',
-    tipHumans: 'Team of five? Add --humans 5',
     tipExclude: 'Leave a client out with --exclude name',
     tipAgent: 'Run it inside Claude Code or Codex',
     demo: 'Show the example again',
@@ -115,7 +116,7 @@ export const COPY = {
     diy: 'Measure yours'
   },
   result: {
-    hoursYear: 'hours in a full-time year',
+    hoursYear: 'hours of work in a year, the average for a worker',
     range: 'range',
     confidenceLabel: { high: 'high confidence', medium: 'medium confidence', low: 'low confidence', none: 'no confidence label' },
     confidenceCap: 'Version 1 caps confidence at medium until the estimates are checked against tracked human time and reviewed output.',
@@ -198,7 +199,7 @@ export const COPY = {
     sealed: 'Checksum matches this file’s content. It catches accidental edits. It cannot show who made the file.',
     manualLead: 'Everything typed counts as self reported, shows hatched and stays out of rankings.',
     days: 'Days in the window',
-    country: 'Country for full-time hours',
+    country: 'Country for yearly hours',
     countryDefault: 'OECD average (1,736 hours a year)',
     countryNote: 'OECD warns these hours suit trends within one country better than comparisons between countries. Pick one only to match your own working year.',
     humans: 'Humans',
@@ -219,7 +220,7 @@ export const COPY = {
       'It all runs in your browser and on your machine. This page makes no requests to anyone else.'
     ],
     // method 1.1.0 disclosure, shown under the points. The founder figure without p is checked in test/core.test.mjs.
-    focused: 'Hours on a task are divided by 1,389 focused hours a year, 80 percent of the 1,736 hours a full-time person works. SPI Research (509 firms) puts billable time at 67.6 percent on average and 75 percent at target, on a 2,000 hour year. Against 1,736 worked hours that is 78 and 86 percent, so 80 sits between the two. Without this step the founder example would read 13.',
+    focused: 'Hours on a task are divided by 1,389 focused hours a year, 80 percent of the 1,736 hours an average worker puts in. SPI Research (509 firms) puts billable time at 67.6 percent on average and 75 percent at target, on a 2,000 hour year. Against 1,736 worked hours that is 78 and 86 percent, so 80 sits between the two. Without this step the founder example would read 13.',
     focusedSource: 'SPI Research on billable utilization',
     focusedUrl: 'https://spiresearch.com/the-truth-about-billable-utilization/',
     versionNote: 'Version 1.1.0 was set after the author saw his 1.0.0 result. Both numbers stay on this page.',

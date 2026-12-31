@@ -241,7 +241,7 @@ test('masthead prints the short name once', () => {
 test('cliPublic is on: the command, the copy button, the file picker and rough numbers sit in one box', () => {
   assert.equal(BRAND.cliPublic, true);
   const html = measureHtml(true);
-  assert.ok(html.includes('<code id="cli-cmd">npx github:darnoux/employee-equivalent-headcount</code>') && html.includes('id="cli-copy"'));
+  assert.ok(html.includes('<code id="cli-cmd" data-cmd="scan">npx github:darnoux/employee-equivalent-headcount --humans 1</code>') && html.includes('id="cli-copy"'));
   assert.ok(html.indexOf('cli-cmd') < html.indexOf('open-manual'), 'the command comes first');
   assert.ok(html.includes('id="upload"') && waysHtml(true).includes('id="paste"') && waysHtml(true).includes('id="run-demo"'));
 });

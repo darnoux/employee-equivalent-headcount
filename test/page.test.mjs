@@ -80,9 +80,9 @@ test('without scripts the page links both method docs', () => {
 test('both views print the same definition, EEH is people plus AI employees', () => {
   assert.equal(hours, D.meta.unit_hours, 'one unit for both views');
   const def = plain(definitionHtml(hours)).trim();
-  assert.equal(def, 'One AI employee is the accepted work one full time person does in a year (1,736 paid hours, OECD 2025). EEH is people plus AI employees.');
+  assert.equal(def, 'One AI employee is 1,736 hours of accepted work a year, the average hours a worker puts in (OECD 2025). EEH is people plus AI employees.');
   assert.ok(plain(countriesHtml(D, { mode: 'total', iso: 'USA', hours })).includes(def));
-  assert.ok(plain(definitionHtml(hours, { floor: agents.meta.floors })).includes(agents.meta.floors));
+  assert.ok(plain(definitionHtml(hours, { note: agents.meta.floors })).includes(agents.meta.floors));
   assert.match(COPY.views.note, /same unit.*do not compare/);
 });
 

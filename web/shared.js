@@ -9,5 +9,5 @@ const UNDERLINE = '<svg class="h1-ul" viewBox="0 0 300 24" preserveAspectRatio="
 
 export const titleHtml = (lead, name) => `<h1><span class="h1-lead">${esc(lead)}</span> <span class="h1-name">${esc(name)}${UNDERLINE}</span></h1>`;
 
-/** The definition. hours = params.fte_hours_year.value. o.floor adds the company line. */
-export const definitionHtml = (hours, o = {}) => `<p class="defn"><b>${esc(COPY.define.unit(hours.toLocaleString('en-US')))}</b> ${esc(COPY.define.eeh)}${o.floor ? ' ' + esc(o.floor) : ''}</p>`;
+/** The definition. hours = params.fte_hours_year.value. o.note adds one more sentence, the company view passes meta.floors from its data. */
+export const definitionHtml = (hours, o = {}) => `<p class="defn"><b>${esc(COPY.define.unit(hours.toLocaleString('en-US')))}</b> ${esc(COPY.define.eeh)}${o.note ? ' ' + esc(o.note) : ''}</p>`;

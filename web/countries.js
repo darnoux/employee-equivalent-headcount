@@ -26,7 +26,7 @@ COPY.countries = {
   star: n => '* ' + n + ' range economies. The data is too thin to rank them, so each sits at a scenario value.',
   noData: 'No national adoption data',
   legendBar: 'Base estimate',
-  legendBand: 'Low to high',
+  legendBand: 'Low and high of the base estimate. Named scenarios can fall outside it.',
   pick: 'Country',
   figTotal: 'AI employees',
   figWorker: 'per 100 full time workers',
@@ -113,8 +113,11 @@ export function totalHtml(D) {
     <p class="hero-sub">${esc(C.rates(q0, 'Q4', short(sum), short(q4.per_country.USA.eeh)))}</p>`;
 }
 
+/** The page says "we". The claims in the data file are written in the first person singular. */
+export const voice = s => s.replace(/(^|[.!?] )I\b/g, '$1We').replace(/\bI\b/g, 'we').replace(/\bIn my\b/g, 'In our').replace(/\bmy\b/g, 'our');
+
 /** The line above the chart: a printable claim from the data for each switch position. */
-export const insight = (D, mode) => claim(D, mode === 'total' ? 9 : 22);
+export const insight = (D, mode) => voice(claim(D, mode === 'total' ? 9 : 22));
 
 export function countriesHtml(D, o) {
   const { mode, iso, hours } = o, n = D.countries.length;
@@ -132,7 +135,7 @@ export function countriesHtml(D, o) {
         <div><div id="ct-rank">${rankingHtml(D, mode, iso)}</div>
           <div class="key"><span><svg width="40" height="14" aria-hidden="true"><g stroke="#141210" stroke-width="2.2" stroke-linecap="round"><path d="M2 7H38M2 2V12M38 2V12"/></g></svg>${esc(C.legendBand)}</span><span id="ct-axis-note">${esc(mode === 'total' ? C.axisTotal : C.axisWorker)}</span><span>${esc(C.star(n - estimates(D)))}</span></div></div>
       </div>
-      <p class="small">${esc(claim(D, 25))}</p>
+      <p class="small">${esc(voice(claim(D, 25)))}</p>
     </section>
     <section class="fig"><h2>${esc(C.charts)}</h2><div class="shots">${shot(PATHS.quadrant, C.quadTitle, C.quadAlt)}${shot(PATHS.slope, C.slopeTitle, C.slopeAlt)}</div></section>
     <p class="links links-end"><a class="btn" href="${esc(PATHS.countriesMethod)}">${esc(C.method)}</a><a href="${esc(PATHS.countryCards)}">${esc(C.cards)}</a></p>`;

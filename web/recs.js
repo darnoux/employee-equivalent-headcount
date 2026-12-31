@@ -6,7 +6,8 @@
 // subagent runs are never a target. The copy says so and never names a gain.
 // Pure functions that return markup, so Node tests can render them. No inline style attributes (CSP), every string escaped.
 
-import { COPY, BRAND } from './copy.js';
+import { COPY } from './copy.js';
+import { COMMANDS, teamSize } from './command.js';
 
 export const EFFORTS = ['an hour', 'a day', 'a week'];
 export const MAX_PER_DESK = 3, TOP_N = 5;
@@ -18,8 +19,7 @@ COPY.recs = {
   lead: 'Your number counts the finished work the scanner can see in your logs. Start by making sure it sees all of it. The tools and habits below come from people who build with agents, ranked by the empty desks they fill in this scan. Each one counts only when it ships more of that work, so we put no figure on it. Check the work before you count on it.',
   firstKicker: 'Start here',
   firstTitle: 'Scan every machine your agents run on and merge the scans.',
-  firstBody: 'Each laptop, server or second account keeps its own logs. The scanner reads only the machine it runs on. Scan each one with -\u2060-\u2060ledger over the same days. Copy the profiles with their ledger files to one machine and merge them.',
-  mergeFiles: ' laptop.json server.json',
+  firstBody: 'Each laptop, server or second account keeps its own logs. The scanner reads only the machine it runs on. Scan each one with -\u2060-\u2060ledger and the same -\u2060-\u2060now and -\u2060-\u2060days, so the scans cover one window. Copy the profiles with their ledger files to one machine and merge them.',
   topTitle: 'What to try next',
   coverageTag: 'Scan coverage',
   moves: label => 'Moves ' + label + '.',
@@ -42,11 +42,6 @@ const num = v => (typeof v === 'number' && isFinite(v) && v > 0 ? v : 0);
 const safe = u => /^https:\/\/[^\s"<>]+$/.test(u);
 const round = x => (x >= 10 ? Math.round(x).toLocaleString('en-US') : String(+x.toFixed(1)));
 const DEPTS = ['product_eng', 'marketing', 'sales', 'ops_finance', 'people', 'unclassified'];
-
-/** The merge command for the first coverage fix. Public: the npx form. Private repo: the local form the README uses. */
-export function mergeCommand(brand = BRAND) {
-  return brand.cliPublic ? brand.cli + ' merge' : 'node cli/index.js merge';
-}
 
 /** Counter key and per month reference for every artifact key that is a desk counter in the reference org. */
 function artifactRefs(ref) {
@@ -132,7 +127,7 @@ export function recBlockHtml(list) {
 
 /** The "Raise your number" section body. */
 export function raiseHtml(ranked, data, o = {}) {
-  const cmd = o.cmd || mergeCommand();
+  const cmd = o.cmd || COMMANDS.merge(teamSize());
   // the always-on coverage fix (merge every machine) leads the section, its words from recs.json when present
   const lead = ((data && data.coverage) || []).find(c => c.always) || { title: R.firstTitle, how: R.firstBody };
   const items = (ranked || []).map((r, i) => {
@@ -144,9 +139,9 @@ export function raiseHtml(ranked, data, o = {}) {
   return `<div class="fig-h"><span class="n">${esc(R.figure)}</span><span class="t">${esc(R.figureSub)}</span></div>
 <h2 class="rc-title">${esc(R.title)}</h2>
 <p class="rc-lead">${esc(R.lead)}</p>
-<div class="rc-first"><p class="rc-k">${esc(R.firstKicker)}</p><h3>${esc(lead.title)}</h3><p>${esc(lead.how)}</p><pre class="rc-cmd"><code>${esc(cmd + R.mergeFiles)}</code></pre></div>
+<div class="rc-first"><p class="rc-k">${esc(R.firstKicker)}</p><h3>${esc(lead.title)}</h3><p>${esc(lead.how)}</p><pre class="rc-cmd"><code data-cmd="merge">${esc(cmd)}</code></pre></div>
 <h3 class="rc-sub">${esc(R.topTitle)}</h3>
 ${items.length ? `<ol class="rc-top">${items.join('')}</ol>` : `<p>${esc(R.none)}</p>`}`;
 }
 
-export default { recsForRole, rankRecs, coverageFor, movesDesk, recBlockHtml, raiseHtml, signalOf, mergeCommand, EFFORTS, MAX_PER_DESK, TOP_N };
+export default { recsForRole, rankRecs, coverageFor, movesDesk, recBlockHtml, raiseHtml, signalOf, EFFORTS, MAX_PER_DESK, TOP_N };

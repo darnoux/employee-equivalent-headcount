@@ -16,6 +16,7 @@ import { heroExampleHtml } from './examples.js';
 import { PATHS } from './paths.js';
 import { initViews } from './views.js';
 import { titleHtml, definitionHtml } from './shared.js';
+import { scanCommand, setTeam, teamSize } from './command.js';
 import { load as loadAgents, mount as mountAgents } from './agents.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -309,7 +310,8 @@ export function measureHtml(pub) {
   if (!pub) return `<div class="act" id="measure"><h2>${h(COPY.diy.title)}</h2><p>${h(COPY.diy.manualOnly)}</p><div class="act-row">${manual}</div></div>`;
   return `<div class="act" id="measure"><h2>${h(COPY.diy.title)}</h2>
       <p>${h(COPY.diy.sub)}</p>
-      <div class="cmd"><code id="cli-cmd">${h(BRAND.cli)}</code><button class="copy" id="cli-copy" type="button">${h(COPY.diy.copy)}</button></div>
+      <div class="team"><label for="team">${h(COPY.diy.team)}</label><input type="number" id="team" min="1" step="1" value="${teamSize()}" inputmode="numeric" autocomplete="off" aria-describedby="team-msg"><span id="team-msg" role="status"></span></div>
+      <div class="cmd"><code id="cli-cmd" data-cmd="scan">${h(scanCommand())}</code><button class="copy" id="cli-copy" type="button">${h(COPY.diy.copy)}</button></div>
       <div class="act-row"><label class="file"><input type="file" id="upload" accept="application/json,.json">${h(COPY.diy.upload)}</label>${manual}</div>
       <p class="small">${h(COPY.diy.uploadNote)}</p>
       <div class="msg" id="msg-file" role="status"></div></div>`;
@@ -318,7 +320,7 @@ export function measureHtml(pub) {
 /** Tips, the paste box and the way back to the example, in the disclosure under the form. */
 export function waysHtml(pub) {
   return `<details class="manual" id="ways"><summary>${h(COPY.diy.moreTitle)}</summary><div class="body">
-      ${pub ? `<p class="tips"><code>${h(COPY.diy.tipHumans)}</code><code>${h(COPY.diy.tipExclude)}</code><a href="${h(BRAND.skill)}" rel="noopener">${h(COPY.diy.tipAgent)}</a></p>
+      ${pub ? `<p class="tips"><code>${h(COPY.diy.tipExclude)}</code><a href="${h(BRAND.skill)}" rel="noopener">${h(COPY.diy.tipAgent)}</a></p>
       <label for="paste">${h(COPY.diy.paste)}</label>
       <textarea id="paste" spellcheck="false" placeholder="${h(COPY.input.pastePlaceholder)}"></textarea>
       <div class="row"><button class="btn ghost" id="run-paste" type="button">${h(COPY.input.run)}</button></div>` : ''}
@@ -336,6 +338,10 @@ function bindMeasure() {
   $('#run-demo').addEventListener('click', () => { history.replaceState(null, '', location.pathname); loadDemo().then(() => scrollTo($('#org'))); });
   if (!isPublic()) return;
   $('#cli-copy').addEventListener('click', copyCommand);
+  // a half typed or wrong number keeps the last good command. Leaving the field puts that number back.
+  const team = $('#team'), note = ok => { team.setAttribute('aria-invalid', String(!ok)); $('#team-msg').textContent = ok ? '' : COPY.diy.teamBad; };
+  team.addEventListener('input', () => note(setTeam(team.value)));
+  team.addEventListener('change', () => { if (!setTeam(team.value)) { team.value = teamSize(); note(true); } });
   $('#run-paste').addEventListener('click', () => loadText($('#paste').value, '#msg-file'));
   $('#upload').addEventListener('change', async e => { const file = e.target.files[0]; if (file) loadText(await file.text(), '#msg-file'); });
   const drop = $('#measure');
@@ -351,7 +357,7 @@ function bindMeasure() {
 // copy the scanner command. Falls back to selecting the text when the clipboard is blocked.
 async function copyCommand() {
   const btn = $('#cli-copy'), code = $('#cli-cmd');
-  try { await navigator.clipboard.writeText(BRAND.cli); btn.textContent = COPY.diy.copied; }
+  try { await navigator.clipboard.writeText(scanCommand()); btn.textContent = COPY.diy.copied; }
   catch {
     const range = document.createRange(); range.selectNodeContents(code);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
@@ -522,9 +528,9 @@ const loadCore = () => core || (core = Promise.all([getJSON(PATHS.params), getJS
 
 async function bootCompanies() {
   await loadCore();
-  // the company figures: the chart, plus the one line under the definition that says they are floors
+  // the company figures: the chart, plus the one line the data adds to the definition
   loadAgents().then(data => {
-    $('#defn').innerHTML = definitionHtml(state.params.fte_hours_year.value, { floor: data.meta && data.meta.floors });
+    $('#defn').innerHTML = definitionHtml(state.params.fte_hours_year.value, { note: data.meta && data.meta.floors });
     return mountAgents($('#companies'), { data });
   }).catch(e => { $('#companies').textContent = COPY.errors.part; console.warn(e); });
   $('#defn').innerHTML = definitionHtml(state.params.fte_hours_year.value);

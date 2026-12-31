@@ -93,7 +93,7 @@ test('first screen: question, command, one example. No number outside the exampl
   assert.ok(bare.indexOf(COPY.hero.lede) > bare.indexOf('</h1>'), 'one line under the title');
   assert.ok(bare.includes('npx github:darnoux/employee-equivalent-headcount'));
   assert.equal(COPY.brand.cliPublic, true);
-  assert.ok(!/\d/.test(bare.replace(/<[^>]+>/g, '').replace('Node 18', '')), 'no figure in the bare first screen');
+  assert.ok(!/\d/.test(bare.replace(/<[^>]+>/g, '').replace('Node 18', '').replace(COPY.hero.lede, '').replace('--humans 1', '')), 'no figure in the bare first screen');
   const html = heroHtml(items, true);
   assert.ok(html.indexOf('cli-cmd') < html.indexOf('class="ex"'), 'the command sits before the example');
   assert.equal((html.match(/class="ex"/g) || []).length, 1, 'one example');

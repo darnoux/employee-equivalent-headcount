@@ -19,7 +19,7 @@ Switches:
 - `BRAND.cliPublic` in `copy.js` shows the scan command, the file picker and the GitHub links. Set to false, only the form for rough numbers stays.
 - `LEADERBOARD_MIN` in `app.js` keeps the leaderboard out of the page until it has that many entries.
 
-No figure is typed in the page code. Company figures come from `data/agents.json`, country figures from `../countries/data/countries-eeh.public.js` and the hours in a full time year from `../core/params.json`. `test/page.test.mjs` checks it.
+No figure is typed in the page code. Company figures come from `data/agents.json`, country figures from `../countries/data/countries-eeh.public.js` and the yearly hours of an average worker from `../core/params.json`. `test/page.test.mjs` checks it.
 
 `node scripts/build-docs.mjs <site>/eeh` writes the page as one self-contained folder for a static host. `paths.js` is the only module with paths out of `web/`, so that script swaps it.
 
@@ -35,6 +35,7 @@ The page runs under `default-src 'self'`, plus `data:` and `blob:` for images an
 | `agents.js` | The company chart. Rows with `ranked: true` get a rank, the rest sit in their own block A to Z. |
 | `countries.js` | The countries view: total, ranking with a total or per 100 switch, country picker, the two chart images. |
 | `bars.js` | The bar with its low to high whisker, the log axis and the "for every 100" cube picture. |
+| `command.js` | Every scanner command on the page, built from the "People on your team" field. |
 | `shared.js` | The two line title and the definition both views print. |
 | `paths.js` | Every path from the page to a file outside `web/`. |
 | `examples.js` | The team and tower card next to the command. |

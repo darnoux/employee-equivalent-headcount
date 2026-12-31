@@ -217,6 +217,13 @@ details.dept .body{padding:0 16px 16px}
 .tips a{display:inline-flex;align-items:center;min-height:44px}
 .tips code{font:500 16px var(--mono);background:var(--panel);padding:4px 8px}
 .linkish{border:0;background:none;padding:0;min-height:44px;font:inherit;color:var(--pen);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+/* team size next to the command: it fills in --humans */
+.team{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:20px 0 0}
+.team label{margin:0}
+.team input{width:88px;min-height:44px;font-size:18px;border-color:var(--ink)}
+.team input[aria-invalid="true"]{border-color:#9B2C1C}
+#team-msg{font-size:16px;color:#9B2C1C}
+.team + .cmd{margin-top:12px}
 details.manual > summary,details.perdept > summary,.rules > summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 17px var(--sans);color:var(--pen)}
 details.manual > summary::before,details.perdept > summary::before,.rules > summary::before{content:"+";width:20px;font:500 20px/1 var(--mono)}
 details.manual[open] > summary::before,details.perdept[open] > summary::before,.rules[open] > summary::before{content:"\2212"}
