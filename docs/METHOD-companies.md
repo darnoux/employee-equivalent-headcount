@@ -32,7 +32,7 @@ Since method 1.2.0 output counts only where agent time was scanned for it. Outpu
 
 ## What it does not measure
 
-EEH is a quantity based capacity estimate of what the surviving output would have taken in full time people. Quality needs a look at the work itself. Replaced jobs are outside what it measures.
+EEH is people plus AI employees. The AI part is a quantity based capacity estimate of what the surviving agent output would have taken in full time people. Quality needs a look at the work itself. Replaced jobs are outside what it measures.
 
 ## Well-known companies
 
@@ -49,12 +49,18 @@ The rules apply by type of statement. No company has its own factor.
 | Share of code | middle share x middle engineer count | top of both ranges | bottom of both ranges |
 
 - Hours per unit are the registered values in `core/params.json`.
-- A count that ran up over another window is scaled to one year, count x 365 / days.
-- Where a company has two readings, the mid is the lower reading. The higher reading sets the top of the range.
-- Where no engineer count is published, the engineering share is a registered range (for example 40 to 60 percent of staff). No other factor applies.
-- Staff is a published figure from close to the date of the statement. The note on each card gives its date. A company that is also on the revenue chart uses one staff figure on both.
-- A ranked row needs a statement by the company, or a readable direct report of it, that credits agents and converts without an assumed engineer count. Every other row is unranked and says why.
-- Ranked rows sort by AI employees per 100 staff.
+- Where a company has two readings, the mid is the lower reading. The higher reading sets the top of the range. Two statements at two dates count as two readings and each uses the staff of its own date. The per 100 figure uses the staff of the statement that sets the mid.
+- Where no engineer count is published, the engineering share is a registered range (for example 40 to 60 percent of staff).
+- Ranked rows sort by AI employees per 100 staff. Unranked rows run A to Z.
+
+### Source rules, 31 Dec 2026
+
+These four rules were set on 31 Dec 2026, after the first version of the company figures was public. They apply to every company.
+
+- R1. A cumulative count is annualised over its own window (count x 365 / days).
+- R2. Staff is the figure closest to the date of the statement, from the cited source.
+- R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it goes in the unranked block with the reason.
+- R4. Code share rows use the registered engineering range only. No hidden factors.
 
 Most figures cover one agent program, so they are floors. IBM is an upper reading, because its 94 percent covers common questions and the figure applies it to every conversation.
 
@@ -66,14 +72,17 @@ The input is [companies/data/statements.json](../companies/data/statements.json)
 
 | Company | Before | After | Why |
 |---|---|---|---|
-| Klarna | 597 / 853 / 853 | 427 / 853 / 853 | Low is half of a stated figure, it was 70 percent. Confidence high to medium because of the walk-back |
+| Klarna | 597 / 853 / 853 on 2,907 staff | 427 / 853 / 853 on 2,831 staff | Low is half of a stated figure, it was 70 percent. Staff at 31 Dec 2025 (R2). Confidence high to medium because of the walk-back |
 | Fin | 100 / 100 / 250 | 50 / 100 / 250 | Low is half of a stated figure. Renamed, part of Salesforce since 10 Sep 2026 |
-| Stripe | 162 / 812 / 1,083 on 8,677 staff | same on 9,741 staff | The source page now shows 9,741 for 2025. Per 100 staff goes from 9.4 to 8.3 |
-| Salesforce | 392 / 392 / 4,000 | 330 / 412 / 4,000 | New statement of Jun 2026 (4.3 million handled, 70 percent resolved) scaled to one year. Low uses the registered low hours |
+| Stripe | 162 / 812 / 1,083 on 8,677 staff | same on 10,487 staff | Staff of Q1 2026 (R2). The source page no longer shows 8,677 |
+| Spotify | 88 / 439 / 585 on 7,287 staff | same on 7,258 staff | Staff at 31 Mar 2026 (R2), it was the 2025 average |
+| Salesforce | 392 / 392 / 4,000 | 330 / 412 / 4,000 | New statement of Jun 2026 (4.3 million handled, 70 percent resolved) scaled to one year (R1). Low uses the registered low hours |
 | IBM | 368 / 461 / 708 | same | The 94 percent covers common questions, so this is an upper reading. Confidence medium to low |
-| McKinsey | 540 / 1,080 / 1,080, ranked | 432 / 864 / 864, unranked | Stated hours divide by 1,736. The report is secondhand and credits AI in general. Confidence high to low |
-| OpenAI | 945 / 1,575 / 1,890 | 1,260 / 1,575 / 1,890 | A survival factor of 0.75 on the low end was removed |
-| Microsoft | 7,700 / 19,250 / 23,100 on 223,000 staff | 16,000 / 20,000 / 24,000 on 228,000 staff | An extra halving on the low end was removed. Staff and product R&D count at 30 Jun 2025, closest to the statement of 29 Apr 2025 |
-| Ramp | 266 / 333 / 400 on 1,200 staff | 422 / 527 / 633 on 1,900 staff | Staff of Oct 2026, the month of the statement |
+| McKinsey | 540 / 1,080 / 1,080, ranked | 432 / 864 / 864, unranked | Stated hours divide by 1,736. The report is secondhand and credits AI in general (R3). Confidence high to low |
+| OpenAI | 945 / 1,575 / 1,890 | 1,260 / 1,575 / 1,890 | A survival factor of 0.75 on the low end was removed (R4). No staff count near the statement date was found |
+| Google | 38,392 / 49,910 / 61,427 on 204,757 staff | 36,500 / 47,450 / 58,400 on 194,668 staff | Staff at 31 Mar 2026 (R2). The revenue chart keeps its own later figure |
+| Microsoft | 7,700 / 19,250 / 23,100 on 223,000 staff | 16,000 / 20,000 / 24,000 on 228,000 staff | An extra halving on the low end was removed (R4). Staff and product R&D count at 30 Jun 2025 (R2) |
+| Coinbase | 588 / 1,205 / 1,995 on 4,200 staff | 671 / 815 / 1,995 on 4,795 staff | Two statements are two readings, so the mid is the lower one. Staff at 30 Sep 2025 for that one (R2) |
+| Ramp | 266 / 333 / 400 on 1,200 staff | 422 / 527 / 633 on 1,900 staff | Staff of Oct 2026, the month of the statement (R2) |
 
-Spotify, Anthropic, Google and Coinbase did not move. Google keeps the Alphabet staff of 30 Sep 2026, the figure the revenue chart uses. The per 100 figure is the same on any staff count, because its engineers are a share of staff.
+Anthropic did not move.

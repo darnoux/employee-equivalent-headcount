@@ -18,9 +18,9 @@
       "report": "direct",
       "credits_agents": true,
       "readings": [
-        { "type": "stated_fte", "quantity": 853, "date": "2025-11", "url": "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/" }
+        { "type": "stated_fte", "quantity": 853, "date": "2025-11-18", "url": "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/" }
       ],
-      "staff": { "value": 2907, "note": "Employees at 30 Sep 2025, the end of the quarter the call covers (stockanalysis from SEC filings). 2,831 at end 2025.", "url": "https://stockanalysis.com/stocks/klar/employees/" },
+      "staff": { "value": 2831, "note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025.", "url": "https://stockanalysis.com/stocks/klar/employees/" },
       "confidence": "medium",
       "chart_note": "Partly walked back in 2025",
       "flag": {
@@ -57,7 +57,7 @@
       "readings": [
         { "type": "output_count", "unit": "prs_merged", "quantity": 1300, "times_a_year": 52, "date": "2026-02-19", "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" }
       ],
-      "staff": { "value": 9741, "note": "Revelio Labs third-party estimate for 2025 (no official figure). The same page shows 10,487 for Q1 2026 and 11,741 for June 2026. On the June 2026 staff Stripe falls below Fin.", "url": "https://www.reveliolabs.com/companies/stripe/employees/" },
+      "staff": { "value": 10487, "note": "Revelio Labs third-party estimate for Q1 2026 (no official figure). The same page shows 9,741 for Q4 2025 and 11,741 for June 2026. On the June 2026 staff Stripe falls below Fin.", "url": "https://www.reveliolabs.com/companies/stripe/employees/" },
       "confidence": "medium"
     },
     {
@@ -71,7 +71,7 @@
       "readings": [
         { "type": "output_count", "unit": "prs_merged", "quantity": 1000, "times_a_year": 36.5, "date": "2026-03-18", "url": "https://www.infoq.com/news/2026/03/spotify-honk-rewrite" }
       ],
-      "staff": { "value": 7287, "note": "Spotify FY2025 20-F, average full-time employees", "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm" },
+      "staff": { "value": 7258, "note": "Spotify Q1 2026 shareholder deck, full-time employees at 31 Mar 2026", "url": "https://s29.q4cdn.com/175625835/files/doc_financials/2026/q1/Q1-2026-Shareholder-Deck-FINAL.pdf" },
       "confidence": "medium"
     },
     {
@@ -111,7 +111,7 @@
       "readings": [
         { "type": "output_count", "unit": "tickets_resolved", "quantity": 2100000, "times_a_year": 1, "accepted_share": 0.94, "upper": "This applies the 94 percent for common questions to every conversation, so it is an upper reading.", "date": null, "url": "https://www.ibm.com/case-studies/ibm-askhr" }
       ],
-      "staff": { "value": 264300, "note": "IBM 10-K, 264.3 thousand employees at 31 Dec 2025" },
+      "staff": { "value": 264300, "note": "IBM 10-K for 2025, 264.3 thousand employees at 31 Dec 2025. The statement carries no date.", "url": "https://fortune.com/company-assets/1656/quartr/annual-report-10-k-3bb7f-2026-02-24-09-20-08.pdf" },
       "confidence": "low",
       "chart_note": "Upper reading"
     },
@@ -140,7 +140,7 @@
       "readings": [
         { "type": "code_share", "quantity": 0.7, "engineering_share": [0.4, 0.6], "date": "2025-10-06", "url": "https://analyticsindiamag.com/ai-news-updates/almost-all-new-code-written-at-openai-today-is-from-codex-users/" }
       ],
-      "staff": { "value": 4500, "note": "Press figure of Mar 2026, about 4,500 staff with a plan for about 8,000 by end 2026. OpenAI publishes no count and trackers disagree. Both charts use this figure.", "url": "https://fortune.com/2026/03/21/openai-double-headcount-this-year-sam-altman-anthropic-google/" },
+      "staff": { "value": 4500, "note": "No count near the statement date of Oct 2025 was found. This is a press figure of Mar 2026, about 4,500 staff with a plan for about 8,000 by end 2026. OpenAI publishes no count and trackers disagree.", "url": "https://fortune.com/2026/03/21/openai-double-headcount-this-year-sam-altman-anthropic-google/" },
       "confidence": "low"
     },
     {
@@ -154,7 +154,7 @@
       "readings": [
         { "type": "code_share", "quantity": 0.75, "engineering_share": [0.25, 0.4], "date": "2026-04-22", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" }
       ],
-      "staff": { "value": 204757, "note": "Alphabet 10-Q, all Alphabet employees at 30 Sep 2026, the same figure as the revenue chart. The count at 31 Mar 2026 was 194,668.", "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf" },
+      "staff": { "value": 194668, "note": "Alphabet 10-Q, all Alphabet employees at 31 Mar 2026", "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q1/GOOG-10-Q-Q1-2026.pdf" },
       "confidence": "low"
     },
     {
@@ -179,11 +179,11 @@
       "report": "direct",
       "credits_agents": true,
       "readings": [
-        { "type": "code_share", "quantity": [0.4, 0.95], "engineering_share": [0.35, 0.5], "date": "2026-07", "url": "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai" }
+        { "type": "code_share", "quantity": 0.4, "engineering_share": [0.35, 0.5], "date": "2025-09-04", "url": "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai" },
+        { "type": "code_share", "quantity": 0.95, "engineering_share": [0.35, 0.5], "date": "2026-07-14", "url": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai", "staff": { "value": 4200, "url": "https://sec-api.io/insights/coinbase-coin-q3-2026-earnings-sec-filing-analysis" } }
       ],
-      "staff": { "value": 4200, "note": "About 4,900 at end 2025 minus about 700 cut in May 2026 (The Block, CBS). Not official. A filing analysis gives 4,204 at 30 Sep 2026.", "url": "https://sec-api.io/insights/coinbase-coin-q3-2026-earnings-sec-filing-analysis" },
-      "confidence": "low",
-      "also": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai"
+      "staff": { "value": 4795, "note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The statement of 14 Jul 2026 uses about 4,200, which is about 4,900 at end 2025 minus about 700 cut in May 2026. That one is not official, a filing analysis gives 4,204 at 30 Sep 2026.", "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm" },
+      "confidence": "low"
     },
     {
       "id": "ramp",

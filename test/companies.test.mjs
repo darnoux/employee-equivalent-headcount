@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { INPUT, RULES, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
+import { INPUT, RULES, SOURCE_RULES, SUBTITLE, days, unrankedReason, buildAgents, rows, readmeTables, outputs } from '../scripts/build-agents.mjs';
 
 const root = new URL('..', import.meta.url);
 const readText = p => fs.readFileSync(new URL(p, root), 'utf8');
@@ -45,6 +45,14 @@ test('no rule reads a company: renaming every company moves no figure', () => {
   assert.deepEqual(buildAgents(masked, params).companies.map(c => c.agent_fte), agents.companies.map(c => c.agent_fte));
 });
 
+test('the source rules read the same in the code and in the method doc, the dates fit the subtitle', () => {
+  const doc = readText('docs/METHOD-companies.md');
+  assert.equal(SOURCE_RULES.length, 4);
+  for (const r of SOURCE_RULES) assert.ok(doc.includes('- ' + r + '\n') && agents.meta.rules.includes(r), r);
+  assert.ok(README.includes(SUBTITLE));
+  for (const c of input.companies) for (const r of c.readings) if (r.date) assert.ok(SUBTITLE.includes(r.date.slice(0, 4)), c.id + ' ' + r.date);
+});
+
 test('every statement has a source, a date field and a known type', () => {
   for (const c of input.companies) {
     assert.ok(['company', 'direct', 'secondhand'].includes(c.report) && typeof c.credits_agents === 'boolean', c.id);
@@ -60,6 +68,7 @@ test('published figures after the source check of 31 Dec 2026', () => {
   assert.deepEqual(by.mckinsey, { low: 432, mid: 864, high: 864 });
   assert.deepEqual(by.salesforce, { low: 330, mid: 412, high: 4000 });
   assert.equal(by.openai.low, 1260);
+  assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 1995 });
   assert.deepEqual(rows(agents).ranked.map(r => r.id), ['klarna', 'stripe', 'fin', 'spotify', 'salesforce', 'ibm']);
 });
 

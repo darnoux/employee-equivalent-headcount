@@ -128,14 +128,14 @@ test('the compare table labels an output-only row as the unchecked output readin
   assert.equal(COPY.compare.uncheckedLabel, 'Unchecked output reading');
 });
 
-// ---------- company data: one headcount per company, bands hold, logos exist
+// ---------- company data: dated headcounts, bands hold, logos exist
 const agents = read('web/data/agents.json'), companies = read('web/data/companies.json');
-const SAME = { google: 'alphabet' };
-test('one headcount per company across agents.json and companies.json', () => {
-  for (const c of agents.companies) {
-    const m = companies.companies.find(x => x.id === (SAME[c.id] || c.id));
-    if (m) assert.equal(m.headcount.value, c.humans, c.id + ' agents.json vs companies.json');
-  }
+// The agent chart takes the staff closest to its statement, the revenue chart the staff closest to its revenue figure. Both print the date.
+test('each chart keeps its own dated headcount', () => {
+  for (const c of agents.companies) assert.match(c.humans_note, /\b20\d\d\b|this fall/, c.id + ' staff note gives a date');
+  for (const m of companies.companies) assert.ok(m.headcount.date, m.id);
+  assert.equal(agents.companies.find(c => c.id === 'google').humans, 194668);
+  assert.equal(companies.companies.find(c => c.id === 'alphabet').headcount.value, 204757);
   const oa = companies.companies.find(x => x.id === 'openai');
   assert.equal(oa.headcount.value, 4500);
   assert.equal(oa.headcount.high, null, 'no tracker range that shows another headcount');

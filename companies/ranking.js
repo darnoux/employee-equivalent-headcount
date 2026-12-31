@@ -5,7 +5,7 @@
 const {INK,GREY,BAR,WHISK,X0,X1,f,T,mw,esc,wrap,emblem,hatchDef,mount}=window.K;
 const SANS='"Inter Tight","Inter",system-ui,sans-serif';
 const C=window.COMPANIES,REPO='github.com/darnoux/employee-equivalent-headcount',NOTE='#A63D1E';
-const TITLE=['Which company has the most','AI employees per 100 staff?'],SUB='One public statement per company about one agent program. 2026.';
+const TITLE=['Which company has the most','AI employees per 100 staff?'],SUB=C.subtitle;
 const DEFS=['One AI employee is the accepted work one full time person does in a year (1,736 paid hours, OECD 2025).',C.floors];
 const LO=0.1,HI=1000,BX0=424,BX1=804,COLR=904,COLA=1032,COLS=X1,NAMEX=112;
 const TICKS=[[0.1,'0.1'],[1,'1'],[10,'10'],[100,'100'],[1000,'1,000']];

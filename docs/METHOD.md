@@ -22,7 +22,7 @@ EEH leaves out the coordination layer, the project manager and the meetings a te
 
 Agent EE is an average headcount over the window. A window of 80 days with agent EE of 6 means the agents did about what 6 full-time people would do in those 80 days. Nothing is annualised.
 
-EEH is a quantity-based capacity estimate of the human work the output stands in for. It counts volume that survived. Correctness, usefulness and business value need a look at the work itself. Whether a job was replaced, or would ever have been filled, sits outside what it measures.
+EEH is people plus AI employees. The AI part is a quantity-based capacity estimate of the human work the agent output stands in for. It counts volume that survived. Correctness, usefulness and business value need a look at the work itself. Whether a job was replaced, or would ever have been filled, sits outside what it measures.
 
 One full-time year is 1,736 hours (OECD average hours actually worked per worker, 2025). This is one fixed normalisation. The window share is `1,736 x days / 365`.
 
@@ -148,7 +148,7 @@ EEH estimates capacity. The output would have taken about 16 people working full
 **Does counting lines and pages reward slop?**
 Three guards limit volume inflation. Code counts only lines still alive at HEAD, with generated files and lockfiles removed. Programmatic pages decay hard and cap per template. The output estimate is checked against agent time. When the two disagree by more than 5x the result stays within 2.24x of the lower one and is labelled low confidence.
 
-These guards limit how much raw volume can count. Correctness, usefulness and business value sit outside what they measure. EEH estimates the human time tied to surviving output at the stated baselines, so treat it as a quantity-based capacity estimate and inspect the work before you draw a conclusion about quality.
+These guards limit how much raw volume can count. Correctness, usefulness and business value sit outside what they measure. The AI part of EEH estimates the human time tied to surviving output at the stated baselines, so treat it as a quantity-based capacity estimate and inspect the work before you draw a conclusion about quality.
 
 The solo builder case is the hardest. Nobody else reviews the lines, so "still alive at HEAD" only means the builder kept them. Two things limit the damage. Unreviewed volume shows up as a large gap between output and time. The capped blend then holds EEH within 2.24x of the time estimate. Confidence stays at medium or below in version 1 whatever the inputs.
 

@@ -8,11 +8,13 @@
    "Rules apply by type of statement. No company has its own factor.",
    "A stated FTE or stated hours figure is taken as given for the mid and the high. Stated hours divide by 1,736 paid hours a year. The low end is half of the stated figure, which is an assumption.",
    "A count of agent output (merged pull requests, resolved tickets) is priced at the registered EEH hours per unit and divides by 1,736. The low end prices a pull request as a commit and a ticket at its registered low.",
-   "A count that ran up over a longer or shorter window is scaled to one year, count x 365 / days.",
-   "A share of code is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band. No other factor applies.",
+   "A share of code is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band.",
    "Where a company has two readings, the mid is the lower reading and the higher reading sets the top of the band. The scan blend rule does not apply.",
-   "Staff is a published figure from close to the date of the statement. The note gives its date. A company that is also on the revenue chart uses one staff figure on both.",
-   "A ranked row needs a statement by the company, or a readable direct report of it, that credits agents and converts without an assumed engineer count. Every other row is unranked and says why.",
+   "R1. A cumulative count is annualised over its own window (count x 365 / days).",
+   "R2. Staff is the figure closest to the date of the statement, from the cited source.",
+   "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it goes in the unranked block with the reason.",
+   "R4. Code share rows use the registered engineering range only. No hidden factors.",
+   "Two statements at two dates each use the staff of their own date. The per 100 figure uses the staff of the statement that sets the mid.",
    "Ranked rows sort by agent FTE per 100 employees."
   ],
   "floors": "Most figures cover one agent program, so they are floors.",
@@ -31,8 +33,8 @@
    "id": "klarna",
    "name": "Klarna",
    "program": "Support assistant",
-   "humans": 2907,
-   "humans_note": "Employees at 30 Sep 2025, the end of the quarter the call covers (stockanalysis from SEC filings). 2,831 at end 2025.",
+   "humans": 2831,
+   "humans_note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025.",
    "agent_fte": {
     "low": 427,
     "mid": 853,
@@ -83,8 +85,8 @@
    "id": "stripe",
    "name": "Stripe",
    "program": "Minions coding agents",
-   "humans": 9741,
-   "humans_note": "Revelio Labs third-party estimate for 2025 (no official figure). The same page shows 10,487 for Q1 2026 and 11,741 for June 2026. On the June 2026 staff Stripe falls below Fin.",
+   "humans": 10487,
+   "humans_note": "Revelio Labs third-party estimate for Q1 2026 (no official figure). The same page shows 9,741 for Q4 2025 and 11,741 for June 2026. On the June 2026 staff Stripe falls below Fin.",
    "agent_fte": {
     "low": 162,
     "mid": 812,
@@ -105,8 +107,8 @@
    "id": "spotify",
    "name": "Spotify",
    "program": "Honk coding agent",
-   "humans": 7287,
-   "humans_note": "Spotify FY2025 20-F, average full-time employees",
+   "humans": 7258,
+   "humans_note": "Spotify Q1 2026 shareholder deck, full-time employees at 31 Mar 2026",
    "agent_fte": {
     "low": 88,
     "mid": 439,
@@ -119,7 +121,7 @@
    "assumed_engineering_share": false,
    "src": [
     "https://www.infoq.com/news/2026/03/spotify-honk-rewrite",
-    "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
+    "https://s29.q4cdn.com/175625835/files/doc_financials/2026/q1/Q1-2026-Shareholder-Deck-FINAL.pdf"
    ],
    "logo": "img/logos/spotify.svg"
   },
@@ -171,7 +173,7 @@
    "name": "IBM",
    "program": "AskHR assistant",
    "humans": 264300,
-   "humans_note": "IBM 10-K, 264.3 thousand employees at 31 Dec 2025",
+   "humans_note": "IBM 10-K for 2025, 264.3 thousand employees at 31 Dec 2025. The statement carries no date.",
    "agent_fte": {
     "low": 368,
     "mid": 461,
@@ -185,7 +187,8 @@
    "upper_reading": true,
    "chart_note": "Upper reading",
    "src": [
-    "https://www.ibm.com/case-studies/ibm-askhr"
+    "https://www.ibm.com/case-studies/ibm-askhr",
+    "https://fortune.com/company-assets/1656/quartr/annual-report-10-k-3bb7f-2026-02-24-09-20-08.pdf"
    ]
   },
   {
@@ -215,7 +218,7 @@
    "name": "OpenAI",
    "program": "Codex",
    "humans": 4500,
-   "humans_note": "Press figure of Mar 2026, about 4,500 staff with a plan for about 8,000 by end 2026. OpenAI publishes no count and trackers disagree. Both charts use this figure.",
+   "humans_note": "No count near the statement date of Oct 2025 was found. This is a press figure of Mar 2026, about 4,500 staff with a plan for about 8,000 by end 2026. OpenAI publishes no count and trackers disagree.",
    "agent_fte": {
     "low": 1260,
     "mid": 1575,
@@ -236,22 +239,22 @@
    "id": "google",
    "name": "Google",
    "program": "AI-generated code",
-   "humans": 204757,
-   "humans_note": "Alphabet 10-Q, all Alphabet employees at 30 Sep 2026, the same figure as the revenue chart. The count at 31 Mar 2026 was 194,668.",
+   "humans": 194668,
+   "humans_note": "Alphabet 10-Q, all Alphabet employees at 31 Mar 2026",
    "agent_fte": {
-    "low": 38392,
-    "mid": 49910,
-    "high": 61427
+    "low": 36500,
+    "mid": 47450,
+    "high": 58400
    },
    "statement": "75 percent of all new code at Google is AI-generated and approved by engineers (Apr 2026).",
-   "how": "0.75 x engineers, assumed at 25 to 40 percent of 204,757.",
+   "how": "0.75 x engineers, assumed at 25 to 40 percent of 194,668.",
    "confidence": "low",
    "ranked": false,
    "assumed_engineering_share": true,
    "unranked_reason": "Assumed engineering share",
    "src": [
     "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/",
-    "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf"
+    "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q1/GOOG-10-Q-Q1-2026.pdf"
    ],
    "logo": "img/logos/google.svg"
   },
@@ -281,15 +284,15 @@
    "id": "coinbase",
    "name": "Coinbase",
    "program": "AI-generated code",
-   "humans": 4200,
-   "humans_note": "About 4,900 at end 2025 minus about 700 cut in May 2026 (The Block, CBS). Not official. A filing analysis gives 4,204 at 30 Sep 2026.",
+   "humans": 4795,
+   "humans_note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The statement of 14 Jul 2026 uses about 4,200, which is about 4,900 at end 2025 minus about 700 cut in May 2026. That one is not official, a filing analysis gives 4,204 at 30 Sep 2026.",
    "agent_fte": {
-    "low": 588,
-    "mid": 1205,
+    "low": 671,
+    "mid": 815,
     "high": 1995
    },
    "statement": "About 40 percent of daily code was AI-generated in Sep 2025. 95 to 100 percent is written by or with LLMs in Jul 2026.",
-   "how": "0.4 to 0.95 x engineers, assumed at 35 to 50 percent of 4,200.",
+   "how": "Two readings. 0.4 x engineers, assumed at 35 to 50 percent of 4,795 = 815. 0.95 x engineers, assumed at 35 to 50 percent of 4,200 = 1,696. The mid is the lower one, the band runs to 1,995.",
    "confidence": "low",
    "ranked": false,
    "assumed_engineering_share": true,
@@ -297,6 +300,7 @@
    "src": [
     "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai",
     "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai",
+    "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm",
     "https://sec-api.io/insights/coinbase-coin-q3-2026-earnings-sec-filing-analysis"
    ],
    "logo": "img/logos/coinbase.svg"

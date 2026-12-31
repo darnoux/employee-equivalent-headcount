@@ -19,6 +19,8 @@ The figure counts hours of work. It says nothing about jobs lost.
 
 One AI employee is 1,736 hours of accepted work in a year. That is the OECD average for a worker in 2025.
 
+The country figure counts AI employees only. EEH is people plus AI employees.
+
 The target is the human hours a piece of accepted work would have taken, minus the human hours still spent on it, divided by 1,736. Work is counted in the country of the establishment whose work it is.
 
 The total has three parts.

@@ -1,6 +1,6 @@
 # Employee Equivalent Headcount (EEH)
 
-EEH counts the work AI does in full time people, for a company or for a country.
+EEH counts your people plus the work your AI does, in full time people. For a company or for a country.
 
 <table>
 <tr>
@@ -8,8 +8,8 @@ EEH counts the work AI does in full time people, for a company or for a country.
 <td width="50%"><a href="countries/png/winner/ranking-total-1200x1500.png"><img src="countries/png/winner/ranking-total-1200x1500.png" alt="Countries ranked by AI employees, 24 estimates and 12 ranges"></a></td>
 </tr>
 <tr>
-<td><b>Companies.</b> One public statement each about one agent program.</td>
-<td><b>Countries.</b> A model of a whole economy from surveys and agent spend.</td>
+<td><b>Companies.</b> From public statements about their agent programs, 2025 and 2026.</td>
+<td><b>Countries.</b> The AI employees of a whole economy, modelled from surveys and agent spend.</td>
 </tr>
 </table>
 
@@ -53,10 +53,10 @@ These figures come from public statements. Nobody scanned these companies. Most 
 
 | Rank | Company | Agent program | AI employees | Range | Staff | Per 100 staff |
 |---|---|---|---|---|---|---|
-| 1 | Klarna | Support assistant. Partly walked back in 2025 | 853 | 427 to 853 | 2,907 | 29 |
-| 2 | Stripe | Minions coding agents | 812 | 162 to 1,083 | 9,741 | 8.3 |
+| 1 | Klarna | Support assistant. Partly walked back in 2025 | 853 | 427 to 853 | 2,831 | 30 |
+| 2 | Stripe | Minions coding agents | 812 | 162 to 1,083 | 10,487 | 7.7 |
 | 3 | Fin (formerly Intercom) | Its own support team. Part of Salesforce since Sep 2026 | 100 | 50 to 250 | 1,400 | 7.1 |
-| 4 | Spotify | Honk coding agent | 439 | 88 to 585 | 7,287 | 6.0 |
+| 4 | Spotify | Honk coding agent | 439 | 88 to 585 | 7,258 | 6.0 |
 | 5 | Salesforce | Agentforce support | 412 | 330 to 4,000 | 83,334 | 0.49 |
 | 6 | IBM | AskHR assistant. Upper reading | 461 | 368 to 708 | 264,300 | 0.17 |
 
@@ -71,8 +71,8 @@ Seven more companies have no rank, because the public statement needs an assumpt
 | Company | Why it has no rank | AI employees | Range | Staff | Per 100 staff |
 |---|---|---|---|---|---|
 | Anthropic | Assumed engineering share | 2,385 | 1,908 to 22,260 | 5,300 | 45 |
-| Coinbase | Assumed engineering share | 1,205 | 588 to 1,995 | 4,200 | 29 |
-| Google | Assumed engineering share | 49,910 | 38,392 to 61,427 | 204,757 | 24 |
+| Coinbase | Assumed engineering share | 815 | 671 to 1,995 | 4,795 | 17 |
+| Google | Assumed engineering share | 47,450 | 36,500 to 58,400 | 194,668 | 24 |
 | McKinsey | Secondhand report, credits AI in general | 864 | 432 to 864 | 40,000 | 2.2 |
 | Microsoft | Counts all product R&D staff as engineers | 20,000 | 16,000 to 24,000 | 228,000 | 8.8 |
 | OpenAI | Assumed engineering share | 1,575 | 1,260 to 1,890 | 4,500 | 35 |
