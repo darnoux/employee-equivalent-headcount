@@ -22,7 +22,7 @@ EEH leaves out the coordination layer, the project manager and the meetings a te
 
 Agent EE is an average headcount over the window. A window of 80 days with agent EE of 6 means the agents did about what 6 full-time people would do in those 80 days. Nothing is annualised.
 
-EEH is a quantity-based capacity estimate of the human work the output stands in for. It counts volume that survived. Correctness, usefulness and business value need a look at the work itself. Whether a job was replaced, or would ever have been filled, sits outside what it measures.
+EEH is people plus AI employees. The AI part is a quantity-based capacity estimate of the human work the agent output stands in for. It counts volume that survived. Correctness, usefulness and business value need a look at the work itself. Whether a job was replaced, or would ever have been filled, sits outside what it measures.
 
 One full-time year is 1,736 hours (OECD average hours actually worked per worker, 2025). This is one fixed normalisation. The window share is `1,736 x days / 365`.
 
@@ -122,12 +122,12 @@ Main sources.
 - GitClear commits per developer, 878,592 developer-years. https://www.gitclear.com/research_studies
 - Orbit Media blogger survey on writing time. https://www.marketingprofs.com/charts/2022/48014/the-state-of-blogging-in-2022-post-length-and-writing-trends
 - Bridge Group SDR report 2025. https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group
-- HDI tickets per support agent. https://www.thinkhdi.com/library/supportworld/2019/metric-of-month-ticket-handle-time
+- Tickets per support agent per day (13, 20 and 25) are an EEH assumption. HDI gives handle times and monthly examples as context, it does not state this range. https://www.thinkhdi.com/library/supportworld/2019/metric-of-month-ticket-handle-time
 - Anthropic, Estimating AI productivity gains, 25 Nov 2025. https://www.anthropic.com/research/estimating-productivity-gains
 - Noy and Zhang, Science 2023, writing RCT. https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1_0.pdf
 - Peng et al. 2023, Copilot RCT. https://arxiv.org/abs/2302.06590
 
-`docs/SENSITIVITY.md` varies every constant by 50 percent each way on four example profiles. With method 1.2.0 no single constant moves any headline by more than 2x. FTE hours, speedup and survival move it the most.
+`docs/SENSITIVITY.md` varies selected constants by 50 percent each way on the bundled example profiles. It covers the hours year, speedup, survival, the disagreement ratio, the programmatic page rules and the hours of the artifact types those profiles contain. Productive share has its own table. With method 1.2.0 none of them moves any headline by more than 2x. FTE hours, speedup and survival move it the most.
 
 ## Assumptions
 
@@ -148,7 +148,7 @@ EEH estimates capacity. The output would have taken about 16 people working full
 **Does counting lines and pages reward slop?**
 Three guards limit volume inflation. Code counts only lines still alive at HEAD, with generated files and lockfiles removed. Programmatic pages decay hard and cap per template. The output estimate is checked against agent time. When the two disagree by more than 5x the result stays within 2.24x of the lower one and is labelled low confidence.
 
-These guards limit how much raw volume can count. Correctness, usefulness and business value sit outside what they measure. EEH estimates the human time tied to surviving output at the stated baselines, so treat it as a quantity-based capacity estimate and inspect the work before you draw a conclusion about quality.
+These guards limit how much raw volume can count. Correctness, usefulness and business value sit outside what they measure. The AI part of EEH estimates the human time tied to surviving output at the stated baselines, so treat it as a quantity-based capacity estimate and inspect the work before you draw a conclusion about quality.
 
 The solo builder case is the hardest. Nobody else reviews the lines, so "still alive at HEAD" only means the builder kept them. Two things limit the damage. Unreviewed volume shows up as a large gap between output and time. The capped blend then holds EEH within 2.24x of the time estimate. Confidence stays at medium or below in version 1 whatever the inputs.
 
@@ -159,11 +159,15 @@ Each one fails in a known way. Output counts break on bulk generation. Time coun
 
 Company and country figures in the app are outside-in estimates. They sit on their own charts, apart from any scan.
 
-- Agent-based company figures (the primary company chart). Each row converts one public statement about one agent program into agent FTE: a stated FTE or hours figure taken as given, or a count of agent output (merged pull requests, resolved conversations) times the EEH hours per unit. EEH = humans + agent FTE. The pre-registered blend rule is for scans only. Where a company has two readings, the mid is the lower reading and the higher reading sets the top of the band (Anthropic 2,385, Salesforce 392, Fin 100). p follows the same basis rule, so it touches only McKinsey, whose figure is stated hours on the task (1.5 million / 1,389 = about 1,080). Rows built on a share of code times an assumed engineering headcount (Anthropic, OpenAI, Google, Microsoft, Coinbase, Ramp) show hatched and stay unranked. Company figures are floors from public statements about one program each. A scan reads every agent log. Data and sources sit in `web/data/agents.json` and `docs/research/agents-famous.md`.
+- Agent-based company figures (the primary company chart). Each row converts public statements about one agent program or one function into agent FTE. EEH = humans + agent FTE. The pre-registered blend rule is for scans only. Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank. They are listed in [METHOD-companies.md](METHOD-companies.md#well-known-companies). Statements, dates and sources sit in `companies/data/statements.json`. `scripts/build-agents.mjs` turns them into `web/data/agents.json`. Research notes sit in `docs/research/agents-famous.md`.
 - Method C, companies, secondary chart. Revenue efficiency multiple = company revenue per employee / the private B2B SaaS median revenue per employee (141,125 USD). It is a revenue ratio and says nothing direct about agents. Companies outside B2B SaaS carry a sector caveat on their card.
-- Method D, countries. Employed people x share using AI at work x share of hours saved.
+- Method D, countries. Employed people x share using AI at work x share of hours saved, plus agent work converted from spend. See [METHOD-countries.md](METHOD-countries.md).
 
 ## Changelog
+
+- Company figures 1.3.0 (31 Dec 2026, scans stay on 1.2.0 and do not change). Merged agent pull requests use 4.163, 6.85 and 20.865 hours in the company figures only. Six companies added, five of them with a rank. IBM loses its rank. Tickets per agent per day are now labelled as an assumption, the values are the same. Every change is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures).
+
+- Company benchmark rules (31 Dec 2026, method stays 1.2.0, scans do not change). The company figures now come from a script with one rule per type of statement. The full list of moved figures is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures). Stated hours divide by 1,736, they used to divide by 1,389.
 
 - 1.2.0 (20 Dec 2026). Output enters EEH only in a department with scanned agent time. A department with output and no agent time used to run on the output estimate alone, uncapped and at medium confidence. A department with one logged minute was capped at 2.24 x the time estimate. Hiding logs therefore raised the number. Such a department now adds 0 to EEH at low confidence. Its output estimate is reported as an output-only reading, unchecked, outside the headline and the rankings (`blend.on_missing_time` = `output_reported_unchecked`). No other constant changed. Version 1.2.0 was set after the author saw his own EEH of 16 and a 190 from a scan of public repos with no agent logs. His number did not move. It still reads EEH 16, range 3.2 to 45, with time only 8.7 and ceiling 69. `eeh merge` added to combine scans from several machines.
 

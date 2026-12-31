@@ -246,9 +246,9 @@
       "retrieved": "2026-12-19",
       "period": "2019",
       "geography": "global",
-      "sample": "HDI practitioner benchmark",
-      "confidence": "med",
-      "note": ""
+      "sample": "EEH assumption, no published daily range found",
+      "confidence": "illustrative",
+      "note": "The linked HDI article does not state this range. It gives an average handle time of 8.6 minutes, about 400 tickets a month at 10 minutes each and about 270 at 15 minutes. The daily range is ours. Wording corrected on 31 Dec 2026, the values did not change."
     },
     {
       "id": "people.resume_screen_seconds",

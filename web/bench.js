@@ -1,6 +1,6 @@
 // Employee Equivalent Headcount
-// Company benchmarks. First the primary chart, agent FTE from public statements (agents.js, web/data/agents.json).
-// Then the second view, method C, the revenue efficiency multiple. Revenue per employee / the private B2B SaaS median.
+// Method C, the revenue efficiency multiple: revenue per employee / the private B2B SaaS median.
+// The page shows it in a closed disclosure. The company chart itself lives in agents.js.
 // Pure SVG strings plus a small DOM mount. No requests outside this site, no inline style attributes.
 //
 // mount(el, result, profile) -> { update(result, profile) }
@@ -8,15 +8,14 @@
 
 import { COPY, BRAND } from './copy.js';
 import { COL, FONTS, f, esc, T, SER, MONO, HAND, ring, arrow, cube, wline } from './iso.js';
-import { agentsHtml } from './agents.js';
 
 COPY.bench = {
-  kicker: 'SECOND VIEW · METHOD C · REVENUE EFFICIENCY MULTIPLE',
+  kicker: 'METHOD C · REVENUE EFFICIENCY MULTIPLE',
   title: 'Revenue per employee against the SaaS median',
   lede: m => 'The revenue efficiency multiple is a company’s revenue per employee divided by ' + usd(m.benchmark.value) + ', the median revenue per employee of private B2B SaaS companies (SaaS Capital 2026). The dashed tower draws the same ratio in people, for scale.',
   pricing: 'Revenue per employee also reflects sector, pricing power, capital and compute spend. A high multiple says the revenue is large for the team. Agents are one possible reason among several. Companies outside B2B SaaS carry a sector note.',
   team: 'team',
-  implied: 'SaaS median',
+  implied: 'median',
   scale: 'Log scale. One cube = ten times more people.',
   legendTeam: 'Real team',
   legendImplied: 'Revenue / SaaS median revenue per employee, drawn in people',
@@ -183,9 +182,9 @@ function wrap(text, x, y, width, size, fill) {
 const CSS = `
 .bn{--ink:${COL.ink};--ink2:${COL.ink2};--ink3:${COL.ink3};--line:${COL.line};--pen:${COL.pen};--paper:${COL.paper};--sheet:${COL.sheet};font-size:16px;color:var(--ink)}
 .bn h2{font-family:"${FONTS.serif}",Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.15;margin:8px 0 16px}
-.bn .bn-kick{font-family:"${FONTS.mono}",ui-monospace,monospace;font-size:14px;letter-spacing:.12em;color:var(--pen);margin:0}
+.bn .bn-kick{font-family:"${FONTS.mono}",ui-monospace,monospace;font-size:16px;letter-spacing:.12em;color:var(--pen);margin:0}
 .bn p{line-height:1.55;max-width:72ch}
-.bn .bn-warn{border-left:3px solid var(--pen);padding:8px 16px;background:var(--sheet)}
+.bn .bn-warn{padding:16px;background:${COL.panel || '#F2EEE7'}}
 .bn .bn-legend{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;color:var(--ink2);margin:16px 0}
 .bn .bn-legend svg{vertical-align:middle}
 .bn ol.bn-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:16px}
@@ -194,7 +193,7 @@ const CSS = `
 .bn .bn-top svg{flex:0 0 120px;width:120px;height:auto}
 .bn .bn-mult{font-family:"${FONTS.serif}",Georgia,serif;font-size:36px;line-height:1}
 .bn h3{font-size:20px;margin:4px 0 0}
-.bn .bn-tag{font-family:"${FONTS.mono}",ui-monospace,monospace;font-size:14px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
+.bn .bn-tag{font-family:"${FONTS.mono}",ui-monospace,monospace;font-size:16px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
 .bn .bn-tag.low{color:#8A3A1E}
 .bn dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
 .bn dt{color:var(--ink3)}
@@ -235,33 +234,23 @@ function svgEl(viewBox, inner, label, cls, size) {
 const safeUrl = u => /^https:\/\/[^\s"<>]+$/.test(u) ? u : null;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'link'; } };
 
-let dataP = null, agentsP = null;
+let dataP = null;
 const getJ = f => fetch(new URL('./data/' + f, import.meta.url)).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
 export function loadData() {
   if (!dataP) dataP = getJ('companies.json');
   return dataP;
 }
-export function loadAgents() {
-  if (!agentsP) agentsP = getJ('agents.json');
-  return agentsP;
-}
 
 export async function mount(el, result, profile, opts = {}) {
   adoptCSS('__eehBenchCss', CSS);
-  let data, agents = null;
+  let data;
   try { data = opts.data || await loadData(); }
   catch { el.replaceChildren(h('p', {}, B.loadFail)); return { update() {} }; }
-  try { agents = opts.agents || await loadAgents(); } catch { agents = null; }
 
   function render() {
     const m = data.meta, R = rows(data);
     el.replaceChildren();
     el.classList.add('bn');
-    if (agents) {
-      const box = h('div', { class: 'bn-agents' });
-      box.innerHTML = agentsHtml(agents);
-      el.append(box);
-    }
     el.append(
       h('p', { class: 'bn-kick bn-second' }, B.kicker),
       h('h2', { class: 'bn-h2-second' }, B.title),

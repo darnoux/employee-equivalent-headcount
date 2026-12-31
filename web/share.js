@@ -102,7 +102,7 @@ export function cardSVG(svgInner, opts, assets) {
       s += `<path d="M54 ${y + 80} C ${54 + sw * .3} ${y + 75}, ${54 + sw * .65} ${y + 85}, ${54 + sw + 6} ${y + 77}" fill="none" stroke="${COL.pen}" stroke-width="4.5" stroke-linecap="round"/>`;
       y += 80;
     }
-    const fy = y + 40, fh = H - 22 - 80 - 34 - fy, fx = 48, fw = W - 96;
+    const fy = y + 40, fh = H - (opts.note ? 22 + 80 + 34 : 48) - fy, fx = 48, fw = W - 96;
     s += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${COL.sheet}" stroke="${COL.line}" stroke-width="1.5"/>`;
     s += MONO(fx + 32, fy + 46, 'FIGURE 1', { size: 21, fill: COL.accText, ls: 3 }) + MONO(fx + 170, fy + 46, (opts.figure || COPY.org.title).toUpperCase(), { size: 21, fill: COL.ink3, ls: 2 });
     s += MONO(fx + fw - 28, fy + 46, BRAND.mark, { size: 17, fill: COL.ink3, ls: 1, anchor: 'end' });
@@ -110,10 +110,11 @@ export function cardSVG(svgInner, opts, assets) {
     s += `<svg x="${f(bx)}" y="${f(by)}" width="${f(bw)}" height="${f(bh)}" viewBox="0 0 ${iw} ${ih}" preserveAspectRatio="xMidYMid meet" overflow="hidden">${svgInner}</svg>`;
   } else {
     s += kickerLine(48, 62, 24);
+    const dy = opts.note ? 0 : 44; // without a footer the column moves down to sit in the middle of the card
     if (opts.big != null) {
-      s += SER(44, 236, String(opts.big), { size: opts.bigSize || 168, ls: -3 });
-      s += opts.bigLabel ? T(52, 290, opts.bigLabel, { size: 26, w: 600 }) : MONO(52, 290, BRAND.mark, { size: 16, fill: COL.accText, ls: 1.5 });
-      let y = 350;
+      s += SER(44, 236 + dy, String(opts.big), { size: opts.bigSize || 168, ls: -3 });
+      s += opts.bigLabel ? T(52, 298 + dy, opts.bigLabel, { size: 26, w: 600 }) : MONO(52, 298 + dy, BRAND.mark, { size: 16, fill: COL.accText, ls: 1.5 });
+      let y = 366 + dy;
       // headline up to 3 lines at 30 px so it never loses its last words. The sub line gets what is left above the footer.
       let hlN = 0;
       if (opts.headline) {
@@ -126,14 +127,14 @@ export function cardSVG(svgInner, opts, assets) {
       lines.forEach((l, i) => { s += T(52, y + i * 32, l, { size: 24, fill: COL.ink2 }); });
     } else {
       const hl = wrap(opts.headline || '', '400 48px "Young Serif"', 480, 3);
-      hl.forEach((l, i) => { s += SER(48, 150 + i * 58, l, { size: 48 }); });
+      hl.forEach((l, i) => { s += SER(48, 150 + dy + i * 58, l, { size: 48 }); });
     }
-    const fx = 560, fy = 34, fw = 600, fh = 630 - 22 - 80 - 30 - fy;
+    const fx = 560, fy = 34, fw = 600, fh = 630 - (opts.note ? 22 + 80 + 30 : 34) - fy;
     s += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${COL.sheet}" stroke="${COL.line}" stroke-width="1.5"/>`;
     s += `<svg x="${fx + 10}" y="${fy + 10}" width="${fw - 20}" height="${fh - 20}" viewBox="0 0 ${iw} ${ih}" preserveAspectRatio="xMidYMid meet" overflow="hidden">${svgInner}</svg>`;
   }
-  s += footer(W, H, opts.note || '');
-  return { W, H, svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><style>${assets.css}</style></defs>${s}</svg>` };
+  if (full || opts.note) s += footer(W, H, opts.note || ''); // the tall and wide cards use the full height without a note
+  return { W, H, svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><style>${assets.css}text{font-variant-numeric:lining-nums}</style></defs>${s}</svg>` };
 }
 
 /** Render to a PNG blob in the browser. */

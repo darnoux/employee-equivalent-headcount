@@ -85,43 +85,23 @@ test('hero tower splits people and agents: 1 -> 16 is 1 cream + 15 pink, with a 
   }
 });
 
-test('first screen: question, scan button, examples. No scan specific number outside the examples', { skip: !HAS_REAL && 'needs schema/examples/david-real.json' }, () => {
-  const bare = heroHtml([], false);
+test('first screen: question, command, one example. No number outside the example and the command note', () => {
+  const bare = heroHtml([], true);
   const h1 = bare.match(/<h1>([\s\S]*?)<\/h1>/)[1];
   assert.equal(h1.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ''), 'What’s your Employee Equivalent Headcount?');
   assert.match(h1, /<span class="h1-name">Employee Equivalent Headcount\?<svg class="h1-ul"[^>]*aria-hidden="true"/, 'pink name with a hand drawn underline');
-  assert.equal((h1.match(/<path /g) || []).length, 1, 'one pen stroke');
-  assert.match(bare, /<a class="btn" href="#diy">Estimate yours<\/a>/, 'private mode: no scan to take yet');
-  assert.ok(bare.includes('Type rough numbers in. The scanner opens soon.'));
-  assert.ok(bare.indexOf('The people on your team plus the full time people your agents add up to.') > bare.indexOf('</h1>'), 'one line under the title');
-  COPY.brand.cliPublic = true;
-  try {
-    const pub = heroHtml([], false);
-    assert.match(pub, /<a class="btn" href="#diy">Take the scan<\/a>/);
-    assert.ok(pub.includes('Runs on your machine. Nothing leaves it.'));
-  } finally { COPY.brand.cliPublic = false; }
-  assert.ok(!/\d/.test(bare.replace(/<[^>]+>/g, '')), 'no number in the bare first screen');
-  for (const gone of [COPY.hero.people + '<', 'agents worth', 'class="eq', 'Org chart', 'David', 'heyarnoux']) assert.ok(!bare.includes(gone), gone);
-  const html = heroHtml(items, false);
-  assert.ok(html.indexOf('Estimate yours') < html.indexOf('class="ex"'), 'button sits above the examples');
-  assert.equal((html.match(/class="ex"/g) || []).length, 1, 'only the solo founder scan');
-  assert.equal((html.match(/class="ex ex-ghost"/g) || []).length, 1, 'one ghost card next to it');
-  assert.match(html, /class="exs exs-2 exs-one"/, 'the row knows it holds one example');
-  assert.match(html, /<a class="ex ex-ghost" href="#diy">/, 'the ghost card leads to Measure yours');
-  assert.ok(html.includes('Your scan goes here'));
-  assert.ok(!html.includes('Illustrative'), 'no illustrative card on the first screen');
-  assert.ok(/data-ex="0"/.test(html) && !/data-ex="1"/.test(html), 'the card points at its index in the full list');
-  for (const it of items.filter(i => i.ex.hero !== false)) {
-    const pl = cardPlan(it.result);
-    const card = exampleCard(it.ex, it.result, 0);
-    assert.ok(card.includes('>' + it.ex.title + '<'));
-    assert.ok(card.includes(COPY.examples.line(COPY.examples.humans(it.result.humans), it.result.display.eeh)));
-    assert.ok(card.includes('>' + (it.ex.tag === 'real' ? 'Real scan' : 'Illustrative') + '<'));
-    assert.equal(+card.match(/data-tower="(\d+)"/)[1], pl.towerCubes);
-    assert.equal(+card.match(/data-team="(\d+)"/)[1], pl.teamCubes);
-    assert.ok(card.includes('1 cube = 1 person'));
-    assert.ok(card.includes('>Employee equivalent<') && card.includes('>Team<'));
-    assert.ok(!/style=/.test(card));
-    for (const svg of card.match(/<svg xmlns[^>]*>/g)) assert.ok(/ width="\d+"/.test(svg) && / height="\d+"/.test(svg));
-  }
+  assert.ok(bare.indexOf(COPY.hero.lede) > bare.indexOf('</h1>'), 'one line under the title');
+  assert.ok(bare.includes('npx github:darnoux/employee-equivalent-headcount'));
+  assert.equal(COPY.brand.cliPublic, true);
+  assert.ok(!/\d/.test(bare.replace(/<[^>]+>/g, '').replace('Node 18', '').replace(COPY.hero.lede, '').replace('--humans 1', '')), 'no figure in the bare first screen');
+  const html = heroHtml(items, true);
+  assert.ok(html.indexOf('cli-cmd') < html.indexOf('class="ex"'), 'the command sits before the example');
+  assert.equal((html.match(/class="ex"/g) || []).length, 1, 'one example');
+  const it = items.find(i => i.ex.hero !== false) || items[0], pl = cardPlan(it.result), i = items.indexOf(it);
+  assert.ok(html.includes('data-ex="' + i + '"') && html.includes('>' + it.ex.title + '<'), 'the card points at its index in the list');
+  assert.ok(html.includes('>' + (it.ex.tag === 'real' ? 'Real scan' : 'Illustrative') + '<'), 'it says what it is');
+  assert.ok(html.includes(COPY.examples.line(COPY.examples.humans(it.result.humans), it.result.display.eeh)));
+  assert.equal(+html.match(/data-tower="(\d+)"/)[1], pl.towerCubes);
+  assert.ok(html.includes('1 cube = 1 person') && html.includes('>Employee equivalent<') && html.includes('>Team<'));
+  assert.ok(!/style=/.test(html));
 });

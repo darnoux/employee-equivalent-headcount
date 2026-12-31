@@ -7,7 +7,7 @@
     {
       "id": "merge-machines",
       "title": "Scan every machine your agents run on and merge the scans.",
-      "how": "Each laptop, server or second account keeps its own logs. The scanner reads only the machine it runs on. Scan each one with -⁠-⁠ledger over the same days. Copy the profiles with their ledger files to one machine and merge them.",
+      "how": "Each laptop, server or second account keeps its own logs. The scanner reads only the machine it runs on. Scan each one with -⁠-⁠ledger and the same -⁠-⁠now and -⁠-⁠days, so the scans cover one window. Copy the profiles with their ledger files to one machine and merge them.",
       "always": true,
       "effort": "an hour"
     },

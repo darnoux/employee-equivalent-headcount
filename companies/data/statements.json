@@ -1,0 +1,299 @@
+{
+  "about": "Input for the company benchmarks. One entry per company: what was said, when, where, how much and how many staff. Edit a line here, then run npm run build:companies. The rules that turn a statement into AI employees sit in scripts/build-agents.mjs and apply by statement type. A date of null means no date was found, which costs the row its rank. date_url is the dated post that announces an undated page. report says who published the figure: company, direct (a readable report of what the company said), secondhand or supplier (only the vendor of the agent). share_covers says what a resolved share covers when it is less than the whole count.",
+  "updated": "2026-12-31",
+  "dropped": [
+    "ClickUp (agent count only)",
+    "JPMorgan Chase (hours staff think they save with an assistant)",
+    "Bank of America (Erica runs on machine learning, the bank says it uses no large language model)",
+    "Amazon (one-off migration, 2024)",
+    "Goldman Sachs (a plan only)",
+    "Wayfair (40,000 merged pull requests, figure published by its supplier, start date not given)",
+    "Westpac (150,000 hours, a second reader could not confirm that this is per year)",
+    "Mercado Libre (small in-app actions are counted together with support questions)",
+    "Airtable (work of about 95 agents, figure published by its supplier, it would have no rank)"
+  ],
+  "companies": [
+    {
+      "id": "klarna",
+      "name": "Klarna",
+      "logo": "img/logos/klarna.svg",
+      "program": "Support assistant",
+      "statement": "The CEO said on the Q3 2025 earnings call that the AI assistant does the work of more than 853 full-time agents.",
+      "report": "direct",
+      "credits_agents": true,
+      "readings": [
+        { "type": "stated_fte", "quantity": 853, "date": "2025-11-18", "url": "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/" }
+      ],
+      "staff": { "value": 2831, "note": "Employees at 31 Dec 2025, the count closest to the call of 18 Nov 2025 (stockanalysis from SEC filings). 2,907 at 30 Sep 2025. Support agents were mostly outsourced and sit outside this count (the CEO to CBS News, Mar 2024).", "url": "https://stockanalysis.com/stocks/klar/employees/" },
+      "confidence": "medium",
+      "chart_note": "Said after Klarna rehired some human support",
+      "also": "https://www.cbsnews.com/news/klarna-ceo-ai-chatbot-replacing-workers-sebastian-siemiatkowski/",
+      "flag": {
+        "code": "walked_back",
+        "text": "Klarna went back to human support staff in May 2025 after quality complaints. The 853 was said after that, on 18 Nov 2025.",
+        "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396"
+      }
+    },
+    {
+      "id": "fin",
+      "name": "Fin (formerly Intercom)",
+      "logo": "img/logos/intercom.svg",
+      "program": "Its own support team",
+      "statement": "Fin says its own support team avoided adding over 100 headcount. Fin resolves 83 percent of about 70,000 questions a month (Oct 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "stated_fte", "quantity": 100, "date": "2026-10-15", "url": "https://fin.ai/customers/fin-support-team", "date_url": "https://community.intercom.com/customer-success-stories-104/how-fin-reached-83-automation-rate-15730" },
+        { "type": "output_count", "unit": "tickets_resolved", "quantity": 70000, "times_a_year": 12, "accepted_share": 0.83, "date": "2026-10-15", "url": "https://fin.ai/customers/fin-support-team", "date_url": "https://community.intercom.com/customer-success-stories-104/how-fin-reached-83-automation-rate-15730" }
+      ],
+      "staff": { "value": 1400, "note": "1,400 employees in the company rename post of 12 May 2026. Part of Salesforce since 10 Sep 2026.", "url": "https://www.intercom.com/blog/today-intercom-becomes-fin" },
+      "confidence": "medium",
+      "chart_note": "People it says it avoided adding",
+      "also": "https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "logo": "img/logos/stripe.svg",
+      "program": "Minions coding agents",
+      "statement": "Over 1,300 merged pull requests a week are written end to end by Stripe’s Minions agents and reviewed by people (Feb 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "prs_merged", "quantity": 1300, "times_a_year": 52, "date": "2026-02-19", "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" }
+      ],
+      "staff": { "value": 10487, "note": "Revelio Labs, Q1 2026. Third party estimate, retrieved 31 Dec 2026. The source revises its figures.", "url": "https://www.reveliolabs.com/companies/stripe/employees/" },
+      "confidence": "medium"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "logo": "img/logos/spotify.svg",
+      "program": "Honk coding agent",
+      "statement": "Spotify’s Honk agent merges 1,000 pull requests every 10 days (QCon London, Mar 2026).",
+      "report": "direct",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "prs_merged", "quantity": 1000, "times_a_year": 36.5, "date": "2026-03-18", "url": "https://www.infoq.com/news/2026/03/spotify-honk-rewrite" }
+      ],
+      "staff": { "value": 7258, "note": "Spotify Q1 2026 shareholder deck, full-time employees at 31 Mar 2026", "url": "https://s29.q4cdn.com/175625835/files/doc_financials/2026/q1/Q1-2026-Shareholder-Deck-FINAL.pdf" },
+      "confidence": "medium"
+    },
+    {
+      "id": "mckinsey",
+      "name": "McKinsey",
+      "program": "AI search and synthesis",
+      "statement": "A press report of Jan 2026 says AI that automates search and synthesis saved McKinsey 1.5 million hours in one year. The firm runs about 25,000 agents.",
+      "report": "secondhand",
+      "credits_agents": false,
+      "readings": [
+        { "type": "stated_hours", "quantity": 1500000, "date": "2026-01-13", "url": "https://www.ibtimes.co.uk/50-50-future-mckinseys-ceo-reveals-ai-agents-are-set-match-human-staffing-1770406" }
+      ],
+      "staff": { "value": 40000, "note": "40,000 people, same report of 13 Jan 2026", "url": "https://www.ibtimes.co.uk/50-50-future-mckinseys-ceo-reveals-ai-agents-are-set-match-human-staffing-1770406" },
+      "confidence": "low"
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "program": "Agentforce support",
+      "statement": "Agentforce handled 4.3 million inquiries on the Salesforce help site and resolved 70 percent of them (Jun 2026). Support went from about 9,000 to 5,000 people (Sep 2025).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "tickets_resolved", "quantity": 4300000, "window": ["2024-10-11", "2026-06-25"], "window_url": "https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/", "accepted_share": 0.7, "date": "2026-06-25", "url": "https://www.salesforce.com/news/stories/agentforce-help-agent-announcement/" },
+        { "type": "stated_fte", "quantity": 4000, "date": "2025-09-02", "url": "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/" }
+      ],
+      "staff": { "value": 83334, "note": "FY26 10-K, employees at 31 Jan 2026", "url": "https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf" },
+      "confidence": "medium",
+      "chart_note": "The high end is a cut in support staff"
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "program": "AskHR assistant",
+      "statement": "AskHR handles over 2.1 million employee conversations a year. IBM reports a 94 percent containment rate of common questions.",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "tickets_resolved", "quantity": 2100000, "times_a_year": 1, "accepted_share": 0.94, "share_covers": "common questions", "upper": "This applies the 94 percent for common questions to every conversation, so it is an upper reading.", "date": null, "url": "https://www.ibm.com/case-studies/ibm-askhr" }
+      ],
+      "staff": { "value": 264300, "note": "IBM 10-K for 2025, 264.3 thousand employees at 31 Dec 2025. The statement carries no date.", "url": "https://fortune.com/company-assets/1656/quartr/annual-report-10-k-3bb7f-2026-02-24-09-20-08.pdf" },
+      "confidence": "low"
+    },
+    {
+      "id": "block",
+      "name": "Block",
+      "program": "Builderbot coding agent",
+      "statement": "Builderbot merges about 1,500 pull requests a week, about 15 percent of all production code changes across Block (Jun 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "prs_merged", "quantity": 1500, "times_a_year": 52, "date": "2026-06-17", "url": "https://block.xyz/inside/block-rolls-out-builderbot-a-new-suite-of-ai-native-tools-that-changes-the-way-we-ship" }
+      ],
+      "staff": { "value": 10205, "note": "10-K, full-time employees at 31 Dec 2025, the last count Block published before the statement. In Feb 2026 the CEO announced a cut to just under 6,000. That is a target, so it is left out of the sum.", "url": "https://www.boardroomalpha.com/sec/xyz-10-k-2026-02-26-0001628280-26-012254" },
+      "confidence": "medium",
+      "chart_note": "Staff counted before the 2026 job cuts",
+      "also": "https://www.fool.com/earnings/call-transcripts/2026/02/27/block-xyz-q4-2025-earnings-call-transcript/"
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "logo": "img/logos/shopify.svg",
+      "program": "River coding agent",
+      "statement": "3,536 pull requests coauthored by the River agent were merged in a recent 30 day period. One in eight merged pull requests is coauthored by it (May 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "prs_merged", "quantity": 3536, "window_days": 30, "date": "2026-05-28", "url": "https://shopify.engineering/under-the-river" }
+      ],
+      "staff": { "value": 7600, "note": "10-K, employees at 31 Dec 2025", "url": "https://s27.q4cdn.com/572064924/files/doc_financials/2025/q4/SHOP-Q4-2025-10K.pdf" },
+      "confidence": "medium",
+      "chart_note": "Coauthored by a person and the agent"
+    },
+    {
+      "id": "kbc",
+      "name": "KBC",
+      "program": "Kate, customer assistant",
+      "chart_note": "KBC calls this theoretical work",
+      "statement": "KBC says Kate does the theoretical work of more than 356 full-time staff (Nov 2025). In Aug 2026 it gave a workload of over 400 full-time commercial employees, with around 75 percent of customer queries solved autonomously.",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "stated_fte", "quantity": 356, "date": "2025-11-24", "url": "https://www.kbc.com/content/dam/kbccom/doc/newsroom/pressreleases/2025/20251124_Vijf%20jaar%20Kate_FR.pdf" },
+        { "type": "stated_fte", "quantity": 400, "date": "2026-08-06", "url": "https://www.kbc.com/content/dam/kbccom/doc/newsroom/pressreleases/2026/2q2026-pb-en.pdf" }
+      ],
+      "staff": { "value": 39803, "note": "KBC Group, number of staff at 31 Dec 2025, the count closest to the statement of 24 Nov 2025", "url": "https://www.kbc.com/en/working-at-kbc/diversity.html" },
+      "confidence": "medium"
+    },
+    {
+      "id": "deliveryhero",
+      "name": "Delivery Hero",
+      "program": "Herogen coding agent",
+      "statement": "Delivery Hero says Herogen delivers the yearly coding output of 130 senior engineers. It merges over 100 code changes a day and saves an estimated 250,000 hours of manual coding a year (Apr 2026).",
+      "report": "direct",
+      "credits_agents": true,
+      "readings": [
+        { "type": "stated_fte", "quantity": 130, "date": "2026-04-24", "url": "https://retailtechinnovationhub.com/home/2026/4/26/delivery-hero-launches-herogen-autonomous-software-delivery-agent-as-part-of-everyday-app-push" },
+        { "type": "stated_hours", "quantity": 250000, "date": "2026-04-24", "url": "https://retailtechinnovationhub.com/home/2026/4/26/delivery-hero-launches-herogen-autonomous-software-delivery-agent-as-part-of-everyday-app-push" },
+        { "type": "output_count", "unit": "prs_merged", "quantity": 100, "times_a_year": 365, "date": "2026-04-24", "url": "https://retailtechinnovationhub.com/home/2026/4/26/delivery-hero-launches-herogen-autonomous-software-delivery-agent-as-part-of-everyday-app-push" }
+      ],
+      "staff": { "value": 54000, "note": "Non-financial report 2025, over 54,000 employees worldwide at 31 Dec 2025", "url": "https://ir.deliveryhero.com/media/document/db22a36f-2e7d-446b-99d0-585f181b6a83/assets/DeliveryHero_NFR_2025_EN.pdf" },
+      "confidence": "medium",
+      "also": "https://www.deliveryhero.com/newsroom/delivery-hero-unveils-herogen-autonomous-ai-agent-unlocks-130-person-engineering-output/"
+    },
+    {
+      "id": "lightspeed",
+      "name": "Lightspeed",
+      "program": "Fin on chat and phone support",
+      "statement": "Fin resolves around 40,000 conversations a month across Lightspeed’s support channels, 80 percent of the conversations it is involved in (Dec 2026).",
+      "report": "supplier",
+      "credits_agents": true,
+      "readings": [
+        { "type": "output_count", "unit": "tickets_resolved", "quantity": 40000, "times_a_year": 12, "date": "2026-12-23", "url": "https://fin.ai/customers/lightspeed-fin-voice", "date_url": "https://community.intercom.com/customer-success-stories-104/how-lightspeed-took-fin-from-chat-to-phone-support-16196" }
+      ],
+      "staff": { "value": 3400, "note": "Annual information form, about 3,400 employees and contractors at 31 Mar 2026", "url": "https://s28.q4cdn.com/517092977/files/doc_downloads/2026/Annual_Information_Form_2026.pdf" },
+      "confidence": "medium",
+      "chart_note": "Staff count includes contractors"
+    },
+    {
+      "id": "mvb",
+      "name": "MVB Bank",
+      "program": "37 digital workers, back office",
+      "statement": "MVB says its 37 digital workers save an annualized 87,000 hours. 30 of them are built on Claude. Older automation (RPA) carries out the routine steps (Dec 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "stated_hours", "quantity": 87000, "date": "2026-12-15", "url": "https://finviz.com/news/433938/mvb-puts-37-digital-workers-into-production-saving-an-annualized-87000-hours" }
+      ],
+      "staff": { "value": 403, "note": "10-K, team members at 31 Dec 2025, nearly a year before the statement", "url": "https://www.boardroomalpha.com/sec/mvbf-10-k-2026-03-12-0001277902-26-000030" },
+      "confidence": "low",
+      "chart_note": "Includes older automation (RPA)",
+      "also": "https://claude.com/customers/mvb-bank"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "logo": "img/logos/anthropic.svg",
+      "program": "Coding agents",
+      "statement": "Agents author over 90 percent of the changes merged into Anthropic’s main codebase. Code merged per contributor per day is about 8 times the level before 2025.",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "code_share", "quantity": 0.9, "engineering_share": [0.4, 0.6], "date": "2026-12-15", "url": "https://www.anthropic.com/institute/scaling-agents" },
+        { "type": "code_share", "quantity": 7, "note": "8 times the earlier output is 7 times extra", "engineering_share": [0.4, 0.6], "date": "2026-12-15", "url": "https://www.anthropic.com/institute/scaling-agents" }
+      ],
+      "staff": { "value": 5300, "note": "Anthropic Institute, Evidence from scaling agents at Anthropic, 15 Dec 2026: 'we had about 5,300 employees this fall'", "url": "https://www.anthropic.com/institute/scaling-agents" },
+      "confidence": "low"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "program": "Codex",
+      "statement": "Engineers complete 70 percent more pull requests a week with Codex (DevDay, Oct 2025).",
+      "report": "direct",
+      "credits_agents": true,
+      "readings": [
+        { "type": "code_share", "quantity": 0.7, "engineering_share": [0.4, 0.6], "date": "2025-10-06", "url": "https://analyticsindiamag.com/ai-news-updates/almost-all-new-code-written-at-openai-today-is-from-codex-users/" }
+      ],
+      "staff": { "value": 4500, "note": "No count near the statement date of Oct 2025 was found. This is a press figure of Mar 2026, about 4,500 staff with a plan for about 8,000 by end 2026. OpenAI publishes no count and trackers disagree.", "url": "https://fortune.com/2026/03/21/openai-double-headcount-this-year-sam-altman-anthropic-google/" },
+      "confidence": "low"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "logo": "img/logos/google.svg",
+      "program": "AI-generated code",
+      "statement": "75 percent of all new code at Google is AI-generated and approved by engineers (Apr 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "code_share", "quantity": 0.75, "engineering_share": [0.25, 0.4], "date": "2026-04-22", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" }
+      ],
+      "staff": { "value": 194668, "note": "Alphabet 10-Q, all Alphabet employees at 31 Mar 2026", "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q1/GOOG-10-Q-Q1-2026.pdf" },
+      "confidence": "low"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "program": "AI-written code",
+      "statement": "Maybe 20 to 30 percent of the code in some projects is written by software (Apr 2025).",
+      "report": "direct",
+      "credits_agents": true,
+      "readings": [
+        { "type": "code_share", "quantity": [0.2, 0.3], "engineers": 80000, "engineers_note": "product research and development staff", "date": "2025-04-29", "url": "https://techcrunch.com/2025/04/29/microsoft-ceo-says-up-to-30-of-the-companys-code-was-written-by-ai/" }
+      ],
+      "staff": { "value": 228000, "note": "FY2025 10-K, about 228,000 employees at 30 Jun 2025, of which 80,000 in product research and development. The FY2026 10-K says 223,000 and 77,000.", "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html" },
+      "confidence": "low"
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "logo": "img/logos/coinbase.svg",
+      "program": "AI-generated code",
+      "statement": "About 40 percent of daily code was AI-generated in Sep 2025. In Jul 2026 it was 95 to 100 percent, written by or with LLMs, with agents doing the coding work of about 1,200 employees.",
+      "report": "direct",
+      "credits_agents": true,
+      "readings": [
+        { "type": "code_share", "quantity": 0.4, "engineering_share": [0.35, 0.5], "date": "2025-09-04", "url": "https://www.theblock.co/post/369460/brian-armstrong-coinbase-ai" },
+        { "type": "code_share", "quantity": 0.95, "engineering_share": [0.35, 0.5], "date": "2026-07-14", "url": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai", "staff": { "value": 4321, "url": "https://s27.q4cdn.com/397450999/files/doc_financials/2026/q2/Q2-26-Earnings-Deck.pdf" } },
+        { "type": "stated_fte", "quantity": 1200, "date": "2026-07-14", "url": "https://cointelegraph.com/news/over-95-of-coinbases-code-is-now-written-with-ai" }
+      ],
+      "chart_note": "Coinbase itself says about 1,200",
+      "staff": { "value": 4795, "note": "Coinbase Q3 2025 shareholder letter, full-time employees at 30 Sep 2025, for the statement of 4 Sep 2025. The per 100 figure and both ends of its range use this count. The code share of 14 Jul 2026 uses 4,321, employees at 30 Jun 2026 in the Q2 2026 earnings deck.", "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm" },
+      "confidence": "low"
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "program": "Inspect coding agent",
+      "statement": "Ramp’s Inspect agent accounts for 74 percent of merged pull requests (Oct 2026).",
+      "report": "company",
+      "credits_agents": true,
+      "readings": [
+        { "type": "code_share", "quantity": 0.74, "engineering_share": [0.3, 0.45], "date": "2026-10-27", "url": "https://ramp.com/blog/introducing-inspect" }
+      ],
+      "staff": { "value": 1900, "note": "Sacra third-party figure for Oct 2026, up from 1,700 in June (no official figure)", "url": "https://sacra.com/c/ramp/" },
+      "confidence": "low"
+    }
+  ]
+}

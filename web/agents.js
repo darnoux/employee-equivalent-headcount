@@ -1,159 +1,178 @@
 // Employee Equivalent Headcount
-// The primary company chart: our guesses of agent FTE at well-known companies, from public statements.
-// Each card carries the company logo (monochrome Simple Icons SVG, CC0, saved under web/img/logos/) or a plain wordmark.
-// One isometric card per company, drawn like the first screen cards. The tower stacks the people in cream
-// at the base and the agent FTE in pink on top, at a scale stated under each card. The big number is EEH.
-// Rows that rest on a share of code times an assumed engineering headcount draw hatched pink and stay unranked.
-// Pure functions that return markup, so Node tests can count the cubes. No inline style attributes (CSP).
-// Each card has three parts (head, picture, rest). book.css lines them up across a row with a subgrid, so the header,
-// the big number and the tower base sit at the same height on every card in the row.
+// The company chart: AI employees at well-known companies, from public statements (web/data/agents.json).
+// A switch sorts it by total or by AI employees per 100 staff. Total comes first.
+// One row per company. The row is a <details>, so a tap or click opens the statement, the sum and the sources.
+// All companies sit in one list, largest first. Rows with `ranked: true` are numbered in that order. The rest keep their
+// place, hatched, with an asterisk and no number.
+// Every figure on screen comes from the data file. No count and no company name is typed here.
+// Pure functions that return markup, so Node tests can read them. No inline style attributes (CSP).
 
 import { esc } from './iso.js';
 import { COPY } from './copy.js';
-import { towerSvg, legendHtml } from './examples.js';
+import { PATHS } from './paths.js';
+import { logAxis, barSvg, axisSvg, per100Svg, sig2 } from './bars.js';
 
 COPY.agents = {
-  kicker: 'BENCHMARKS · OUR GUESSES FROM PUBLIC STATEMENTS',
-  title: 'Our guesses of Employee Equivalent Headcount at well-known companies',
-  lede: 'These are guesses. Each card turns one public statement about one agent program into full-time equivalents with the EEH rules. The tower stacks the people in cream and the agent FTE in pink, at the scale written under each card. The big number is people plus agent FTE.',
-  floors: 'Company figures are floors from public statements about one program each. A scan reads every agent log.',
-  unchecked: 'No logs were scanned, so by our own rules these are unchecked readings.',
-  logos: 'Logos belong to their owners. No affiliation.',
-  guess: 'Guess from public statements',
-  hatched: 'Assumed engineering share',
-  flags: { walked_back: 'Partly walked back' },
-  team: 'Team',
-  agents: 'Agents',
-  eehK: 'Employee equivalent',
-  people: n => n.toLocaleString('en-US') + ' people',
-  agentV: n => '+' + n.toLocaleString('en-US') + ' FTE',
-  per100: n => n + ' agent FTE per 100 people',
-  band: (lo, hi) => 'band ' + lo + ' to ' + hi,
-  scale: u => '1 cube = ' + u.toLocaleString('en-US') + (u === 1 ? ' person' : ' people') + ' or agent FTE',
-  legendAgents: 'agent FTE',
-  legendHatched: 'agent FTE, assumed share',
-  thin: (pct, u, z) => 'Agents are ' + pct + ' percent of this tower, too thin to draw at 1 cube = ' + u.toLocaleString('en-US') + ' people. The pink stack beside it is magnified, 1 pink cube = ' + z.toLocaleString('en-US') + ' agent FTE.',
-  zoom: z => 'magnified ' + z + 'x',
-  label: (name, people, agents, eeh, u) => name + '. Our guess. ' + people + ' people plus ' + agents + ' agent FTE, Employee Equivalent Headcount ' + eeh + '. 1 cube = ' + u + ' people.',
-  unranked: 'Unranked. These cards rest on a share of code times an assumed engineering headcount, so the pink cubes are hatched.',
-  how: 'How this card is counted',
+  figure: 'FIGURE 1',
+  title: 'Which company has the most AI employees?',
+  lede: 'From public statements about their agent programs, 2025 and 2026. We scanned none of these companies.',
+  hint: 'Open a company to see what it said, the sum and the source.',
+  by: 'Show',
+  total: 'Total',
+  per100: 'Per 100 staff',
+  axisTotal: 'AI employees, log scale. Each line is ten times the one before.',
+  axisPer100: 'AI employees per 100 staff, log scale. Each line is ten times the one before.',
+  legendBar: 'Estimate',
+  legendBand: 'Low to high',
+  legendHatch: 'No rank',
+  band: (lo, hi) => (lo === hi ? lo : lo + ' to ' + hi),
+  sum: (people, agents, eeh) => [people, 'people', agents, 'AI employees', eeh, 'EEH'],
+  picture: v => 'For every 100 staff, ' + v + (+v === 1 ? ' AI employee' : ' AI employees'),
+  unit: { total: 'AI employees', per100: 'AI employees per 100 staff' },
+  label: (name, v, unit, lo, hi) => name + ', ' + v + ' ' + unit + ', low ' + lo + ', high ' + hi + '.',
+  rankLabel: n => 'Rank ' + n + '. ',
+  rankDt: 'Rank',
+  rankDd: (t, p, n) => t + ' of ' + n + ' by total, ' + p + ' of ' + n + ' per 100 staff',
+  noRank: 'No rank. ',
   said: 'What they said',
-  counted: 'How EEH counts it',
-  headcount: 'Headcount',
-  source: 'Source',
+  program: 'What it covers',
+  counted: 'How we count it',
+  note: 'Note',
+  headcount: 'Staff',
+  reason: 'Why it has no rank',
+  range: (v, lo, hi) => v + ', range ' + lo + ' to ' + hi,
   sources: 'Sources',
+  logos: 'Logos belong to their owners. No affiliation.',
   dropped: 'Left out',
-  rules: 'Rules',
-  rank: n => '#' + n
+  rules: 'Rules for these figures',
+  method: 'Read the method for these figures'
 };
 const A = COPY.agents;
 
-/** Cube scales: the smallest one that keeps the tower at MAX_CUBES or fewer, so the pink part draws as large as it honestly can. */
-export const SCALES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
-export const MAX_CUBES = 100, MAX_ZOOM = 6, CO_CUBE = 14, ZOOM_CUBE = 10;
-
-/** Agent FTE per 100 employees, low mid high. */
+/** AI employees per 100 staff, low mid high. */
 export function per100(c) {
   const k = 100 / c.humans;
   return { low: c.agent_fte.low * k, mid: c.agent_fte.mid * k, high: c.agent_fte.high * k };
 }
 
-/**
- * The drawing plan for one company. People and agent FTE use the same scale, each rounded on its own.
- * When the agent FTE is under one cube at that scale, no pink cube is drawn on the tower (drawing one would
- * exaggerate it). The card says so and shows the agent part magnified at a second stated scale instead.
- */
-export function companyPlan(c) {
-  const people = c.humans, agents = c.agent_fte.mid;
-  const unit = SCALES.find(u => Math.round(people / u) + Math.round(agents / u) <= MAX_CUBES) || SCALES[SCALES.length - 1];
-  const thin = agents > 0 && agents / unit < 1;
-  const peopleCubes = Math.max(1, Math.round(people / unit)), agentCubes = thin ? 0 : Math.round(agents / unit);
-  let zoom = null;
-  if (thin) {
-    const z = SCALES.find(u => Math.round(agents / u) <= MAX_ZOOM);
-    zoom = { unit: z, cubes: Math.max(1, Math.round(agents / z)) };
+export const MODES = ['total', 'per100'];
+const val = (r, mode) => (mode === 'total' ? r.c.agent_fte : r.p);
+
+/** Every company in one list, largest first in the active figure. Only rows with `ranked` count for the rank numbers. */
+export function agentRows(data, mode = MODES[0]) {
+  const all = data.companies.map(c => ({ c, p: per100(c), eeh: c.humans + c.agent_fte.mid, rank: {} }));
+  for (const m of MODES) {
+    let n = 0;
+    all.sort((a, b) => val(b, m).mid - val(a, m).mid).forEach(r => { r.rank[m] = r.c.ranked ? ++n : 0; });
   }
-  return { unit, peopleCubes, agentCubes, thin, share: agents / (people + agents), zoom, eeh: people + agents };
+  return all.sort((a, b) => val(b, mode).mid - val(a, mode).mid);
 }
 
-/** Ranked rows (sorted by agent FTE per 100 employees, high to low) and the hatched unranked rows. */
-export function agentRows(data) {
-  const all = data.companies.map(c => ({ c, p: per100(c), eeh: c.humans + c.agent_fte.mid, plan: companyPlan(c) }));
-  const by = (a, b) => b.p.mid - a.p.mid;
-  return { ranked: all.filter(r => r.c.ranked).sort(by), unranked: all.filter(r => !r.c.ranked).sort(by) };
-}
-
-const n2 = x => {
-  if (x >= 100) return Math.round(x).toLocaleString('en-US');
-  if (x >= 10) return String(Math.round(x));
-  return String(+x.toPrecision(2));
-};
 const big = x => Math.round(x).toLocaleString('en-US');
-const pctTxt = x => String(+(x * 100).toPrecision(2));
 const safe = u => /^https:\/\/[^\s"<>]+$/.test(u);
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'link'; } };
 const link = u => `<a href="${esc(u)}" rel="noopener noreferrer" target="_blank">${esc(host(u))}</a>`;
 
-/** The company mark and name: a local monochrome SVG next to the name when the data names one, otherwise the name set as a plain wordmark in the card font. */
+// a logo file that only spells the name is unreadable at 24 px, so the name stands alone
+const WORDMARKS = ['img/logos/coinbase.svg'];
+/** The company mark: a local monochrome SVG when the data names one, otherwise nothing and the name stands alone. */
 export function logoHtml(c) {
-  const ok = typeof c.logo === 'string' && /^img\/logos\/[a-z0-9-]+\.svg$/.test(c.logo);
-  return ok
-    ? `<img class="ag-logo" src="${esc(c.logo)}" width="28" height="28" alt=""><span class="ag-name">${esc(c.name)}</span>`
-    : `<span class="ag-name ag-word">${esc(c.name)}</span>`;
+  const ok = typeof c.logo === 'string' && !WORDMARKS.includes(c.logo) && /^img\/logos\/[a-z0-9-]+\.svg$/.test(c.logo);
+  return ok ? `<img class="co-logo" src="${esc(c.logo)}" width="24" height="24" alt="">` : '';
 }
 
-function card(r, rank) {
-  const c = r.c, f = c.agent_fte, pl = r.plan, hatched = !c.ranked;
-  const tower = towerSvg(pl.peopleCubes + pl.agentCubes, CO_CUBE, { people: pl.peopleCubes, hatch: hatched });
-  const zoom = pl.zoom ? towerSvg(pl.zoom.cubes, ZOOM_CUBE, { people: 0, hatch: hatched }) : null;
-  const tags = [`<span class="ag-tag ag-guess">${esc(A.guess)}</span>`];
-  if (hatched) tags.push(`<span class="ag-tag ag-hatch">${esc(A.hatched)}</span>`);
-  if (c.flag) tags.push(`<span class="ag-tag ag-flag">${esc(A.flags[c.flag.code] || c.flag.text)}</span>`);
+/** The one note line under a row: the short chart note, or for an unranked row the reason it has no rank. */
+export const noteOf = c => [c.chart_note || c.note || '', c.ranked ? '' : c.unranked_reason || ''].filter(Boolean).join('. ');
+
+const FMT = { total: big, per100: sig2 };
+
+function row(r, mode, ax, n) {
+  const { c, p } = r, f = c.agent_fte, rank = r.rank[mode], un = !rank, note = noteOf(c);
+  const x = val(r, mode), [lo, v, hi] = [x.low, x.mid, x.high].map(FMT[mode]);
+  const range = (b, fmt) => A.range(fmt(b.mid), fmt(b.low), fmt(b.high));
+  const pic = per100Svg(p.mid, { hatch: un, u: 11 });
+  const [pn, pt, an, at, en, et] = A.sum(big(c.humans), big(f.mid), big(r.eeh));
   const srcs = c.src.filter(safe);
-  return `<li class="ag-card${hatched ? ' ag-unranked' : ''}" data-id="${esc(c.id)}" data-unit="${pl.unit}" data-people="${tower.people}" data-agents="${tower.agents}" data-zoom="${pl.zoom ? pl.zoom.unit : 0}" data-zoom-agents="${zoom ? zoom.agents : 0}">
-    <div class="ag-head">
-      <div class="ag-tags">${tags.join('')}</div>
-      <h3>${rank ? `<span class="ag-rank">${esc(A.rank(rank))}</span>` : ''}${logoHtml(c)}</h3>
-    </div>
-    <span class="sr">${esc(A.label(c.name, big(c.humans), big(f.mid), big(r.eeh), big(pl.unit)))}</span>
-    <div class="ag-pic" aria-hidden="true">
-      <div class="ag-team">
-        <span class="ex-k">${esc(A.team)}</span><span class="ag-v">${esc(A.people(c.humans))}</span>
-        <span class="ex-k">${esc(A.agents)}</span><span class="ag-v ag-va">${esc(A.agentV(f.mid))}</span>
+  const dd = (dt, text) => (text ? `<div><dt>${esc(dt)}</dt><dd>${esc(text)}</dd></div>` : '');
+  return `<li class="co${un ? ' co-un' : ''}${note ? ' noted' : ''}" data-id="${esc(c.id)}"><details name="company"><summary>
+      <span class="sr">${esc((rank ? A.rankLabel(rank) : A.noRank) + A.label(c.name, v, A.unit[mode], lo, hi))}</span>
+      <span class="co-rank" aria-hidden="true">${rank || ''}</span>
+      <span class="co-name" aria-hidden="true">${logoHtml(c)}<span>${esc(c.name)}${un ? '*' : ''}</span></span>
+      <span class="co-bar" aria-hidden="true">${barSvg(x, ax, { hatch: un })}</span>
+      <span class="co-val" aria-hidden="true"><b>${esc(v)}</b><small>${esc(A.band(lo, hi))}</small></span>
+      <svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+      ${note ? `<span class="co-note">${esc(note)}</span>` : ''}
+    </summary>
+    <div class="co-body">
+      <figure class="co-pic">${pic.svg}<figcaption>${esc(A.picture(sig2(p.mid)))}</figcaption></figure>
+      <div class="co-txt">
+        <p class="sum"><span><b>${pn}</b> ${pt}</span> <i aria-label="plus">+</i> <span class="ai"><b>${an}</b> ${at}</span> <i aria-label="equals">=</i> <span><b>${en}</b> ${et}</span></p>
+        <dl>
+          ${dd(A.program, c.program)}
+          ${dd(A.said, c.statement)}
+          ${dd(A.counted, c.how)}
+          ${dd(A.unit.total, range(f, big))}
+          ${dd(A.per100, range(p, sig2))}
+          ${un ? '' : dd(A.rankDt, A.rankDd(r.rank.total, r.rank.per100, n))}
+          ${dd(A.headcount, c.humans_note)}
+          ${dd(A.note, c.flag && c.flag.text)}
+          ${un ? dd(A.reason, c.unranked_reason) : ''}
+          <div><dt>${esc(A.sources)}</dt><dd class="srcs">${srcs.map(link).join('')}</dd></div>
+        </dl>
       </div>
-      <div class="ag-eeh"><span class="ex-k">${esc(A.eehK)}</span><span class="ag-n">${esc(big(r.eeh))}</span>
-        <span class="ag-towers">${zoom ? `<span class="ag-zoom">${zoom.svg}<span class="ag-zk">${esc(A.zoom(pl.unit / pl.zoom.unit))}</span></span>` : ''}${tower.svg}</span>
-      </div>
-    </div>
-    <div class="ag-rest">
-    <p class="ag-scale"><span>${esc(A.scale(pl.unit))}</span>${legendHtml(hatched ? { hatched: A.legendHatched } : { agents: A.legendAgents })}</p>
-    ${pl.thin ? `<p class="ag-thin">${esc(A.thin(pctTxt(pl.share), pl.unit, pl.zoom.unit))}</p>` : ''}
-    <p class="ag-per">${esc(A.per100(n2(r.p.mid)))} · ${esc(A.band(big(f.low), big(f.high)))}</p>
-    ${c.flag ? `<p class="ag-flagtxt">${esc(c.flag.text)}</p>` : ''}
-    <p class="ag-src"><span>${esc(A.source)}</span>${srcs.length ? link(srcs[0]) : ''}</p>
-    <details class="ag-how"><summary>${esc(A.how)}</summary>
-      <dl><dt>${esc(A.said)}</dt><dd>${esc(c.statement)}</dd><dt>${esc(A.counted)}</dt><dd>${esc(c.how)}</dd><dt>${esc(A.headcount)}</dt><dd>${esc(c.humans_note)}</dd></dl>
-      <p class="ag-src"><span>${esc(A.sources)}</span>${srcs.map(link).join('')}</p>
-    </details>
-    </div>
-  </li>`;
+    </div></details></li>`;
 }
+
+const axOf = (rows, mode) => logAxis(rows.flatMap(r => [val(r, mode).low, val(r, mode).mid, val(r, mode).high]));
+
+/** The list and its axis for one switch position. */
+export function listHtml(data, mode = MODES[0]) {
+  const rows = agentRows(data, mode), ax = axOf(rows, mode), n = rows.filter(r => r.c.ranked).length;
+  return `<ol class="cos">${rows.map(r => row(r, mode, ax, n)).join('')}</ol>
+    <div class="co-axis" aria-hidden="true">${axisSvg(ax, t => t.toLocaleString('en-US'))}</div>`;
+}
+const axisNote = mode => (mode === 'total' ? A.axisTotal : A.axisPer100);
 
 /** The whole company chart as HTML. */
-export function agentsHtml(data) {
-  const { ranked, unranked } = agentRows(data);
-  const m = data.meta;
-  return `<div class="ag">
-    <p class="bn-kick">${esc(A.kicker)}</p>
+export function agentsHtml(data, mode = MODES[0]) {
+  const m = data.meta || {}, scale = logAxis([1, 100]);
+  const key = hatch => `<span class="key-bar">${barSvg({ low: 6, mid: 20, high: 60 }, { ...scale, ticks: [] }, { h: 12, hatch })}</span>`;
+  return `<div class="fig-h"><span class="n">${esc(A.figure)}</span></div>
     <h2>${esc(A.title)}</h2>
-    <p>${esc(A.lede)}</p>
-    <p class="bn-warn">${esc(A.floors)} ${esc(A.unchecked)}</p>
-    <p class="ag-logos-note">${esc(A.logos)}</p>
-    <ol class="ag-grid">${ranked.map((r, i) => card(r, i + 1)).join('')}</ol>
-    <p class="ag-sub">${esc(A.unranked)}</p>
-    <ul class="ag-grid">${unranked.map(r => card(r, 0)).join('')}</ul>
-    <details class="ag-how ag-rules"><summary>${esc(A.rules)}</summary><ul>${m.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><strong>${esc(A.dropped)}.</strong> ${esc(m.dropped.join('. '))}.</p></details>
-  </div>`;
+    <p class="fig-lede">${esc(A.lede)}</p>
+    <div class="ct-bar-top"><div class="seg" role="group" aria-label="${esc(A.by)}">${MODES.map(x => `<button type="button" data-order="${x}" aria-pressed="${x === mode}">${esc(A[x])}</button>`).join('')}</div>
+    <p class="hand">${esc(A.hint)}</p></div>
+    ${m.unranked_note ? `<p class="co-star">${esc(m.unranked_note)}</p>` : ''}
+    <div id="co-list">${listHtml(data, mode)}</div>
+    <div class="key"><span>${key(false)}${esc(A.legendBar)}</span><span>${key(true)}${esc(A.legendHatch)}</span><span><svg width="40" height="14" aria-hidden="true"><g stroke="#141210" stroke-width="2.2" stroke-linecap="round"><path d="M2 7H38M2 2V12M38 2V12"/></g></svg>${esc(A.legendBand)}</span><span id="co-axis-note">${esc(axisNote(mode))}</span></div>
+    ${(m.rules || []).length ? `<details class="rules"><summary>${esc(A.rules)}</summary><ul>${m.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${(m.dropped || []).length ? `<p><strong>${esc(A.dropped)}.</strong> ${esc(m.dropped.join('. '))}.</p>` : ''}<p><a class="more-a" href="${esc(PATHS.methodChart)}">${esc(A.method)}</a></p><p>${esc(A.logos)}</p></details>` : `<p class="small">${esc(A.logos)}</p>`}`;
 }
 
-export default { agentsHtml, agentRows, companyPlan, per100, logoHtml, SCALES, MAX_CUBES };
+/** The data file. app.js loads it once and also prints meta.floors in the definition. */
+export async function load() {
+  const r = await fetch(new URL('./data/agents.json', import.meta.url));
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+
+/** The switch position in an address. Anything unknown is the total. */
+export const orderOf = search => (new URLSearchParams(search || '').get('by') === 'staff' ? 'per100' : 'total');
+
+/** Draw the chart from the data file and wire the switch. The position lives in the address and an open row stays open. */
+export async function mount(el, opts = {}) {
+  const data = opts.data || await load();
+  el.innerHTML = agentsHtml(data, orderOf(location.search));
+  el.querySelectorAll('[data-order]').forEach(b => b.addEventListener('click', () => {
+    const mode = b.dataset.order, list = el.querySelector('#co-list'), open = list.querySelector('details[open]');
+    const id = open && open.closest('.co').dataset.id;
+    el.querySelectorAll('[data-order]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    list.innerHTML = listHtml(data, mode);
+    if (id) list.querySelector('[data-id="' + id + '"] details').open = true;
+    el.querySelector('#co-axis-note').textContent = axisNote(mode);
+    const q = new URLSearchParams(location.search);
+    if (mode === 'per100') q.set('by', 'staff'); else q.delete('by');
+    history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : '') + location.hash);
+  }));
+}
+
+export default { agentsHtml, listHtml, agentRows, orderOf, per100, logoHtml, load, mount, MODES };

@@ -91,7 +91,7 @@ export function mergeLedgers(entries, params, opts = {}) {
     for (const [d, v] of Object.entries(s.ms)) deptMs[d] = (deptMs[d] || 0) + v;
     tokens += s.tokens; toolCalls += s.tool_calls;
     for (const [tid, evs, lines] of s.tools) {
-      if (tid) { if (seen.tool.has(tid)) continue; seen.tool.add(tid); }
+      if (tid) { if (seen.tool.has(tid)) { toolCalls--; continue; } seen.tool.add(tid); }
       for (const e of evs) events.push(ledgerToEvent(e));
       if (!s.git) nonGitLines += lines;
     }

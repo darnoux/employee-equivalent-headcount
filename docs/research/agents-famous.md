@@ -1,6 +1,6 @@
 # Agent-based EEH for famous companies (research, 19 Dec 2026)
 
-> Research notes as gathered on 19 Dec 2026. The page uses `web/data/agents.json`, built from these notes with the method 1.1.0 rules: the mid is the lower reading where a company has two (Anthropic 2,385, Salesforce 392, Fin 100), stated hours on the task divide by 1,389 (McKinsey about 1,080), share-of-code rows stay hatched and unranked. ClickUp, JPMorgan, Bank of America, Amazon and Goldman Sachs are left out.
+> Research notes as gathered on 19 Dec 2026, kept as they were. The page uses `web/data/agents.json`, built from `companies/data/statements.json` after a second source check on 31 Dec 2026. Figures and sources there replace the ones below. The rules and every change are in [METHOD-companies.md](../METHOD-companies.md#well-known-companies).
 
 EEH = humans + agent FTE. FTE year = 1,736 h (OECD). Leverage = EEH / humans. Machine-readable version with formulas: agents-famous.json (same folder).
 Conversion rules used: company-stated FTE or hours taken as given (high); counts or volumes x one EEH param (medium); share-of-code x an ASSUMED engineering headcount (low). Share-of-code is applied to engineering only, as a floor (assumes total output unchanged). Where two disclosures for one company differ by more than 5x, the EEH pre-registered blend rule is used (mid = lower x sqrt 5).

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { compute } from '../core/ee.js';
 import { findGaps, sweepCopy } from '../core/gaps.js';
-import { recsForRole, rankRecs, recBlockHtml, raiseHtml, signalOf, mergeCommand, coverageFor, movesDesk, EFFORTS, MAX_PER_DESK, TOP_N } from '../web/recs.js';
+import { recsForRole, rankRecs, recBlockHtml, raiseHtml, signalOf, coverageFor, movesDesk, EFFORTS, MAX_PER_DESK, TOP_N } from '../web/recs.js';
 import { classifyTool, classifyWrite, classifyShell } from '../cli/classify.js';
 import { COPY, BRAND } from '../web/copy.js';
 import { existsSync as __exists } from 'node:fs';
@@ -22,6 +22,7 @@ const read = p => JSON.parse(fs.readFileSync(new URL(p, root), 'utf8'));
 const params = read('core/params.json');
 const baselines = read('core/baselines.json');
 const ref = read('core/reference-org.json');
+import { mergeCommands } from '../web/command.js';
 const data = read('web/data/recs.json');
 const ex = n => read('schema/examples/' + n + '.json');
 const gapsFor = p => findGaps(p, compute(p, params, baselines), ref, { params });
@@ -102,9 +103,14 @@ test('the lead tells the truth: no promised gain, coverage first, quality checke
 });
 
 test('merge command follows cliPublic', () => {
-  assert.equal(mergeCommand({ cliPublic: true }), 'npx eeh merge');
-  assert.equal(mergeCommand({ cliPublic: false }), 'node cli/index.js merge');
-  assert.equal(mergeCommand(), BRAND.cliPublic ? 'npx eeh merge' : 'node cli/index.js merge');
+  const pub = mergeCommands(5, { brand: { cliPublic: true, cli: BRAND.cli }, now: '2026-12-31' });
+  assert.deepEqual(pub, [
+    BRAND.cli + ' --humans 5 --now 2026-12-31 --days 90 --ledger --out laptop.json',
+    BRAND.cli + ' --humans 5 --now 2026-12-31 --days 90 --ledger --out server.json',
+    BRAND.cli + ' merge laptop.json server.json --humans 5'
+  ]);
+  const local = mergeCommands(5, { brand: { cliPublic: false }, now: '2026-12-31' });
+  assert.ok(local.every(l => l.startsWith('node cli/index.js ')));
 });
 
 for (const name of [REAL, 'solo-builder', 'empty']) {

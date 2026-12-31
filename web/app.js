@@ -1,8 +1,9 @@
 // Employee Equivalent Headcount
-// The page. Computes in the browser with the same core the CLI uses (../core/ee.js), no build step.
-// Hosting: GitHub Pages serves the repository root as is. The app lives at /web/ and reads ../core and ../schema
-// with relative paths only, so it works at any base path.
-// Other modules mount into empty sections: bench.js, map.js, gaps.js, leaderboard.js each export mount(el, result, profile).
+// The page. One address, two views behind the toggle (views.js): companies and countries.
+// Computes in the browser with the same core the CLI uses (../core/ee.js), no build step. The app lives at /web/ and reads
+// its neighbours through paths.js with relative paths only, so it works at any base path.
+// Each view boots the first time it shows, so the country data never loads for someone who only reads the companies view.
+// gaps.js, bench.js and leaderboard.js export mount(el, result, profile). They load when their disclosure opens.
 
 import { compute, fmt, DEPARTMENTS, DEPARTMENT_LABELS, GENERATOR } from '../core/ee.js';
 import { validate } from '../core/validate.js';
@@ -10,13 +11,20 @@ import { seal, check } from '../core/integrity.js';
 import { COPY, BRAND } from './copy.js';
 import { orgChart } from './orgchart.js';
 import { exportCard, download } from './share.js';
-import { esc } from './iso.js';
-import { examplesHtml } from './examples.js';
+import { esc, cube, PAL } from './iso.js';
+import { heroExampleHtml } from './examples.js';
+import { PATHS } from './paths.js';
+import { initViews } from './views.js';
+import { titleHtml, definitionHtml } from './shared.js';
+import { commandHtml, scanCommand, setTeam, teamSize } from './command.js';
+import { load as loadAgents, mount as mountAgents } from './agents.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const h = esc;
 const state = { params: null, baselines: null, schema: null, profile: null, result: null, measured: null, label: '', note: '', source: 'demo', humansByDept: null, gaps: null, examples: [] };
 const listeners = [];
+/** Smooth scroll, or a plain jump for people who ask for less motion. */
+export const scrollTo = el => el && el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 if (typeof window !== 'undefined') window.EEH = { state, COPY, BRAND, exportCard, download, onChange: fn => listeners.push(fn) };
 
 async function getJSON(path) {
@@ -32,13 +40,14 @@ function renderShell() {
   $('.skip').textContent = COPY.nav.skip;
   $('#mast').innerHTML = mastHtml();
   $('#foot').innerHTML = footHtml();
-  renderDiy();
 }
+
+const LOGO = `<svg viewBox="0 0 40 46" width="30" height="34" aria-hidden="true" focusable="false">${cube(20, 13, 20, PAL.agent, { sw: 2 })}</svg>`;
 
 /** Masthead as HTML. Pure, for the test. */
 export function mastHtml() {
-  return `<a class="logo" href="#main" aria-label="${h(BRAND.name)}"><b>${h(BRAND.short)}</b></a>
-    <nav aria-label="Sections"><a class="keep" href="#diy">${h(COPY.nav.diy)}</a></nav>`;
+  return `<a class="logo" href="./" aria-label="${h(BRAND.name)}">${LOGO}<b>${h(BRAND.short)}</b></a>
+    <nav aria-label="Sections"><a class="keep" href="./#measure" id="nav-measure">${h(COPY.nav.diy)}</a></nav>`;
 }
 
 /** Page footer as HTML: the method line and the licence. */
@@ -46,7 +55,7 @@ export function footHtml() {
   return `<div class="mid">${h(COPY.foot.credit)}<br><small>${h(COPY.foot.license)}</small></div>`;
 }
 
-// ---------- first screen: the question, one button, example org charts. Nothing else.
+// ---------- first screen: the question, the box that measures yours, one example. Nothing else.
 /** The quiet line over the org chart: whose work, the window, the range. Pure, for the test. */
 export function heroLine(r, source, _unused, label = '') {
   const w = COPY.hero.window, days = r.window.days;
@@ -62,30 +71,23 @@ export function heroLine(r, source, _unused, label = '') {
   return d.unchecked ? main + `<p class="hero-line">${h(COPY.result.uncheckedLine(d.unchecked, d.unchecked_band))}</p>` : main;
 }
 
-/** Two loose pen stripes under the pink name, offset and slightly wavy. Stretches with the text (preserveAspectRatio none). */
-const UNDERLINE = '<svg class="h1-ul" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-  '<path d="M2 6 C40 1 92 12 148 5 S248 1 298 7" stroke-width="3.2"/></svg>';
-
 /** The first screen as HTML. Pure, so the test can check it carries no scan specific number. */
-export function heroHtml(examples) {
-  return `<h1><span class="h1-lead">${h(COPY.hero.titleLead)}</span> <span class="h1-name">${h(COPY.hero.titleName)}${UNDERLINE}</span></h1>
-    <p class="hero-sub hero-lede">${h(COPY.hero.lede)}</p>
-    <div class="cta"><a class="btn" href="#diy">${h(COPY.hero.cta)}</a></div>
-    <p class="hero-sub">${h(COPY.hero.sub)}</p>
-    ${examplesHtml(examples, { pub: isPublic() })}`;
+export function heroHtml(examples, pub = isPublic()) {
+  return `${titleHtml(COPY.hero.titleLead, COPY.hero.titleName)}
+    <p class="hero-lede">${h(COPY.hero.lede)}</p>
+    <div class="start">${measureHtml(pub)}${heroExampleHtml(examples)}</div>`;
 }
 
 function renderHero() {
-  $('#hero').innerHTML = heroHtml(state.examples);
-  // anything laid out against the title runs again on resize, once the title exists
-  setTimeout(() => window.dispatchEvent(new Event('resize')), 500);
+  $('#hero').innerHTML = heroHtml(state.examples) + manualForm();
   document.querySelectorAll('#hero .ex').forEach(a => a.addEventListener('click', e => {
     const it = state.examples[+a.dataset.ex];
     if (!it) return;
     e.preventDefault();
     setProfile(it.profile, { label: it.ex.title, source: 'example' });
-    $('#org').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollTo($('#org'));
   }));
+  bindMeasure();
 }
 
 // ---------- what the number means: caveat, agreement, confidence, flags, ceiling, tokens, sources, then the method
@@ -94,8 +96,10 @@ function renderHow() {
   const flags = r.flags.map(fl => `<li>${h(fl.message)}</li>`);
   const ag = r.agreement || { label: 'none', ratio: null };
   const agText = (COPY.result.agreementLabel[ag.label] || ag.label) + (ag.ratio ? ' (' + fmt(ag.ratio) + 'x)' : '');
-  const methodUrl = isPublic() ? BRAND.method : BRAND.methodLocal, privacyUrl = isPublic() ? BRAND.privacy : BRAND.privacyLocal;
-  $('#how').innerHTML = `<div class="fig-h"><span class="n">${h(COPY.how.meaning.toUpperCase())}</span><span class="t">method ${h(r.method_version)}</span><span class="who">${h(state.label)}</span></div>
+  
+  const box = $('#how');
+  if (!box) return;
+  box.innerHTML = `<div class="fig-h"><span class="n">${h(COPY.how.meaning.toUpperCase())}</span><span class="t">method ${h(r.method_version)}</span><span class="who">${h(state.label)}</span></div>
     <div class="res">
       <div>
         <p class="caveat">${h(COPY.result.caveat)}</p>
@@ -119,7 +123,7 @@ function renderHow() {
     <p class="how-v">${h(COPY.how.versionNote)}</p>
     <p class="how-v">${h(COPY.how.disclosure)}</p>
     <p class="how-v">${h(COPY.how.versionNote12)}</p>
-    <div class="links"><a href="${h(methodUrl)}" rel="noopener">${h(COPY.how.method)}</a><a href="${h(privacyUrl)}" rel="noopener">${h(COPY.how.privacy)}</a>${isPublic() ? `<a href="${h(BRAND.repo)}" rel="noopener">${h(COPY.how.code)}</a>` : ''}</div>`;
+    <div class="links"><a href="${h(PATHS.methodCompanies)}" rel="noopener">${h(COPY.how.method)}</a><a href="${h(PATHS.privacy)}" rel="noopener">${h(COPY.how.privacy)}</a>${isPublic() ? `<a href="${h(BRAND.repo)}" rel="noopener">${h(COPY.how.code)}</a>` : ''}</div>`;
 }
 
 function claimText(id) {
@@ -149,14 +153,16 @@ function pageChart() {
     const fit = chartFit(avail, narrow && narrow.matches ? 1 : 2);
     return orgChart(state.result, { measured: state.measured, humansByDept: state.humansByDept, gaps: state.gaps, ...fit });
   }
-  return chart();
+  // on a wide screen the chart draws at about its own size, so the small labels go up to 16 px. The share cards keep chart().
+  return orgChart(state.result, { measured: state.measured, humansByDept: state.humansByDept, gaps: state.gaps, width: 1040, textScale: 1.15, minFont: 17 });
 }
 for (const m of [narrow, medium]) if (m) m.addEventListener('change', () => { if (state.result) renderOrg(); });
 
 function renderOrg() {
   const oc = pageChart();
   const wasOpen = !!(document.getElementById('compare') || {}).open;
-  $('#org').innerHTML = `<div class="fig-h"><span class="n">${h(COPY.org.figure)}</span><span class="t">${h(COPY.org.title)}</span><span class="mark">${h(BRAND.mark)}</span></div>
+  $('#org').innerHTML = `<div class="fig-h"><span class="n">${h(COPY.org.figure)}</span></div>
+    <h2>${h(COPY.org.heading(!['demo', 'example'].includes(state.source)))}</h2>
     ${heroLine(state.result, state.source, false, state.label)}
     <div id="org-svg">${oc.svg}</div>
     <div class="actions">
@@ -271,7 +277,7 @@ function renderCompare() {
     <table class="cmp"><thead><tr><th scope="col">${h(COPY.compare.colDept)}</th><th scope="col">EEH</th><th scope="col">${h(COPY.compare.colVs)}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
-// ---------- measure yours. 3 steps when the scanner is public (scan, load the file, result), 2 while it is private (type numbers in, result).
+// ---------- measure yours: the command, the result file, or rough numbers typed in.
 function manualForm() {
   const p = state.params;
   const countries = Object.keys(p.fte_hours_by_country.values).sort();
@@ -295,69 +301,50 @@ function manualForm() {
       ${deptFields}
       <div class="row"><button class="btn ghost" id="run-manual" type="button">${h(COPY.input.run)}</button></div>
       <div class="msg" id="msg-manual" role="status"></div>
-    </div></details>`;
+    </div></details>${waysHtml(isPublic())}`;
 }
 
-/** Number of steps in "Measure yours": 3 when the scanner is public, 2 while it is private. */
-export function diySteps(pub) { return pub ? 3 : 2; }
-
-/**
- * The "Measure yours" section as HTML. Pure, so the test can check both states of BRAND.cliPublic.
- * Public: 1 run the scan, 2 drop the file, 3 the result. Private: 1 type rough numbers in (opens the form), 2 the result.
- */
-export function diyHtml(pub, manual = '') {
-  const steps = [];
-  if (pub) {
-    steps.push(`<li class="step"><span class="num" aria-hidden="true">1</span><div><h3>${h(COPY.diy.step1)}</h3>
-       <div class="cmd"><code id="cli-cmd">${h(BRAND.cli)}</code><button class="copy" id="cli-copy" type="button">${h(COPY.diy.copy)}</button></div>
-       <p class="small">${h(COPY.diy.step1Note)}</p></div></li>`);
-    steps.push(`<li class="step drop" id="drop"><span class="num" aria-hidden="true">2</span><div><h3>${h(COPY.diy.step2)}</h3>
-        <label class="file">${h(COPY.diy.upload)}<input type="file" id="upload" accept="application/json,.json"></label>
-        <p class="small">${h(COPY.diy.drop)}</p>
-        <details class="paste"><summary>${h(COPY.diy.paste)}</summary>
-          <label for="paste">${h(COPY.input.pasteLabel)}</label>
-          <textarea id="paste" spellcheck="false" placeholder="${h(COPY.input.pastePlaceholder)}"></textarea>
-          <div class="row"><button class="btn ghost" id="run-paste" type="button">${h(COPY.input.run)}</button></div>
-        </details>
-        <div class="msg" id="msg-file" role="status"></div></div></li>`);
-  } else {
-    steps.push(`<li class="step"><span class="num" aria-hidden="true">1</span><div><h3><a href="#manual" class="open-manual">${h(COPY.diy.step1Manual)}</a></h3>
-       <p class="small">${h(COPY.diy.step1ManualNote)}</p></div></li>`);
-  }
-  steps.push(`<li class="step"><span class="num" aria-hidden="true">${steps.length + 1}</span><div><h3>${h(COPY.diy.step3)}</h3></div></li>`);
-  const tips = [
-    pub ? `<span><code>${h(COPY.diy.tipHumans)}</code></span>` : '',
-    pub ? `<span><code>${h(COPY.diy.tipExclude)}</code></span>` : '',
-    pub ? `<a href="${h(BRAND.skill)}" rel="noopener">${h(COPY.diy.tipAgent)}</a>` : '',
-    pub ? `<a href="#manual" class="open-manual">${h(COPY.diy.tipManual)}</a>` : '',
-    `<button class="linkish" id="run-demo" type="button">${h(COPY.diy.demo)}</button>`
-  ].filter(Boolean);
-  return `<h2>${h(COPY.diy.title(diySteps(pub)))}</h2>
-    <p class="diy-sub">${h(COPY.diy.sub)}</p>
-    <ol class="steps">${steps.join('')}</ol>
-    <p class="tips">${tips.join('<span class="dot" aria-hidden="true">·</span>')}</p>
-    ${manual}`;
+/** The action box next to the example. Pure. pub false leaves only the form where numbers are typed in. */
+export function measureHtml(pub) {
+  const manual = `<a class="btn${pub ? ' ghost' : ''} open-manual" href="#manual">${h(COPY.diy.manual)}</a>`;
+  if (!pub) return `<div class="act" id="measure"><h2>${h(COPY.diy.title)}</h2><p>${h(COPY.diy.manualOnly)}</p><div class="act-row">${manual}</div></div>`;
+  return `<div class="act" id="measure"><h2>${h(COPY.diy.title)}</h2>
+      <p>${h(COPY.diy.sub)}</p>
+      <div class="team"><label for="team">${h(COPY.diy.team)}</label><input type="number" id="team" min="1" step="1" value="${teamSize()}" inputmode="numeric" autocomplete="off" aria-describedby="team-msg"><span id="team-msg" role="status"></span></div>
+      <div class="cmd"><code id="cli-cmd" data-cmd="scan">${commandHtml(scanCommand())}</code><button class="copy" id="cli-copy" type="button">${h(COPY.diy.copy)}</button></div>
+      <div class="act-row"><label class="file"><input type="file" id="upload" accept="application/json,.json">${h(COPY.diy.upload)}</label>${manual}</div>
+      <p class="small">${h(COPY.diy.uploadNote)}</p>
+      <div class="msg" id="msg-file" role="status"></div></div>`;
 }
 
-function renderDiy() {
-  const pub = isPublic();
-  $('#diy').innerHTML = diyHtml(pub, manualForm());
-  if (pub) $('#cli-copy').addEventListener('click', copyCommand);
-  document.querySelectorAll('.open-manual').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const d = $('#manual'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const first = d.querySelector('input'); if (first) first.focus({ preventScroll: true });
-  }));
-  if (pub) bindDrop();
-  $('#run-demo').addEventListener('click', () => { history.replaceState(null, '', location.pathname); loadDemo().then(() => $('#org').scrollIntoView({ behavior: 'smooth', block: 'start' })); });
+/** Tips, the paste box and the way back to the example, in the disclosure under the form. */
+export function waysHtml(pub) {
+  return `<details class="manual" id="ways"><summary>${h(COPY.diy.moreTitle)}</summary><div class="body">
+      ${pub ? `<p class="tips"><code>${h(COPY.diy.tipExclude)}</code><a href="${h(BRAND.skill)}" rel="noopener">${h(COPY.diy.tipAgent)}</a></p>
+      <label for="paste">${h(COPY.diy.paste)}</label>
+      <textarea id="paste" spellcheck="false" placeholder="${h(COPY.input.pastePlaceholder)}"></textarea>
+      <div class="row"><button class="btn ghost" id="run-paste" type="button">${h(COPY.input.run)}</button></div>` : ''}
+      <p><button class="linkish" id="run-demo" type="button">${h(COPY.diy.demo)}</button></p></div></details>`;
+}
+
+function openManual() {
+  const d = $('#manual'); d.open = true; scrollTo(d);
+  const first = d.querySelector('input'); if (first) first.focus({ preventScroll: true });
+}
+
+function bindMeasure() {
+  document.querySelectorAll('.open-manual').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openManual(); }));
   $('#run-manual').addEventListener('click', runManual);
-}
-
-// step 2 when public: file picker, drag and drop, paste
-function bindDrop() {
+  $('#run-demo').addEventListener('click', () => { history.replaceState(null, '', location.pathname); loadDemo().then(() => scrollTo($('#org'))); });
+  if (!isPublic()) return;
+  $('#cli-copy').addEventListener('click', copyCommand);
+  // a half typed or wrong number keeps the last good command. Leaving the field puts that number back.
+  const team = $('#team'), note = ok => { team.setAttribute('aria-invalid', String(!ok)); $('#team-msg').textContent = ok ? '' : COPY.diy.teamBad; };
+  team.addEventListener('input', () => note(setTeam(team.value)));
+  team.addEventListener('change', () => { if (!setTeam(team.value)) { team.value = teamSize(); note(true); } });
   $('#run-paste').addEventListener('click', () => loadText($('#paste').value, '#msg-file'));
   $('#upload').addEventListener('change', async e => { const file = e.target.files[0]; if (file) loadText(await file.text(), '#msg-file'); });
-  const drop = $('#drop');
+  const drop = $('#measure');
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', async e => {
@@ -370,7 +357,7 @@ function bindDrop() {
 // copy the scanner command. Falls back to selecting the text when the clipboard is blocked.
 async function copyCommand() {
   const btn = $('#cli-copy'), code = $('#cli-cmd');
-  try { await navigator.clipboard.writeText(BRAND.cli); btn.textContent = COPY.diy.copied; }
+  try { await navigator.clipboard.writeText(scanCommand()); btn.textContent = COPY.diy.copied; }
   catch {
     const range = document.createRange(); range.selectNodeContents(code);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
@@ -393,7 +380,7 @@ function loadText(text, sel) {
   $(sel).className = 'msg';
   $(sel).textContent = sealed ? COPY.input.sealed : COPY.input.edited;
   setProfile(prof, { label: COPY.demo.yours, note: sealed ? '' : COPY.input.edited, source: 'yours' });
-  $('#org').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollTo($('#org'));
 }
 
 /** Build a sealed eeh.profile/1 from the manual form. Every typed number is self reported. */
@@ -440,7 +427,7 @@ function runManual() {
   if (!v.ok) return showErrors('#msg-manual', COPY.input.invalid, v.errors);
   $('#msg-manual').className = 'msg'; $('#msg-manual').textContent = '';
   setProfile(profile, { label: COPY.demo.manual, note: '', humansByDept, source: 'manual' });
-  $('#org').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollTo($('#org'));
 }
 
 // ---------- empty desks as ghost cubes. Uses the gap finder in ../core/gaps.js, skipped quietly when absent.
@@ -448,7 +435,7 @@ let gapMod;
 async function loadGaps() {
   if (gapMod !== undefined) return gapMod;
   try {
-    const [m, ref] = await Promise.all([import('../core/gaps.js'), getJSON('../core/reference-org.json')]);
+    const [m, ref] = await Promise.all([import('../core/gaps.js'), getJSON(PATHS.referenceOrg)]);
     gapMod = { m, ref };
   } catch { gapMod = null; }
   return gapMod;
@@ -470,21 +457,31 @@ async function computeGaps() {
   try { return ghostCounts(gm.m.findGaps(state.profile, state.result, gm.ref)); } catch { return null; }
 }
 
-// ---------- modules owned by other workers
-const MODULES = ['gaps', 'bench', 'map', 'leaderboard'];
-const loaded = {};
-async function mountModules() {
-  for (const name of MODULES) {
-    const el = document.getElementById(name);
-    if (!el) continue;
-    if (!(name in loaded)) {
-      try { loaded[name] = await import('./' + name + '.js'); } catch (e) { loaded[name] = null; console.warn(name, e); }
-    }
-    const m = loaded[name] || {};
-    const fn = m.mount || (m.default && m.default.mount) || (window[name] && window[name].mount);
-    if (typeof fn === 'function') { try { await fn(el, state.result, state.profile); } catch (e) { console.warn(name, e); } }
-  }
+// ---------- closed disclosures at the end of the companies view. A module loads when its disclosure first opens.
+/** id = the disclosure and its mount point. mod = the module that fills it (gaps.js fills #raise and #gaps). */
+export const MORE = [['raise', 'gaps'], ['gaps', 'gaps'], ['bench', 'bench'], ['leaderboard', 'leaderboard'], ['how', null]];
+/** The leaderboard stays out of the page until it has this many entries. */
+export const LEADERBOARD_MIN = 3;
+export function moreHtml() {
+  return `<h2>${h(COPY.more.title)}</h2>` + MORE.map(([id]) => `<details class="more" id="more-${id}"${id === 'leaderboard' ? ' hidden' : ''}><summary><span><b>${h(COPY.more[id][0])}</b><small>${h(COPY.more[id][1])}</small></span><svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div id="${id}"></div></details>`).join('');
 }
+const mounted = {};
+async function mountMore(id) {
+  const [, mod] = MORE.find(m => m[0] === id);
+  if (!mod) return renderHow();
+  // gaps.js draws both of its blocks in one go, so the second disclosure finds its content there already
+  const key = mod, el = document.getElementById(mod);
+  if (mounted[key] === state.result) return;
+  mounted[key] = state.result;
+  try { await (await import('./' + mod + '.js')).mount(el, state.result, state.profile); }
+  catch (e) { mounted[key] = null; el.textContent = COPY.errors.part; console.warn(mod, e); }
+}
+function renderMore() {
+  $('#more').innerHTML = moreHtml();
+  for (const [id] of MORE) document.getElementById('more-' + id).addEventListener('toggle', e => { if (e.target.open) mountMore(id); });
+  getJSON('data/leaderboard.json').then(b => { if ((b.entries || []).length >= LEADERBOARD_MIN) $('#more-leaderboard').hidden = false; }).catch(() => {});
+}
+const refreshMore = () => { for (const [id] of MORE) if (document.getElementById('more-' + id).open) mountMore(id); };
 
 // ---------- state
 function setProfile(profile, o = {}) {
@@ -496,9 +493,9 @@ function setProfile(profile, o = {}) {
   state.result = compute(profile, state.params, state.baselines);
   state.measured = compute(profile, state.params, state.baselines, { measuredOnly: true });
   state.gaps = null;
-  renderOrg(); renderHow();
+  renderOrg();
   computeGaps().then(g => { if (g && Object.keys(g).length && state.profile === profile) { state.gaps = g; renderOrg(); } });
-  mountModules();
+  refreshMore();
   listeners.forEach(fn => { try { fn(state); } catch { /* listener errors stay local */ } });
 }
 
@@ -508,8 +505,9 @@ async function loadExamples() {
     const data = await getJSON('data/examples.json');
     const items = [];
     for (const ex of data.examples || []) {
+      if (ex.tag === 'real' && !PATHS.founderScan) continue;
       let profile = ex.profile;
-      if (!profile) { try { profile = await getJSON('../' + ex.src); } catch { continue; } }
+      if (!profile) { try { profile = await getJSON(PATHS.example(ex.src)); } catch { continue; } }
       items.push({ ex, profile, result: compute(profile, state.params, state.baselines) });
     }
     return items;
@@ -517,30 +515,54 @@ async function loadExamples() {
 }
 
 async function loadDemo() {
-  try {
-    const prof = await getJSON('../schema/examples/david-real.json');
-    setProfile(prof, { label: COPY.demo.label, note: COPY.demo.note });
-  } catch {
-    // The open source copy ships without the maintainer's own scan, so the demo falls back to the illustrative solo builder.
-    const prof = await getJSON('../schema/examples/solo-builder.json');
-    setProfile(prof, { label: 'Solo builder, illustrative', note: 'An illustrative profile. Scan your own to replace it.' });
+  if (PATHS.founderScan) {
+    setProfile(await getJSON(PATHS.example('schema/examples/david-real.json')), { label: COPY.demo.label, note: COPY.demo.note });
+  } else {
+    setProfile(await getJSON(PATHS.example('schema/examples/solo-builder.json')), { label: COPY.demo.illustrative, note: COPY.demo.illustrativeNote, source: 'example' });
   }
 }
 
-async function boot() {
-  try {
-    [state.params, state.baselines, state.schema] = await Promise.all([getJSON('../core/params.json'), getJSON('../core/baselines.json'), getJSON('../schema/profile.schema.json')]);
-  } catch {
-    document.getElementById('main').textContent = COPY.errors.load;
-    return;
-  }
-  renderShell();
+let views = null, core = null;
+const loadCore = () => core || (core = Promise.all([getJSON(PATHS.params), getJSON(PATHS.baselines), getJSON(PATHS.schema)])
+  .then(([p, b, s]) => { state.params = p; state.baselines = b; state.schema = s; }));
+
+async function bootCompanies() {
+  await loadCore();
+  // the company figures: the chart, plus the one line the data adds to the definition
+  loadAgents().then(data => {
+    $('#defn').innerHTML = definitionHtml(state.params.fte_hours_year.value, { note: data.meta && data.meta.floors });
+    return mountAgents($('#companies'), { data });
+  }).catch(e => { $('#companies').textContent = COPY.errors.part; console.warn(e); });
+  $('#defn').innerHTML = definitionHtml(state.params.fte_hours_year.value);
   state.examples = await loadExamples();
-  renderHero();
+  renderHero(); renderMore();
   let shared = null;
   try { shared = decodeShare(location.hash); } catch { shared = null; }
   if (shared && validate(state.schema, shared.profile).ok) setProfile(shared.profile, { label: COPY.demo.shared, note: COPY.demo.sharedNote, humansByDept: shared.humansByDept, source: 'shared' });
   else await loadDemo();
+}
+
+async function bootCountries() {
+  await loadCore();
+  const m = await import('./countries.js');
+  await m.mount($('#view-countries'), { hours: state.params.fte_hours_year.value, scroll: scrollTo });
+}
+
+const BOOT = { companies: bootCompanies, countries: bootCountries }, booted = {};
+function showView(v) {
+  if (!booted[v]) booted[v] = BOOT[v]().catch(e => { document.getElementById('view-' + v).textContent = COPY.errors.load; console.warn(e); });
+  return booted[v];
+}
+
+function boot() {
+  renderShell();
+  views = initViews(showView);
+  views.start();
+  $('#nav-measure').addEventListener('click', e => {
+    e.preventDefault();
+    views.show('companies', { push: true });
+    booted.companies.then(() => scrollTo($('#measure')));
+  });
 }
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__EEH_NO_BOOT) boot();

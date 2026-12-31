@@ -12,8 +12,9 @@ const readText = p => fs.readFileSync(new URL(p, root), 'utf8');
 const DOCS = fs.readdirSync(new URL('docs/', root)).filter(f => f.endsWith('.md')).map(f => 'docs/' + f);
 const DATA = fs.readdirSync(new URL('web/data/', root)).filter(f => f.endsWith('.json')).map(f => 'web/data/' + f);
 export const FILES = [
-  'web/copy.js', 'web/meta.js', 'web/bench.js', 'web/agents.js', 'web/examples.js', 'web/map.js', 'web/gaps.js', 'web/recs.js', 'cli/index.js',
+  'web/copy.js', 'web/meta.js', 'web/bench.js', 'web/agents.js', 'web/examples.js', 'web/countries.js', 'web/views.js', 'web/shared.js', 'web/bars.js', 'web/paths.js', 'web/app.js', 'web/gaps.js', 'web/recs.js', 'cli/index.js',
   'core/reference-org.json', 'README.md', 'CONTRIBUTING.md', 'countries/method.html',
+  'companies/data/statements.json', 'companies/ranking.js', 'companies/data/companies.js',
   ...DOCS, ...DATA
 ];
 

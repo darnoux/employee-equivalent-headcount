@@ -14,6 +14,8 @@ import { parsePatch } from '../cli/scan-codex.js';
 import { tally } from '../cli/scan-pages.js';
 import { classifyTool, deptFromWords } from '../cli/classify.js';
 import { scanFile } from '../cli/scan-claude.js';
+import { GitScanner } from '../cli/scan-git.js';
+import { scanTmp } from '../scripts/lib/scan-tmp.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = path.join(ROOT, 'test', 'fixtures');
@@ -28,8 +30,7 @@ function sh(cmd, args, opts) {
 }
 
 function buildHome() {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'eeh-home-'));
-  const real = fs.realpathSync(home);
+  const real = scanTmp('eeh-home-');
   const repo = path.join(real, 'CanaryRepoZeta');
   fs.mkdirSync(path.join(repo, 'src'), { recursive: true });
   fs.mkdirSync(path.join(repo, 'test'), { recursive: true });
@@ -155,6 +156,16 @@ test('--include-tmp reads temp projects', () => {
   assert.equal(r.r.status, 0, r.r.stderr);
   const p = JSON.parse(fs.readFileSync(r.out, 'utf8'));
   assert.equal(p.agents.sessions, 2);
+});
+
+test('repos under /tmp stay out of the scan unless --include-tmp is set', { skip: !fs.existsSync('/tmp') }, () => {
+  const repo = fs.mkdtempSync('/tmp/eeh-skip-');
+  try {
+    fs.mkdirSync(path.join(repo, '.git'));
+    const found = includeTmp => { const g = new GitScanner({ since: new Date(0), includeTmp, exclude: ['eeh-skip-'] }); g.add([repo]); return g.stats.reposFound; };
+    assert.equal(found(false), 0);
+    assert.equal(found(true), 1);
+  } finally { fs.rmSync(repo, { recursive: true, force: true }); }
 });
 
 test('the CLI imports no network module and starts only git', () => {

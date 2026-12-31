@@ -12,7 +12,7 @@ import { check } from '../core/integrity.js';
 import { COPY } from '../web/copy.js';
 import { orgChart, plan, pickUnit, cubesFor } from '../web/orgchart.js';
 import { cardSVG, footer } from '../web/share.js';
-import { encodeShare, decodeShare, buildManualProfile, ghostCounts, cardOptions, chartFit, diyHtml, diySteps, mastHtml, footHtml, heroLine, heroHtml } from '../web/app.js';
+import { encodeShare, decodeShare, buildManualProfile, ghostCounts, cardOptions, chartFit, measureHtml, waysHtml, moreHtml, LEADERBOARD_MIN, MORE, mastHtml, footHtml, heroLine, heroHtml } from '../web/app.js';
 import { headMeta } from '../web/meta.js';
 import { BRAND, SITE_URL } from '../web/copy.js';
 import { existsSync as __exists } from 'node:fs';
@@ -62,13 +62,13 @@ test('masthead, footer and hero line carry no author and no outside link', () =>
   for (const html of [mastHtml(), footHtml(), heroLine(result, 'demo', false)]) {
     assert.ok(!/David|Arnoux|heyarnoux|<img|https?:/.test(html), html);
   }
-  assert.ok(mastHtml().includes('href="#diy"'), 'Measure yours stays');
+  assert.ok(mastHtml().includes('id="nav-measure"'), 'Measure yours stays');
   assert.ok(footHtml().includes(COPY.foot.license));
 });
 
 test('web sources carry no author name, personal site, book link or repost line', () => {
   for (const f of ['copy.js', 'app.js', 'share.js', 'meta.js', 'index.html', 'gaps.js', 'recs.js', 'leaderboard.js']) {
-    const src = readFileSync(join(root, 'web', f), 'utf8');
+    const src = readFileSync(join(root, 'web', f), 'utf8').split(SITE_URL).join(''); // the address of the live page is the one exception
     assert.ok(!/Arnoux|heyarnoux|thegtmos|repost|headshot/.test(src), f);
   }
 });
@@ -80,7 +80,7 @@ test('index.html head text matches web/meta.js', () => {
   assert.ok(html.includes('og:title" content="' + m.ogTitle + '"'));
   assert.ok(html.includes('og:description" content="' + m.ogDescription + '"'));
   assert.equal(/name="author"/.test(html), !!m.author);
-  assert.ok(!/Arnoux|heyarnoux/.test(html), 'no author in index.html');
+  assert.ok(!/Arnoux|heyarnoux/.test(html.split(SITE_URL).join('')), 'no author in index.html');
 });
 
 test('cube unit keeps the chart at 60 cubes or fewer', () => {
@@ -201,8 +201,8 @@ test('index.html has a strict CSP, no generator tag and no third-party loads', (
   assert.ok(!/name="generator"/i.test(html));
   assert.ok(!/<script[^>]+src="https?:/i.test(html), 'no external scripts');
   assert.ok(!/<link[^>]+rel="(stylesheet|preload|icon|modulepreload)"[^>]+href="https?:/i.test(html), 'no external styles or fonts');
-  for (const id of ['bench', 'map', 'gaps', 'leaderboard']) assert.ok(html.includes(`<section id="${id}"></section>`));
-  for (const f of ['app.js', 'iso.js', 'orgchart.js', 'share.js', 'copy.js']) {
+  for (const id of ['hero', 'companies', 'org', 'more']) assert.match(html, new RegExp('<section class="[a-z]+" id="' + id + '"></section>'));
+  for (const f of ['app.js', 'iso.js', 'orgchart.js', 'share.js', 'copy.js', 'agents.js', 'countries.js', 'bars.js', 'views.js', 'shared.js', 'paths.js']) {
     const src = readFileSync(join(root, 'web', f), 'utf8');
     assert.ok(!/fetch\(['"`]https?:/.test(src), f + ' makes no remote fetch');
     assert.ok(!/style="/.test(src), f + ' sets no inline style attribute');
@@ -238,35 +238,26 @@ test('masthead prints the short name once', () => {
   assert.equal((logo.match(/BRAND\.(short|mark)/g) || []).length, 1, logo);
 });
 
-test('repository stays private: no command and no GitHub links until cliPublic is true', () => {
-  assert.equal(BRAND.cliPublic, false);
-  const src = readFileSync(join(root, 'web/app.js'), 'utf8');
-  for (const k of ['BRAND.repo', 'h(BRAND.cli)', 'BRAND.skill', 'BRAND.method :']) {
-    const lines = src.split('\n');
-    lines.forEach((l, i) => { if (l.includes(k)) assert.ok(/\bpub\b|isPublic\(\)/.test(lines.slice(Math.max(0, i - 2), i + 1).join(' ')), 'gated: ' + l.trim()); });
-  }
-  const lb = readFileSync(join(root, 'web/leaderboard.js'), 'utf8');
-  assert.ok((lb.match(/submitPanel\(profile\)/g) || []).every(() => true) && lb.includes('BRAND.cliPublic ? [submitPanel(profile)]'));
+test('cliPublic is on: the command, the copy button, the file picker and rough numbers sit in one box', () => {
+  assert.equal(BRAND.cliPublic, true);
+  const html = measureHtml(true);
+  assert.ok(html.includes('<code id="cli-cmd" data-cmd="scan"><span class="cl">npx github:darnoux/employee-equivalent-headcount <span class="fl">--humans</span> 1</span></code>') && html.includes('id="cli-copy"'));
+  assert.ok(html.indexOf('cli-cmd') < html.indexOf('open-manual'), 'the command comes first');
+  assert.ok(html.includes('id="upload"') && waysHtml(true).includes('id="paste"') && waysHtml(true).includes('id="run-demo"'));
 });
 
-test('cliPublic false: step 1 opens the manual form, the file drop is hidden, 2 steps', () => {
-  const html = diyHtml(false, '<details class="manual" id="manual"></details>');
-  assert.equal(diySteps(false), 2);
-  assert.ok(html.includes('Measure yours in 2 steps'));
-  assert.match(html, /<span class="num"[^>]*>1<\/span><div><h3><a href="#manual" class="open-manual">Type rough numbers in\.<\/a><\/h3>/);
-  assert.equal((html.match(/class="num"/g) || []).length, 2);
-  assert.ok(html.includes('aria-hidden="true">2</span><div><h3>Your number'), 'step 2 is the result');
-  for (const gone of ['id="drop"', 'id="upload"', 'id="paste"', 'cli-cmd', 'github', BRAND.cli]) assert.ok(!html.includes(gone), 'hidden: ' + gone);
-  assert.ok(html.includes('id="manual"') && html.includes('id="run-demo"'));
+test('cliPublic off: only the form for rough numbers, no command and no GitHub link', () => {
+  const html = measureHtml(false) + waysHtml(false);
+  for (const gone of ['id="upload"', 'id="paste"', 'cli-cmd', 'github', BRAND.cli]) assert.ok(!html.includes(gone), 'hidden: ' + gone);
+  assert.ok(html.includes('open-manual') && html.includes('id="run-demo"'));
 });
 
-test('cliPublic true: the 3 steps come back (scan, drop the file, result)', () => {
-  const html = diyHtml(true);
-  assert.equal(diySteps(true), 3);
-  assert.ok(html.includes('Measure yours in 3 steps'));
-  assert.equal((html.match(/class="num"/g) || []).length, 3);
-  for (const k of ['id="cli-cmd"', BRAND.cli, 'id="drop"', 'id="upload"', 'id="paste"', COPY.diy.tipManual]) assert.ok(html.includes(k), 'shown: ' + k);
-  assert.ok(html.indexOf('cli-cmd') < html.indexOf('id="drop"'));
+test('the extras are closed disclosures and the leaderboard waits for three entries', () => {
+  const html = moreHtml();
+  assert.equal((html.match(/<details class="more"/g) || []).length, MORE.length);
+  assert.ok(!/<details[^>]* open/.test(html), 'all closed');
+  assert.match(html, /id="more-leaderboard" hidden>/);
+  assert.equal(LEADERBOARD_MIN, 3);
 });
 
 test('index.html absolute URLs all come from SITE_URL', () => {

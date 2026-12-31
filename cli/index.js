@@ -31,6 +31,8 @@ Usage: eeh [options]
        eeh merge <profile.json> <profile.json> ... [--out <file>] [--humans <n>]
 
   --days <n>          window in days back from today (default 90)
+  --now <date>        last day of the window, like 2026-12-30 (default today). Use the same --now and --days
+                      on every machine you want to merge
   --humans <n>        people on the team (default 1, in a merge the largest one in the profiles)
   --archetype <a>     solo_builder, agency or saas_startup
   --country <ISO3>    use that country's OECD hours per worker (default OECD average)
@@ -50,19 +52,19 @@ Keeps counts only. Nothing leaves your machine.
 eeh merge combines scans from several machines. Scan every machine over the same dates with --ledger, copy
 each profile with its .ledger.json file to one machine, then run eeh merge on the profiles. Profiles that cover
 different windows are refused. Sessions, subagent runs, tool calls, commits and pull requests count once. A page
-written in an agent session counts once by its hashed path. Bulk page counts from git travel with their commit.
+written in an agent session counts once by its hashed path, so two folder paths count as two pages. Bulk page counts from git travel with their commit.
 Give the team size with --humans. Without it the merge uses the largest one in the profiles and says so.
 It writes eeh-merged.json and eeh-merged.ledger.json.`;
 
 export function parseArgs(argv) {
-  const o = { days: 90, humans: 1, out: 'eeh-profile.json', report: null, ledger: null, includeTmp: false, exclude: [], git: true, codex: true, quiet: false,
+  const o = { days: 90, humans: 1, humansGiven: false, out: 'eeh-profile.json', report: null, ledger: null, includeTmp: false, exclude: [], git: true, codex: true, quiet: false,
     claudeDir: null, codexDir: null, home: null, now: null, threads: null, archetype: null, country: null, help: false, blameBudget: 100 };
   const need = (i, f) => { if (i + 1 >= argv.length) throw new Error(f + ' needs a value'); return argv[i + 1]; };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     switch (a) {
       case '--days': o.days = +need(i, a); i++; break;
-      case '--humans': o.humans = +need(i, a); i++; break;
+      case '--humans': o.humans = +need(i, a); o.humansGiven = true; i++; break;
       case '--archetype': o.archetype = need(i, a); i++; break;
       case '--country': o.country = need(i, a).toUpperCase(); i++; break;
       case '--out': o.out = need(i, a); i++; break;
@@ -295,6 +297,7 @@ export async function run(o, io = { out: s => process.stdout.write(s), err: s =>
   if (reportPath) lines.push(`  Report written to ${shown(reportPath)}.`);
   if (ledgerPath) lines.push(`  Merge ledger written to ${shown(ledgerPath)}, for eeh merge. ${LEDGER_PRIVACY}`);
   lines.push('  Nothing was sent anywhere.');
+  if (!o.humansGiven) lines.push('  Team size is 1, because --humans was not given. For a team, run again with --humans <n>.');
   lines.push('');
   io.out(lines.join('\n') + '\n');
   return { ok: true, profile, result, ranked, secs, debug: { claude: { files: claude.filesTotal, ok: claude.filesOk, bytes: claude.bytes, skippedTmp: claude.skippedTmp, skippedBig: claude.skippedBig }, git: git && Object.fromEntries(Object.entries(git).filter(([, x]) => typeof x !== 'object')), codex: codex && { sessions: codex.sessions, files: codex.filesTotal } } };

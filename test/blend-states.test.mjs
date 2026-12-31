@@ -128,23 +128,18 @@ test('the compare table labels an output-only row as the unchecked output readin
   assert.equal(COPY.compare.uncheckedLabel, 'Unchecked output reading');
 });
 
-// ---------- company data: one headcount per company, bands hold, logos exist
-const agents = read('web/data/agents.json'), companies = read('web/data/companies.json'), research = read('docs/research/agents-famous.json');
-const SAME = { google: 'alphabet' };
-test('one headcount per company across agents.json, companies.json and the research file', () => {
-  for (const c of agents.companies) {
-    const m = companies.companies.find(x => x.id === (SAME[c.id] || c.id));
-    if (m) assert.equal(m.headcount.value, c.humans, c.id + ' agents.json vs companies.json');
-    const rr = research.companies.find(x => (x.company || '').split(' ')[0].toLowerCase() === c.name.split(' ')[0].toLowerCase());
-    if (rr) assert.equal(rr.humans, c.humans, c.id + ' agents.json vs docs/research/agents-famous.json');
-  }
+// ---------- company data: dated headcounts, bands hold, logos exist
+const agents = read('web/data/agents.json'), companies = read('web/data/companies.json');
+// The agent chart takes the staff closest to its statement, the revenue chart the staff closest to its revenue figure. Both print the date.
+test('each chart keeps its own dated headcount', () => {
+  for (const c of agents.companies) assert.match(c.humans_note, /\b20\d\d\b|this fall/, c.id + ' staff note gives a date');
+  for (const m of companies.companies) assert.ok(m.headcount.date, m.id);
+  assert.equal(agents.companies.find(c => c.id === 'google').humans, 194668);
+  assert.equal(companies.companies.find(c => c.id === 'alphabet').headcount.value, 204757);
   const oa = companies.companies.find(x => x.id === 'openai');
   assert.equal(oa.headcount.value, 4500);
   assert.equal(oa.headcount.high, null, 'no tracker range that shows another headcount');
   assert.ok(oa.headcount.src.some(u => /bloomberg|fortune/.test(u)), 'cites the FT report');
-  const md = fs.readFileSync(new URL('docs/research/agents-famous.md', root), 'utf8');
-  assert.match(md, /\| Google \| 204,757 \|/);
-  assert.match(md, /\| OpenAI \| 4,500 \|/);
 });
 
 test('every company mid sits inside its band, Klarna included', () => {
@@ -165,12 +160,13 @@ test('company cards: local logo files or a plain wordmark, the notice and the un
       const svg = fs.readFileSync(new URL('web/' + c.logo, root), 'utf8');
       assert.match(svg, /^<svg [^>]*viewBox="0 0 24 24"/);
       assert.ok(!/<script|href=|style=/.test(svg), c.id + ' logo is plain');
-      assert.ok(html.includes('src="' + c.logo + '"'), c.id);
-    } else assert.ok(logoHtml(c).includes('class="ag-name ag-word"'), c.id + ' wordmark');
+      // a mark, or no image at all when the file only spells the name
+      assert.equal(html.includes('src="' + c.logo + '"'), logoHtml(c) !== '', c.id);
+    } else assert.equal(logoHtml(c), '', c.id + ' has no image');
+    assert.ok(html.includes('<span>' + c.name), c.id + ' name');
   }
   assert.ok(html.includes('Logos belong to their owners. No affiliation.'));
-  assert.ok(html.includes('No logs were scanned, so by our own rules these are unchecked readings.'));
-  assert.ok(html.includes('Our guesses of Employee Equivalent Headcount at well-known companies'));
+  assert.ok(html.includes('We scanned none of these companies.'));
   assert.ok(!/>x\d/.test(html), 'no x10 label');
   assert.ok(!/https?:\/\/(?!www\.|[a-z0-9.-]+\/)/.test(html.match(/src="[^"]*"/g).join(' ')), 'no remote image');
   assert.ok(!html.match(/src="[^"]*"/g).some(s => /^src="https?:/.test(s)), 'no hotlinked logo');
@@ -197,7 +193,7 @@ function fakeDom() {
   return { doc, Node };
 }
 
-test('the mounted gaps section and the raise list carry no author name', async () => {
+test('the mounted gaps section and the raise list carry no author name outside the command', async () => {
   const { doc, Node } = fakeDom();
   const store = {};
   globalThis.document = doc;
@@ -209,7 +205,7 @@ test('the mounted gaps section and the raise list carry no author name', async (
       const profile = read('schema/examples/' + name + '.json');
       const el = new Node('section'), raiseEl = new Node('section');
       await mount(el, run(profile), profile, { ref, params, recs: read('web/data/recs.json'), raiseEl });
-      const all = el.text() + ' ' + raiseEl.text();
+      const all = (el.text() + ' ' + raiseEl.text()).split(BRAND.cli).join('');
       assert.ok(all.length > 2000, name + ' rendered');
       assert.ok(!/David|Arnoux|heyarnoux|his own/i.test(all), name + ': ' + (all.match(/.{40}(David|Arnoux|heyarnoux|his own).{40}/i) || [''])[0]);
       assert.ok(all.includes('The reference mix is our opinion. No survey backs it.'));
