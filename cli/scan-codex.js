@@ -48,6 +48,7 @@ export function scanCodex({ root, cutoff, until = Infinity, exclude = [], ledger
   if (!agg.root_found) return agg;
   const files = list(root, cutoff);
   agg.filesTotal = files.length;
+  const callIds = new Set();
   for (const f of files) {
     let txt;
     try {
@@ -60,6 +61,7 @@ export function scanCodex({ root, cutoff, until = Infinity, exclude = [], ledger
     const ts = [];
     const votes = {};
     const fileArts = [];
+    const fileIds = [];
     let fileLines = 0, fileCalls = 0, sessionId = '';
     let lastUsage = null, cwd = '', excluded = false, any = false;
     for (const l of txt.split('\n')) {
@@ -80,6 +82,7 @@ export function scanCodex({ root, cutoff, until = Infinity, exclude = [], ledger
       if (p.type === 'token_count' && p.info && p.info.total_token_usage) { lastUsage = p.info.total_token_usage; continue; }
       if (p.type !== 'function_call' && p.type !== 'custom_tool_call') continue;
       agg.toolCalls++; fileCalls++;
+      if (p.call_id) { fileIds.push('codex:' + p.call_id); if (callIds.has(p.call_id)) agg.toolCalls--; else callIds.add(p.call_id); }
       const name = String(p.name || '');
       let input = p.input;
       if (input === undefined && typeof p.arguments === 'string') { try { input = JSON.parse(p.arguments); } catch { input = p.arguments; } }
@@ -122,7 +125,7 @@ export function scanCodex({ root, cutoff, until = Infinity, exclude = [], ledger
     else for (const [d, v] of Object.entries(votes)) fileMs[d] = act * v / tot;
     for (const [d, v] of Object.entries(fileMs)) agg.deptMs[d] = (agg.deptMs[d] || 0) + v;
     // The session id from session_meta, else the file name. Kept in memory, hashed before the ledger is written.
-    if (agg.items) agg.items.push({ kind: 'codex', rawId: 'codex:' + (sessionId || path.basename(f).replace(/\.jsonl(\.zst)?$/, '')), sub: false, deptMs: fileMs, tokens: lastUsage ? Number(lastUsage.output_tokens) || 0 : 0, toolCalls: fileCalls, tools: [[null, fileArts, fileLines]] });
+    if (agg.items) agg.items.push({ kind: 'codex', rawId: 'codex:' + (sessionId || path.basename(f).replace(/\.jsonl(\.zst)?$/, '')), sub: false, deptMs: fileMs, tokens: lastUsage ? Number(lastUsage.output_tokens) || 0 : 0, toolCalls: fileCalls, tools: [[null, fileArts, fileLines], ...fileIds.map(id => [id, [], 0])] });
   }
   return agg;
 }

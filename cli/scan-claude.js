@@ -94,8 +94,8 @@ export async function scanFile(file, cutoff, exclude = [], meta = null, until = 
         if (c.dept) r.votes[c.dept] = (r.votes[c.dept] || 0) + 1;
         const fp = b.input && (b.input.file_path || b.input.path);
         if (fp && typeof fp === 'string' && fp.startsWith('/') && writeDirs.size < 400 && /^(Write|Edit|MultiEdit)$/.test(b.name)) writeDirs.add(path.dirname(fp));
-        // Compact tool record: [toolUseId, artifacts, codeLines, codeExt]
-        if (c.arts.length || c.codeLines) r.tools.push([b.id || null, c.arts, c.codeLines]);
+        // Compact tool record: [toolUseId, artifacts, codeLines]. Calls without output stay in the list, so an id seen twice counts once.
+        if (b.id || c.arts.length || c.codeLines) r.tools.push([b.id || null, c.arts, c.codeLines]);
       }
     }
   } catch { r.ok = false; }
@@ -177,7 +177,7 @@ export async function scanClaude({ root, cutoff, until = Infinity, includeTmp = 
     for (const [id, out] of r.usage) { const p = agg.usage.get(id); if (p === undefined || out > p) agg.usage.set(id, out); }
     agg.toolCalls += r.toolCount; agg.spawns += r.spawns;
     for (const [id, arts, lines] of r.tools) {
-      if (id) { if (agg.toolIds.has(id)) continue; agg.toolIds.add(id); }
+      if (id) { if (agg.toolIds.has(id)) { agg.toolCalls--; continue; } agg.toolIds.add(id); }
       agg.codeLines += lines;
       for (const a of arts) agg.artifacts.push(a);
     }
