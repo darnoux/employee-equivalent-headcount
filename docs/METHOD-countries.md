@@ -9,6 +9,7 @@ The full page with every table, input and source is `countries/method.html`. Ope
 - The 24 estimated economies add up to about **11.1 million AI employees** (low 6.2M, high 19.4M). Assisted work is 10.5M. Agents working on their own are about 0.64M.
 - Over the 34 named scenarios that sum runs from 7.8M to 18M.
 - The US is first of the 24 in every scenario, with about 4.2M AI employees, 2.4 for every 100 full time workers.
+- Every per 100 figure is per 100 full time workers. A full time worker is a full time equivalent of 1,736 paid hours a year.
 - China gets a range, 2.2M to 16M. So does India, 0.45M to 8.3M. Their order against the US stays open.
 - The basis line is Q2 2026 savings rate, 2025 employment and modelled 2026 agent spend.
 
