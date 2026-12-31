@@ -36,7 +36,7 @@ EEH is people plus AI employees. The AI part is a quantity based capacity estima
 
 ## Well-known companies
 
-The company figures (Klarna, Stripe, Spotify and others) are outside-in. Nobody scanned these companies. Each figure turns public statements about one agent program or one function into AI employees. A program counts when it ran on a large language model at the date of the statement. They never share an axis with a scan result. AI employees and agent FTE mean the same thing.
+The company figures (Klarna, Stripe, Spotify and others) are outside-in. Nobody scanned these companies. Each figure turns public statements about one agent program or one function into AI employees. A program counts when it ran on a large language model at the date of the statement. The sources we opened for Block, Shopify and Fin do not say this in so many words. At MVB Bank it holds for 30 of the 37 digital workers. They never share an axis with a scan result. AI employees and agent FTE mean the same thing.
 
 Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank.
 
