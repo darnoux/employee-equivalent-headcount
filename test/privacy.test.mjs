@@ -75,7 +75,7 @@ async function traced(fn) {
   const orig = {};
   for (const [k, op] of Object.entries(ops)) {
     orig[k] = fs[k];
-    fs[k] = function (p, ...rest) { if (typeof p === 'string') seen.push([op, path.resolve(p)]); return orig[k].call(this, p, ...rest); };
+    fs[k] = function (p, ...rest) { if (typeof p === 'string') seen.push([k === 'openSync' && /[wa]/.test(String(rest[0] ?? 'r')) ? 'write' : op, path.resolve(p)]); return orig[k].call(this, p, ...rest); };
   }
   try { await fn(); } finally { for (const k of Object.keys(ops)) fs[k] = orig[k]; }
   return seen;
@@ -92,6 +92,8 @@ test('the scanner only touches paths listed in the PRIVACY.md allowlist', () => 
   const rules = allowlist().map(r => ({ ...r, re: toRegex(r.pattern, H.home) }));
   const bad = [];
   for (const [op, p] of SEEN) {
+    // Node 18 opens a file through fs.openSync when it writes one. The only file the scanner may write is its own output.
+    if (op === 'write') { if (p !== path.join(OUT, 'p.json')) bad.push(op + ' ' + p); continue; }
     const ok = rules.some(r => r.re.test(p) && (op === 'stat' || op === 'check' || r.kind === op));
     if (!ok) bad.push(op + ' ' + p.replace(H.home, '~'));
   }
