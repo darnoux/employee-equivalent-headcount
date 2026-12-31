@@ -8,7 +8,7 @@ import { VIEWS, viewOf, viewSearch, tabsHtml, initViews } from '../web/views.js'
 import { agentsHtml, agentRows } from '../web/agents.js';
 import { countriesHtml, rankingHtml, countryHtml, totalHtml, countryRows, parsePublic, insight, short } from '../web/countries.js';
 import { definitionHtml } from '../web/shared.js';
-import { sig2 } from '../web/bars.js';
+import { sig2, barSvg, axisSvg, logAxis } from '../web/bars.js';
 
 const root = new URL('..', import.meta.url);
 const text = p => fs.readFileSync(new URL(p, root), 'utf8');
@@ -151,6 +151,13 @@ test('no figure is typed in the copy of either view', () => {
   const allowed = /\b(per |every )100\b|FIGURE \d|2025 and 2026|Q4/gi; // the unit, the figure label, the years of the statements
   for (const s of [...walk(COPY.agents), ...walk(COPY.countries), ...walk(COPY.views)]) assert.ok(!/\d/.test(String(s).replace(allowed, '')), 'typed figure: ' + s);
   for (const c of agents.companies) assert.ok(!text('web/copy.js').includes("'" + c.name + "'"), c.name + ' typed in copy.js');
+});
+
+test('bars and axes carry names of their own, a browser extension that styles .bar cannot shrink them', () => {
+  const ax = logAxis([1, 50]);
+  assert.match(barSvg({ low: 1, mid: 10, high: 50 }, ax), /^<svg class="eeh-bar" /);
+  assert.match(axisSvg(ax, String), /^<svg class="eeh-axis" /);
+  assert.doesNotMatch(text('web/book.css'), /\.(bar|axis)(?![\w-])/);
 });
 
 test('the old country map is gone from the page', () => {

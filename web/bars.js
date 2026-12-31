@@ -39,7 +39,7 @@ export function barSvg(b, ax, o = {}) {
   const grid = ax.ticks.map(t => `<line x1="${pc(ax.pos(t))}" x2="${pc(ax.pos(t))}" y1="0" y2="${H}" stroke="${COL.line}" stroke-width="1"/>`).join('');
   const cap = y => `<line x1="0" x2="0" y1="${f(y - 5)}" y2="${f(y + 5)}"/>`;
   const whisk = (sw, c) => `<g stroke="${c}" stroke-width="${sw}" stroke-linecap="round"><line x1="${xl}" x2="${xh}" y1="${f(cy)}" y2="${f(cy)}"/><svg x="${xl}" overflow="visible">${cap(cy)}</svg><svg x="${xh}" overflow="visible">${cap(cy)}</svg></g>`;
-  return `<svg class="bar" width="100%" height="${H}" aria-hidden="true" focusable="false">` +
+  return `<svg class="eeh-bar" width="100%" height="${H}" aria-hidden="true" focusable="false">` +
     (o.hatch ? `<defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${hat.bg}"/><line x1="0" y1="0" x2="0" y2="7" stroke="${hat.line}" stroke-width="3"/></pattern></defs>` : '') +
     grid +
     `<g stroke="${st}" stroke-width="1.3" stroke-linejoin="round">` +
@@ -51,7 +51,7 @@ export function barSvg(b, ax, o = {}) {
 
 /** The axis labels under a set of bars. fmt turns a tick value into text. */
 export function axisSvg(ax, fmt, size = 16) {
-  return `<svg class="axis" width="100%" height="24" aria-hidden="true" focusable="false">` + ax.ticks.map((t, i) =>
+  return `<svg class="eeh-axis" width="100%" height="24" aria-hidden="true" focusable="false">` + ax.ticks.map((t, i) =>
     `<text x="${pc(ax.pos(t))}" y="17" font-family="Geist Mono" font-weight="500" font-size="${size}" fill="${COL.ink3}" text-anchor="${i ? 'middle' : 'start'}">${fmt(t)}</text>`).join('') + '</svg>';
 }
 
