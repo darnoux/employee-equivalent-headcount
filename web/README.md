@@ -32,7 +32,7 @@ The page runs under `default-src 'self'`, plus `data:` and `blob:` for images an
 | `index.html` | The shell: the toggle, the two panels, the links for readers without JavaScript. |
 | `app.js` | Loads params, baselines and schema, then draws the companies view: the command box, one example, the company chart, the org chart and the closed disclosures. Paste, upload or type a profile in, or open a share link. The example is `solo-builder.json`, the maintainer's own scan is not published here. Exposes `window.EEH`. |
 | `views.js` | The toggle: tabs, keyboard, address, title and back button. |
-| `agents.js` | The company chart. Rows with `ranked: true` get a rank, the rest sit in their own block A to Z. |
+| `agents.js` | The company chart. Rows with `ranked: true` get a rank, the rest sit in the same list with an asterisk and no number. A switch sorts by total or per 100 staff. |
 | `countries.js` | The countries view: total, ranking with a total or per 100 switch, country picker, the two chart images. |
 | `bars.js` | The bar with its low to high whisker, the log axis and the "for every 100" cube picture. |
 | `command.js` | Every scanner command on the page, built from the "People on your team" field. |

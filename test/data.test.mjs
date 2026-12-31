@@ -194,14 +194,12 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   assert.equal(companies.companies.find(c => c.id === 'openai').headcount.value, 4500);
   // ranking and markup
   const rows = agentRows(ag);
-  assert.equal(rows.ranked[0].c.id, 'klarna');
-  for (let i = 1; i < rows.ranked.length; i++) assert.ok(rows.ranked[i - 1].p.mid >= rows.ranked[i].p.mid, 'sorted by agent FTE per 100');
   const html = agentsHtml(ag);
   assert.ok(!/style=/.test(html), 'no inline style under the CSP');
   assert.equal((html.match(/<li class="co[ "]/g) || []).length, ag.companies.length);
   assert.equal((html.match(/<li class="co co-un/g) || []).length, hatched.length);
   const order = [...html.matchAll(/data-id="([a-z]+)"/g)].map(m => m[1]);
-  assert.deepEqual(order, [...rows.ranked, ...rows.unranked].map(r => r.c.id), 'cards keep the rank order from the data');
+  assert.deepEqual(order, rows.map(r => r.c.id), 'the page opens in the order of the total');
   assert.equal(ag.meta.floors, 'Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.');
 });
 

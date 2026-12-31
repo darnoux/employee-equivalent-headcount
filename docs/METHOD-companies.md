@@ -53,7 +53,7 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 - The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid. For Coinbase that is 4,795 at 30 Sep 2025.
 - A stated output uplift (OpenAI, Anthropic) is treated like a share of code.
 - Where no engineer count is published, the engineering share is a registered range (for example 40 to 60 percent of staff).
-- Ranked rows sort by AI employees per 100 staff. Unranked rows run A to Z.
+- The chart comes in two orders, AI employees in total and AI employees per 100 staff. All companies sit in one list, largest first. Rows that rest on an assumption are hatched, carry an asterisk and have no rank. The rank numbers count only the other rows.
 
 ### Source rules, 31 Dec 2026
 
@@ -61,14 +61,14 @@ These four rules were set on 31 Dec 2026, after the first version of the company
 
 - R1. A cumulative count is annualised over its own window (count x 365 / days).
 - R2. Staff is the figure closest to the date of the statement, from the cited source.
-- R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it goes in the unranked block with the reason.
+- R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it has no rank and the reason is printed.
 - R4. Code share rows use the registered engineering range only. No hidden factors.
 
 The Salesforce window starts on 11 Oct 2024. The company's head of digital customer success gave that day as the [go live date](https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/) of the agent on the help site.
 
 Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions. IBM is an upper reading, because its 94 percent covers common questions and the figure applies it to every conversation.
 
-The input is [companies/data/statements.json](../companies/data/statements.json). `npm run build:companies` rebuilds the data, the README tables and the chart. The revenue chart (method C) is a separate view, see [BENCHMARKS.md](BENCHMARKS.md).
+The input is [companies/data/statements.json](../companies/data/statements.json). `npm run build:companies` rebuilds the data, the README tables and both chart images. The revenue chart (method C) is a separate view, see [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Changelog of the company figures
 

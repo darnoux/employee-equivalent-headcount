@@ -6,11 +6,11 @@ It works for a company and for a country.
 
 <table>
 <tr>
-<td width="50%"><a href="companies/png/ranking-2400x3000.png"><img src="companies/png/ranking-1200x1500.png" alt="Companies ranked by AI employees per 100 staff, six ranked and seven unranked"></a></td>
+<td width="50%"><a href="companies/png/ranking-total-2400x3000.png"><img src="companies/png/ranking-total-1200x1500.png" alt="Thirteen companies by number of AI employees. Six have a rank, seven carry an asterisk because the figure rests on an assumption"></a></td>
 <td width="50%"><a href="countries/png/winner/ranking-total-1200x1500.png"><img src="countries/png/winner/ranking-total-1200x1500.png" alt="Countries ranked by AI employees, 24 estimates and 12 ranges"></a></td>
 </tr>
 <tr>
-<td><b>Companies.</b> Thirteen companies with a public statement about an agent program, 2025 and 2026.</td>
+<td><b>Companies.</b> Thirteen companies with a public statement about an agent program, 2025 and 2026. The same chart <a href="companies/png/ranking-per-100-2400x3000.png">per 100 staff</a>.</td>
 <td><b>Countries.</b> The AI employees of a whole economy, modelled from surveys and agent spend.</td>
 </tr>
 </table>
@@ -61,10 +61,10 @@ These figures come from public statements. Nobody scanned these companies. Each 
 |---|---|---|---|---|---|---|
 | 1 | Klarna | Support assistant. Said after Klarna rehired some human support | 853 | 427 to 853 | 2,831 | 30 |
 | 2 | Stripe | Minions coding agents | 812 | 162 to 1,083 | 10,487 | 7.7 |
-| 3 | Fin (formerly Intercom) | Its own support team. Part of Salesforce since Sep 2026 | 100 | 50 to 250 | 1,400 | 7.1 |
+| 3 | IBM | AskHR assistant. Upper reading | 461 | 368 to 708 | 264,300 | 0.17 |
 | 4 | Spotify | Honk coding agent | 439 | 88 to 585 | 7,258 | 6.0 |
 | 5 | Salesforce | Agentforce support | 412 | 330 to 4,000 | 83,334 | 0.49 |
-| 6 | IBM | AskHR assistant. Upper reading | 461 | 368 to 708 | 264,300 | 0.17 |
+| 6 | Fin (formerly Intercom) | Its own support team. Part of Salesforce since Sep 2026 | 100 | 50 to 250 | 1,400 | 7.1 |
 
 <!-- companies ranked end -->
 
@@ -72,23 +72,23 @@ IBM applies a rate for common questions to every conversation, so its figure is 
 
 Klarna said its figure in November 2025, after it went back to human support staff in May 2025. Support agents were mostly outsourced and sit outside this count.
 
-Seven more companies have no rank, because the public statement needs an assumption.
+Seven more companies have no rank, because the figure rests on something the company did not say itself. The charts mark them with an asterisk.
 
 <!-- companies unranked start, written by npm run build:companies -->
 
 | Company | Why it has no rank | AI employees | Range | Staff | Per 100 staff |
 |---|---|---|---|---|---|
-| Anthropic | Assumed engineering share | 2,385 | 1,908 to 22,260 | 5,300 | 45 |
-| Coinbase | Assumed engineering share | 815 | 671 to 2,052 | 4,795 | 17 |
 | Google | Assumed engineering share | 47,450 | 36,500 to 58,400 | 194,668 | 24 |
-| McKinsey | Secondhand report, credits AI in general | 864 | 432 to 864 | 40,000 | 2.2 |
 | Microsoft | Counts all product R&D staff as engineers | 20,000 | 16,000 to 24,000 | 228,000 | 8.8 |
+| Anthropic | Assumed engineering share | 2,385 | 1,908 to 22,260 | 5,300 | 45 |
 | OpenAI | Assumed engineering share | 1,575 | 1,260 to 1,890 | 4,500 | 35 |
+| McKinsey | Secondhand report, credits AI in general | 864 | 432 to 864 | 40,000 | 2.2 |
+| Coinbase | Assumed engineering share | 815 | 671 to 2,052 | 4,795 | 17 |
 | Ramp | Assumed engineering share | 527 | 422 to 633 | 1,900 | 28 |
 
 <!-- companies unranked end -->
 
-Every statement, date and source sits in one file, [companies/data/statements.json](companies/data/statements.json). Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank. To change a figure, edit that file and rebuild the data, both tables and the chart. The chart step needs Python with Playwright and Chrome.
+Every statement, date and source sits in one file, [companies/data/statements.json](companies/data/statements.json). Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank. To change a figure, edit that file and rebuild the data, both tables and both charts. The chart step needs Python with Playwright and Chrome.
 
 ```sh
 npm run build:companies

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { COPY } from '../web/copy.js';
 import { VIEWS, viewOf, viewSearch, tabsHtml, initViews } from '../web/views.js';
-import { agentsHtml, agentRows } from '../web/agents.js';
+import { agentsHtml, listHtml, agentRows, orderOf, MODES } from '../web/agents.js';
 import { countriesHtml, rankingHtml, countryHtml, totalHtml, countryRows, parsePublic, insight, short } from '../web/countries.js';
 import { definitionHtml } from '../web/shared.js';
 import { sig2, barSvg, axisSvg, logAxis } from '../web/bars.js';
@@ -87,17 +87,38 @@ test('both views print the same definition, EEH is people plus AI employees', ()
 });
 
 // ---------- no typed figure
-test('company chart: blocks come from the ranked field, a moved company changes block', () => {
+test('company chart: rank and asterisk come from the ranked field', () => {
   const copy = structuredClone(agents), moved = copy.companies.find(c => c.ranked);
-  const before = agentRows(agents), n = before.ranked.length;
+  const n = agentRows(agents).filter(r => r.rank.total).length;
   moved.ranked = false; moved.unranked_reason = 'Test reason';
   const after = agentRows(copy), html = agentsHtml(copy);
-  assert.equal(after.ranked.length, n - 1);
-  assert.equal(after.unranked.length, before.unranked.length + 1);
+  assert.deepEqual(after.filter(r => r.rank.total).map(r => r.rank.total), Array.from({ length: n - 1 }, (_, i) => i + 1), 'ranks close up');
   assert.match(html, new RegExp('<li class="co co-un[^"]*" data-id="' + moved.id + '"'));
   assert.ok(html.includes('Test reason'));
-  const names = after.unranked.map(r => r.c.name);
-  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en')), 'unranked rows run A to Z');
+});
+
+test('company chart: the switch opens on the total, both orders and all figures follow the data', () => {
+  const html = agentsHtml(agents), n = agents.companies.filter(c => c.ranked).length, whole = x => Math.round(x).toLocaleString('en-US');
+  assert.deepEqual([...html.matchAll(/data-order="(\w+)" aria-pressed="(\w+)">([^<]+)</g)].map(m => m.slice(1)), [['total', 'true', 'Total'], ['per100', 'false', 'Per 100 staff']]);
+  assert.ok(html.includes(listHtml(agents, 'total').split('</summary>')[0].split('<span class="co-bar"')[0]), 'total first');
+  assert.ok(plain(html).includes(agents.meta.unranked_note), 'the asterisk is explained next to the chart');
+  assert.ok(html.indexOf('co-star') < html.indexOf('id="co-list"'));
+  const value = { total: c => c.agent_fte.mid, per100: c => c.agent_fte.mid / c.humans }, fmt = { total: whole, per100: x => sig2(100 * x) };
+  for (const mode of MODES) {
+    const want = [...agents.companies].sort((a, b) => value[mode](b) - value[mode](a)), out = listHtml(agents, mode).split('<li ').slice(1);
+    let rank = 0;
+    want.forEach((c, i) => {
+      assert.ok(out[i].includes('data-id="' + c.id + '"'), mode + ' place ' + (i + 1) + ' is ' + c.id);
+      assert.equal(out[i].match(/co-rank"[^>]*>([^<]*)</)[1], c.ranked ? String(++rank) : '', c.id);
+      assert.equal(out[i].includes('<span>' + c.name + '*</span>'), !c.ranked, c.id + ' asterisk');
+      assert.equal(out[i].match(/co-val"[^>]*><b>([^<]*)</)[1], fmt[mode](value[mode](c)), c.id);
+    });
+    assert.equal(rank, n);
+  }
+});
+
+test('company chart: the switch position lives in the address', () => {
+  for (const [s, o] of [['', 'total'], ['?by=staff', 'per100'], ['?by=worker', 'total'], ['?view=companies&by=staff', 'per100']]) assert.equal(orderOf(s), o, s);
 });
 
 test('company chart: every row prints its value, band, statement, sum, source and note from the data', () => {
@@ -113,7 +134,7 @@ test('company chart: every row prints its value, band, statement, sum, source an
 
 test('company figures on the page equal the display strings of the chart image', () => {
   const src = text('companies/data/companies.js'), m = { ...parsePublic(src) };
-  const rows = [...(m.ranked || []), ...(m.unranked || []), ...(m.rows || []), ...(m.companies || [])];
+  const rows = m.total;
   assert.equal(rows.length, agents.companies.length);
   for (const r of rows) {
     const c = agents.companies.find(x => x.id === r.id || x.name === r.name), k = 100 / c.humans;

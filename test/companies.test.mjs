@@ -82,28 +82,42 @@ test('published figures after the source check of 31 Dec 2026', () => {
   assert.deepEqual(by.salesforce, { low: 330, mid: 412, high: 4000 });
   assert.equal(by.openai.low, 1260);
   assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 2052 });
-  assert.deepEqual(rows(agents).ranked.map(r => r.id), ['klarna', 'stripe', 'fin', 'spotify', 'salesforce', 'ibm']);
+  const ranked = order => rows(agents, order).filter(r => r.rank).map(r => r.id);
+  assert.deepEqual(ranked('total'), ['klarna', 'stripe', 'ibm', 'spotify', 'salesforce', 'fin']);
+  assert.deepEqual(ranked('per100'), ['klarna', 'stripe', 'fin', 'spotify', 'salesforce', 'ibm']);
 });
 
 test('the chart data equals agents.json and the chart types no figure', () => {
   const w = {};
   new Function('window', readText('companies/data/companies.js'))(w);
-  for (const r of [...w.COMPANIES.ranked, ...w.COMPANIES.unranked]) {
+  for (const r of [...w.COMPANIES.total, ...w.COMPANIES.per100]) {
     const c = agents.companies.find(x => x.id === r.id);
     assert.deepEqual([r.fte, r.staff, r.name], [c.agent_fte, c.humans, c.name]);
     assert.equal(r.display.fte, c.agent_fte.mid.toLocaleString('en-US'));
   }
-  assert.equal(w.COMPANIES.ranked.length + w.COMPANIES.unranked.length, agents.companies.length);
+  for (const [order, value] of [['total', r => r.fte.mid], ['per100', r => r.per100.mid]]) {
+    const list = w.COMPANIES[order];
+    assert.equal(list.length, agents.companies.length);
+    list.forEach((r, i) => assert.ok(!i || value(list[i - 1]) >= value(r), order + ' runs largest first at ' + r.id));
+    assert.deepEqual(list.filter(r => r.rank).map(r => r.rank), agents.companies.filter(c => c.ranked).map((c, i) => i + 1), order + ' ranks');
+    for (const r of list) assert.equal(r.rank === null, !!r.reason, r.id + ' has a rank or a reason');
+  }
   const src = readText('companies/ranking.js');
   for (const c of agents.companies) for (const n of [c.agent_fte.mid, c.humans]) if (n >= 150) assert.ok(!src.includes(String(n)) && !src.includes(n.toLocaleString('en-US')), c.id + ' figure typed in the chart');
 });
 
 test('company PNGs exist at both sizes and carry pixels only', () => {
-  for (const [w, h] of [[1200, 1500], [2400, 3000]]) {
-    const d = fs.readFileSync(new URL(`companies/png/ranking-${w}x${h}.png`, root));
+  for (const name of ['total', 'per-100']) for (const [w, h] of [[1200, 1500], [2400, 3000]]) {
+    const d = fs.readFileSync(new URL(`companies/png/ranking-${name}-${w}x${h}.png`, root));
     assert.deepEqual([d.readUInt32BE(16), d.readUInt32BE(20)], [w, h]);
     for (let i = 8; i < d.length; i += 12 + d.readUInt32BE(i)) assert.ok(['IHDR', 'IDAT', 'IEND'].includes(d.toString('latin1', i + 4, i + 8)));
   }
+});
+
+test('both company charts say log scale and name their order', () => {
+  const src = readText('companies/ranking.js');
+  for (const s of ["'AI employees, log scale'", "'AI employees per 100 staff, log scale'"]) assert.ok(src.includes(s), s);
+  for (const [f, mode] of [['total', 'total'], ['per-100', 'per100']]) assert.ok(readText(`companies/ranking-${f}.html`).includes(`window.MODE='${mode}'`), f);
 });
 
 test('README company tables match agents.json', () => {
@@ -115,9 +129,11 @@ test('README company tables match agents.json', () => {
   }
 });
 
-test('README opens with companies, then countries', () => {
+test('README opens with companies in total, links the per 100 chart, then countries', () => {
   const at = s => { const i = README.indexOf(s); assert.ok(i >= 0, s); return i; };
-  assert.ok(at('companies/png/ranking-1200x1500.png') < at('countries/png/winner/ranking-total-1200x1500.png'));
+  assert.ok(at('<img src="companies/png/ranking-total-1200x1500.png"') < at('countries/png/winner/ranking-total-1200x1500.png'));
+  assert.ok(at('href="companies/png/ranking-per-100-2400x3000.png"') < at('\n## Companies'));
+  assert.ok(README.match(/<img src="companies[^>]*alt="([^"]*)"/)[1].includes('by number of AI employees'));
   assert.ok(at('\n## Companies') < at('\n## Countries'));
   for (const m of README.matchAll(/(?:href|src)="([^"#]+)"|\]\((?!https?:)([^)#]+)/g)) assert.ok(fs.existsSync(new URL(m[1] || m[2], root)), 'dead link ' + (m[1] || m[2]));
 });

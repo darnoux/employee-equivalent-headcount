@@ -12,12 +12,13 @@
    "Where a company has two or more readings, the mid is the lowest reading and the highest reading sets the top of the band. The scan blend rule does not apply.",
    "R1. A cumulative count is annualised over its own window (count x 365 / days).",
    "R2. Staff is the figure closest to the date of the statement, from the cited source.",
-   "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it goes in the unranked block with the reason.",
+   "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it has no rank and the reason is printed.",
    "R4. Code share rows use the registered engineering range only. No hidden factors.",
    "Code shares said at different dates each use the staff of their own date. The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid.",
-   "Ranked rows sort by agent FTE per 100 employees."
+   "The chart sorts by AI employees in total or per 100 staff. Rank numbers count only the rows without an asterisk."
   ],
   "floors": "Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.",
+  "unranked_note": "* No rank. The figure rests on something the company did not say itself, for example how many of its staff are engineers.",
   "input": "companies/data/statements.json",
   "research": "docs/research/agents-famous.md",
   "dropped": [
