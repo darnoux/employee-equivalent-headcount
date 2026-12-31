@@ -10,6 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { run, parseArgs } from '../cli/index.js';
+import { scanTmp } from '../scripts/lib/scan-tmp.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = path.join(ROOT, 'test', 'fixtures');
@@ -32,7 +33,7 @@ function toRegex(pattern, home) {
 }
 
 function buildHome() {
-  const real = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'eeh-priv-')));
+  const real = scanTmp('eeh-priv-');
   const repo = path.join(real, 'work', 'RepoOne');
   fs.mkdirSync(path.join(repo, 'src'), { recursive: true });
   spawnSync('git', ['init', '-q'], { cwd: repo });
