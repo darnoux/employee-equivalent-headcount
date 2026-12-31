@@ -62,7 +62,7 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 
 ### Dates and scope of single statements
 
-- Fin and Lightspeed. Their case pages carry no date. Fin's community posts that link them do, [15 Oct 2026](https://community.intercom.com/customer-success-stories-104/how-fin-reached-83-automation-rate-15730) for Fin and [23 Dec 2026](https://community.intercom.com/customer-success-stories-104/how-lightspeed-took-fin-from-chat-to-phone-support-16196) for Lightspeed. We use those dates. The Fin post repeats the 70,000 questions and the 83 percent. The avoided headcount is only on the page it links.
+- Fin and Lightspeed. Their case pages carry no date. Fin's community posts that link them do, [15 Oct 2026](https://community.intercom.com/customer-success-stories-104/how-fin-reached-83-automation-rate-15730) for Fin and [23 Dec 2026](https://community.intercom.com/customer-success-stories-104/how-lightspeed-took-fin-from-chat-to-phone-support-16196) for Lightspeed. We use those dates. The Fin post repeats the 70,000 questions and the 83 percent. The avoided headcount is only on the page it links. Lightspeed still has no rank, because its supplier Fin publishes the figure. Fin speaks about its own team.
 - Block. Staff is 10,205 at 31 Dec 2025, the last count before the statement. Block announced a cut to just under 6,000 in Feb 2026. On 6,000 people the figure would be 5.1 per 100 staff.
 - Shopify. A person and the agent write these pull requests together. The figure gives the agent full credit.
 - MVB Bank. The 87,000 hours cover 37 digital workers, 30 of them built on Claude. Older automation (RPA) does the routine steps.
@@ -74,10 +74,10 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 
 | Company | Why |
 |---|---|
-| Wayfair | 40,000 merged pull requests, the start date of the count is not given |
+| Wayfair | 40,000 merged pull requests, figure published by its supplier, start date not given |
 | Westpac | 150,000 hours, a second reader could not confirm that this is per year |
 | Mercado Libre | Small in-app actions are counted together with support questions |
-| Airtable | Work of about 95 agents, no official staff count |
+| Airtable | Work of about 95 agents, figure published by its supplier, no official staff count |
 | ClickUp | Agent count only |
 | JPMorgan Chase | Assistant time, self reported |
 | Bank of America | Rules and ML assistant |
@@ -86,11 +86,11 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 
 ### Source rules, 31 Dec 2026
 
-These four rules were set on 31 Dec 2026, after the first version of the company figures was public. Version 1.3.0 made R2 stricter the same day. They apply to every company.
+These four rules were set on 31 Dec 2026, after the first version of the company figures was public. Version 1.3.0 made R2 and R3 stricter the same day. They apply to every company.
 
 - R1. A cumulative count is annualised over its own window (count x 365 / days).
 - R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.
-- R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it has no rank and the reason is printed.
+- R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. A figure published only by a supplier does not qualify. Without such a statement the row has no rank and the reason is printed.
 - R4. Code share rows use the registered engineering range only. No hidden factors.
 
 The Salesforce window starts on 11 Oct 2024. The company's head of digital customer success gave that day as the [go live date](https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/) of the agent on the help site.
@@ -101,7 +101,7 @@ The input is [companies/data/statements.json](../companies/data/statements.json)
 
 ## Changelog of the company figures
 
-**1.3.0, 31 Dec 2026.** The hours per agent pull request changed, R2 became stricter and six companies came in. The new mid was set after we saw what the old one did to large pull request counts. Rows that are not listed did not move. AI employees read low / mid / high, ranks are by total.
+**1.3.0, 31 Dec 2026.** The hours per agent pull request changed, R2 and R3 became stricter and six companies came in. The new mid was set after we saw what the old one did to large pull request counts. Rows that are not listed did not move. AI employees read low / mid / high, ranks are by total.
 
 | Company | Before (1.2.0) | After (1.3.0) | Why |
 |---|---|---|---|
@@ -109,13 +109,13 @@ The input is [companies/data/statements.json](../companies/data/statements.json)
 | Spotify | 88 / 439 / 585, rank 4 | 88 / 144 / 439, rank 7 | Hours per agent pull request |
 | IBM | 368 / 461 / 708, rank 3 | same, no rank | The 94 percent covers common questions only and the page has no date |
 | Salesforce | 330 / 412 / 4,000, rank 5 | same, rank 2 | Other rows moved |
-| Fin | 50 / 100 / 250, rank 6 | same, rank 10 | Statement dated 15 Oct 2026. Other rows moved |
+| Fin | 50 / 100 / 250, rank 6 | same, rank 9 | Statement dated 15 Oct 2026. Other rows moved |
 | KBC | not listed | 178 / 356 / 400, rank 3 | New |
 | Block | not listed | 187 / 308 / 937, rank 4 | New |
 | Shopify | not listed | 103 / 170 / 517, rank 6 | New |
 | Delivery Hero | not listed | 65 / 130 / 439, rank 8 | New |
-| Lightspeed | not listed | 90 / 112 / 172, rank 9 | New |
-| MVB Bank | not listed | 25 / 50 / 50, rank 11 | New |
+| Lightspeed | not listed | 90 / 112 / 172, no rank | New. The figure is published by its supplier |
+| MVB Bank | not listed | 25 / 50 / 50, rank 10 | New |
 
 **1.2.0, 31 Dec 2026.** Every statement was checked against its source again. The rules above replace the per card choices made before. AI employees read low / mid / high.
 

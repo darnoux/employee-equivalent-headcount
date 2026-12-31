@@ -36,6 +36,7 @@ test('a row ranks only on a direct statement that credits agents and needs no en
   assert.equal(unrankedReason(ok), null);
   assert.equal(unrankedReason({ ...ok, report: 'direct' }), null);
   assert.ok(unrankedReason({ ...ok, report: 'secondhand' }));
+  assert.equal(unrankedReason({ ...ok, report: 'supplier' }), 'Figure published by its supplier');
   assert.ok(unrankedReason({ ...ok, credits_agents: false }));
   assert.ok(unrankedReason({ ...ok, readings: [{ type: 'code_share', engineers: 10 }] }));
   assert.equal(unrankedReason({ ...ok, readings: [{ type: 'stated_fte', date: null }] }), 'No date');
@@ -72,7 +73,7 @@ test('one definition and one caveat, the same words everywhere', () => {
 
 test('every statement has a source, a date field and a known type', () => {
   for (const c of input.companies) {
-    assert.ok(['company', 'direct', 'secondhand'].includes(c.report) && typeof c.credits_agents === 'boolean', c.id);
+    assert.ok(['company', 'direct', 'secondhand', 'supplier'].includes(c.report) && typeof c.credits_agents === 'boolean', c.id);
     for (const r of c.readings) {
       assert.ok(RULES[r.type] && /^https:\/\//.test(r.url), c.id);
       assert.ok(r.date === null || /^\d{4}-\d{2}(-\d{2})?$/.test(r.date), c.id + ' date');
@@ -87,8 +88,8 @@ test('published figures after the source check of 31 Dec 2026', () => {
   assert.equal(by.openai.low, 1260);
   assert.deepEqual(by.coinbase, { low: 671, mid: 815, high: 2052 });
   const ranked = order => rows(agents, order).filter(r => r.rank).map(r => r.id);
-  assert.deepEqual(ranked('total'), ['klarna', 'salesforce', 'kbc', 'block', 'stripe', 'shopify', 'spotify', 'deliveryhero', 'lightspeed', 'fin', 'mvb']);
-  assert.deepEqual(ranked('per100'), ['klarna', 'mvb', 'fin', 'lightspeed', 'block', 'stripe', 'shopify', 'spotify', 'kbc', 'salesforce', 'deliveryhero']);
+  assert.deepEqual(ranked('total'), ['klarna', 'salesforce', 'kbc', 'block', 'stripe', 'shopify', 'spotify', 'deliveryhero', 'fin', 'mvb']);
+  assert.deepEqual(ranked('per100'), ['klarna', 'mvb', 'fin', 'block', 'stripe', 'shopify', 'spotify', 'kbc', 'salesforce', 'deliveryhero']);
   assert.deepEqual([by.stripe, by.spotify, by.block, by.shopify, by.kbc, by.deliveryhero].map(f => [f.low, f.mid, f.high]), [[162, 267, 812], [88, 144, 439], [187, 308, 937], [103, 170, 517], [178, 356, 400], [65, 130, 439]]);
 });
 

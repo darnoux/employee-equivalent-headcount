@@ -13,7 +13,7 @@ export const INPUT = 'companies/data/statements.json';
 export const LOW_SHARE = 0.5; // assumption: a company's own figure can be twice the accepted work
 /** Version of the company figures. Scans have their own version in core/params.json. */
 export const COMPANY_METHOD = '1.3.0';
-export const UNRANKED_NOTE = '* No rank. The figure needs an assumption the company did not back, for example how many of its staff are engineers.';
+export const UNRANKED_NOTE = '* No rank. The figure rests on an assumption, or the company did not publish it itself.';
 const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 /** A count in words, digits from 21 on. */
 export const word = n => WORDS[n] || String(n);
@@ -29,7 +29,7 @@ export const YEAR_NOTE = '1,736 hours is our convention. A full time figure give
 export const SOURCE_RULES = [
   'R1. A cumulative count is annualised over its own window (count x 365 / days).',
   'R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.',
-  'R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it has no rank and the reason is printed.',
+  'R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. A figure published only by a supplier does not qualify. Without such a statement the row has no rank and the reason is printed.',
   'R4. Code share rows use the registered engineering range only. No hidden factors.'
 ];
 /** The unit, one line each. The chart prints both, the README and the method docs carry the same words. */
@@ -100,7 +100,7 @@ export function band(c, params) {
 export function unrankedReason(c) {
   if (c.readings.some(r => r.engineering_share)) return 'Assumed engineering share';
   if (c.readings.some(r => r.type === 'code_share')) return 'Counts all product R&D staff as engineers';
-  const why = [c.readings.some(r => r.share_covers) && 'rate covers only ' + c.readings.find(r => r.share_covers).share_covers, c.readings.some(r => !r.date) && 'no date', c.report === 'secondhand' && 'secondhand report', !c.credits_agents && 'credits AI in general'].filter(Boolean);
+  const why = [c.readings.some(r => r.share_covers) && 'rate covers only ' + c.readings.find(r => r.share_covers).share_covers, c.readings.some(r => !r.date) && 'no date', c.report === 'secondhand' && 'secondhand report', c.report === 'supplier' && 'figure published by its supplier', !c.credits_agents && 'credits AI in general'].filter(Boolean);
   return why.length ? cap(why.join(', ')) : null;
 }
 

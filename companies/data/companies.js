@@ -3,7 +3,7 @@ window.COMPANIES = {
  "built": "2026-12-31",
  "subtitle": "Nineteen companies with a public statement about an agent program, 2025 and 2026.",
  "image_rows": 14,
- "unranked_note": "* No rank. The figure needs an assumption the company did not back, for example how many of its staff are engineers.",
+ "unranked_note": "* No rank. The figure rests on an assumption, or the company did not publish it itself.",
  "definition": [
   "One AI employee is 1,736 hours of accepted work a year, the average hours a worker puts in (OECD 2025).",
   "EEH is people plus AI employees."
@@ -459,12 +459,12 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 9,
+   "rank": null,
    "id": "lightspeed",
    "name": "Lightspeed",
    "program": "Fin on chat and phone support",
    "note": "Staff count includes contractors",
-   "reason": null,
+   "reason": "Figure published by its supplier",
    "fte": {
     "low": 90,
     "mid": 112,
@@ -487,7 +487,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 10,
+   "rank": 9,
    "id": "fin",
    "name": "Fin (formerly Intercom)",
    "program": "Its own support team",
@@ -515,7 +515,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 11,
+   "rank": 10,
    "id": "mvb",
    "name": "MVB Bank",
    "program": "37 digital workers, back office",
@@ -797,12 +797,12 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 4,
+   "rank": null,
    "id": "lightspeed",
    "name": "Lightspeed",
    "program": "Fin on chat and phone support",
    "note": "Staff count includes contractors",
-   "reason": null,
+   "reason": "Figure published by its supplier",
    "fte": {
     "low": 90,
     "mid": 112,
@@ -825,7 +825,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 5,
+   "rank": 4,
    "id": "block",
    "name": "Block",
    "program": "Builderbot coding agent",
@@ -853,7 +853,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 6,
+   "rank": 5,
    "id": "stripe",
    "name": "Stripe",
    "program": "Minions coding agents",
@@ -881,7 +881,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 7,
+   "rank": 6,
    "id": "shopify",
    "name": "Shopify",
    "program": "River coding agent",
@@ -937,7 +937,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 8,
+   "rank": 7,
    "id": "spotify",
    "name": "Spotify",
    "program": "Honk coding agent",
@@ -965,7 +965,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 9,
+   "rank": 8,
    "id": "kbc",
    "name": "KBC",
    "program": "Kate, customer assistant",
@@ -993,7 +993,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 10,
+   "rank": 9,
    "id": "salesforce",
    "name": "Salesforce",
    "program": "Agentforce support",
@@ -1021,7 +1021,7 @@ window.COMPANIES = {
    }
   },
   {
-   "rank": 11,
+   "rank": 10,
    "id": "deliveryhero",
    "name": "Delivery Hero",
    "program": "Herogen coding agent",

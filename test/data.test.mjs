@@ -169,8 +169,8 @@ test('agent chart (primary company chart): rows, readings and the basis rule', a
   const ids = ag.companies.map(c => c.id);
   const ranked = ag.companies.filter(c => c.ranked).map(c => c.id).sort();
   const hatched = ag.companies.filter(c => !c.ranked).map(c => c.id).sort();
-  assert.deepEqual(ranked, ['block', 'deliveryhero', 'fin', 'kbc', 'klarna', 'lightspeed', 'mvb', 'salesforce', 'shopify', 'spotify', 'stripe']);
-  assert.deepEqual(hatched, ['anthropic', 'coinbase', 'google', 'ibm', 'mckinsey', 'microsoft', 'openai', 'ramp']);
+  assert.deepEqual(ranked, ['block', 'deliveryhero', 'fin', 'kbc', 'klarna', 'mvb', 'salesforce', 'shopify', 'spotify', 'stripe']);
+  assert.deepEqual(hatched, ['anthropic', 'coinbase', 'google', 'ibm', 'lightspeed', 'mckinsey', 'microsoft', 'openai', 'ramp']);
   for (const gone of ['clickup', 'jpmorgan', 'bankofamerica', 'amazon', 'goldman']) assert.ok(!ids.some(i => i.includes(gone)), gone + ' dropped');
   const by = Object.fromEntries(ag.companies.map(c => [c.id, c]));
   for (const c of ag.companies) {

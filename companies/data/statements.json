@@ -1,5 +1,5 @@
 {
-  "about": "Input for the company benchmarks. One entry per company: what was said, when, where, how much and how many staff. Edit a line here, then run npm run build:companies. The rules that turn a statement into AI employees sit in scripts/build-agents.mjs and apply by statement type. A date of null means no date was found, which costs the row its rank. date_url is the dated post that announces an undated page. share_covers says what a resolved share covers when it is less than the whole count.",
+  "about": "Input for the company benchmarks. One entry per company: what was said, when, where, how much and how many staff. Edit a line here, then run npm run build:companies. The rules that turn a statement into AI employees sit in scripts/build-agents.mjs and apply by statement type. A date of null means no date was found, which costs the row its rank. date_url is the dated post that announces an undated page. report says who published the figure: company, direct (a readable report of what the company said), secondhand or supplier (only the vendor of the agent). share_covers says what a resolved share covers when it is less than the whole count.",
   "updated": "2026-12-31",
   "dropped": [
     "ClickUp (agent count only)",
@@ -7,10 +7,10 @@
     "Bank of America (rules and ML assistant)",
     "Amazon (one-off migration, 2024)",
     "Goldman Sachs (a plan only)",
-    "Wayfair (40,000 merged pull requests, the start date of the count is not given)",
+    "Wayfair (40,000 merged pull requests, figure published by its supplier, start date not given)",
     "Westpac (150,000 hours, a second reader could not confirm that this is per year)",
     "Mercado Libre (small in-app actions are counted together with support questions)",
-    "Airtable (work of about 95 agents, no official staff count)"
+    "Airtable (work of about 95 agents, figure published by its supplier, no official staff count)"
   ],
   "companies": [
     {
@@ -185,7 +185,7 @@
       "name": "Lightspeed",
       "program": "Fin on chat and phone support",
       "statement": "Fin resolves around 40,000 conversations a month across Lightspeed’s support channels, 80 percent of the conversations it is involved in (Dec 2026).",
-      "report": "direct",
+      "report": "supplier",
       "credits_agents": true,
       "readings": [
         { "type": "output_count", "unit": "tickets_resolved", "quantity": 40000, "times_a_year": 12, "date": "2026-12-23", "url": "https://fin.ai/customers/lightspeed-fin-voice", "date_url": "https://community.intercom.com/customer-success-stories-104/how-lightspeed-took-fin-from-chat-to-phone-support-16196" }

@@ -165,7 +165,7 @@ Company and country figures in the app are outside-in estimates. They sit on the
 
 ## Changelog
 
-- Company figures 1.3.0 (31 Dec 2026, scans stay on 1.2.0 and do not change). Merged agent pull requests use 4.163, 6.85 and 20.865 hours in the company figures only. Six companies added, IBM loses its rank. Tickets per agent per day are now labelled as an assumption, the values are the same. Every change is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures).
+- Company figures 1.3.0 (31 Dec 2026, scans stay on 1.2.0 and do not change). Merged agent pull requests use 4.163, 6.85 and 20.865 hours in the company figures only. Six companies added, five of them with a rank. IBM loses its rank. Tickets per agent per day are now labelled as an assumption, the values are the same. Every change is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures).
 
 - Company benchmark rules (31 Dec 2026, method stays 1.2.0, scans do not change). The company figures now come from a script with one rule per type of statement. The full list of moved figures is in [METHOD-companies.md](METHOD-companies.md#changelog-of-the-company-figures). Stated hours divide by 1,736, they used to divide by 1,389.
 

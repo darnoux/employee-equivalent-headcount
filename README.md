@@ -6,7 +6,7 @@ It works for a company and for a country.
 
 <table>
 <tr>
-<td width="50%"><a href="companies/png/ranking-total-2400x3000.png"><img src="companies/png/ranking-total-1200x1500.png" alt="Companies by number of AI employees. Eleven with a rank and the three largest of the eight without one"></a></td>
+<td width="50%"><a href="companies/png/ranking-total-2400x3000.png"><img src="companies/png/ranking-total-1200x1500.png" alt="Companies by number of AI employees. Ten with a rank and the four largest of the nine without one"></a></td>
 <td width="50%"><a href="countries/png/winner/ranking-total-1200x1500.png"><img src="countries/png/winner/ranking-total-1200x1500.png" alt="Countries ranked by AI employees, 24 estimates and 12 ranges"></a></td>
 </tr>
 <tr>
@@ -67,15 +67,14 @@ These figures come from public statements. Nobody scanned these companies. Each 
 | 6 | Shopify | River coding agent. Coauthored by a person and the agent | 170 | 103 to 517 | 7,600 | 2.2 |
 | 7 | Spotify | Honk coding agent | 144 | 88 to 439 | 7,258 | 2.0 |
 | 8 | Delivery Hero | Herogen coding agent | 130 | 65 to 439 | 54,000 | 0.24 |
-| 9 | Lightspeed | Fin on chat and phone support. Staff count includes contractors | 112 | 90 to 172 | 3,400 | 3.3 |
-| 10 | Fin (formerly Intercom) | Its own support team. People it says it avoided adding | 100 | 50 to 250 | 1,400 | 7.1 |
-| 11 | MVB Bank | 37 digital workers, back office. Includes older automation (RPA) | 50 | 25 to 50 | 403 | 12 |
+| 9 | Fin (formerly Intercom) | Its own support team. People it says it avoided adding | 100 | 50 to 250 | 1,400 | 7.1 |
+| 10 | MVB Bank | 37 digital workers, back office. Includes older automation (RPA) | 50 | 25 to 50 | 403 | 12 |
 
 <!-- companies ranked end -->
 
 Klarna said its figure in November 2025, after it went back to human support staff in May 2025. Support agents were mostly outsourced and sit outside this count.
 
-Eight more companies have no rank. The table gives the reason for each. The charts mark them with an asterisk.
+Nine more companies have no rank. The table gives the reason for each. The charts mark them with an asterisk.
 
 <!-- companies unranked start, written by npm run build:companies -->
 
@@ -89,6 +88,7 @@ Eight more companies have no rank. The table gives the reason for each. The char
 | Coinbase | Assumed engineering share | 815 | 671 to 2,052 | 4,795 | 17 |
 | Ramp | Assumed engineering share | 527 | 422 to 633 | 1,900 | 28 |
 | IBM | Rate covers only common questions, no date | 461 | 368 to 708 | 264,300 | 0.17 |
+| Lightspeed | Figure published by its supplier | 112 | 90 to 172 | 3,400 | 3.3 |
 
 <!-- companies unranked end -->
 

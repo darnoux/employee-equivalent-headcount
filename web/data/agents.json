@@ -15,13 +15,13 @@
    "Where a company has two or more readings, the mid is the lowest reading and the highest reading sets the top of the band. The scan blend rule does not apply.",
    "R1. A cumulative count is annualised over its own window (count x 365 / days).",
    "R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.",
-   "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. Otherwise it has no rank and the reason is printed.",
+   "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. A figure published only by a supplier does not qualify. Without such a statement the row has no rank and the reason is printed.",
    "R4. Code share rows use the registered engineering range only. No hidden factors.",
    "Code shares said at different dates each use the staff of their own date. The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid.",
    "The chart sorts by AI employees in total or per 100 staff. Rank numbers count only the rows without an asterisk."
   ],
   "floors": "Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.",
-  "unranked_note": "* No rank. The figure needs an assumption the company did not back, for example how many of its staff are engineers.",
+  "unranked_note": "* No rank. The figure rests on an assumption, or the company did not publish it itself.",
   "input": "companies/data/statements.json",
   "research": "docs/research/agents-famous.md",
   "dropped": [
@@ -30,10 +30,10 @@
    "Bank of America (rules and ML assistant)",
    "Amazon (one-off migration, 2024)",
    "Goldman Sachs (a plan only)",
-   "Wayfair (40,000 merged pull requests, the start date of the count is not given)",
+   "Wayfair (40,000 merged pull requests, figure published by its supplier, start date not given)",
    "Westpac (150,000 hours, a second reader could not confirm that this is per year)",
    "Mercado Libre (small in-app actions are counted together with support questions)",
-   "Airtable (work of about 95 agents, no official staff count)"
+   "Airtable (work of about 95 agents, figure published by its supplier, no official staff count)"
   ]
  },
  "companies": [
@@ -307,8 +307,9 @@
    "statement": "Fin resolves around 40,000 conversations a month across Lightspeed’s support channels, 80 percent of the conversations it is involved in (Dec 2026).",
    "how": "480,000 resolved tickets a year x 0.405 h per ticket / 1,736. The low end uses 0.324 h per ticket.",
    "confidence": "medium",
-   "ranked": true,
+   "ranked": false,
    "assumed_engineering_share": false,
+   "unranked_reason": "Figure published by its supplier",
    "chart_note": "Staff count includes contractors",
    "src": [
     "https://fin.ai/customers/lightspeed-fin-voice",
