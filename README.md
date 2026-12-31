@@ -15,6 +15,8 @@ It works for a company and for a country.
 </tr>
 </table>
 
+In the company chart, the 6.85 hours per agent pull request is our assumption. It is the same for every pull request row and it sets the middle figure for Block, Stripe, Shopify and Spotify.
+
 Both charts use the same unit. They measure different things, so please do not compare a company with a country.
 
 Measure your own team. Node 18 or newer, no dependencies.
@@ -61,7 +63,7 @@ These figures come from public statements. Nobody scanned these companies. Each 
 |---|---|---|---|---|---|---|
 | 1 | Klarna | Support assistant. Said after Klarna rehired some human support | 853 | 427 to 853 | 2,831 | 30 |
 | 2 | Salesforce | Agentforce support. The high end is a cut in support staff | 412 | 330 to 4,000 | 83,334 | 0.49 |
-| 3 | KBC | Kate, customer assistant | 356 | 178 to 400 | 39,803 | 0.89 |
+| 3 | KBC | Kate, customer assistant. KBC calls this theoretical work | 356 | 178 to 400 | 39,803 | 0.89 |
 | 4 | Block | Builderbot coding agent. Staff counted before the 2026 job cuts | 308 | 187 to 937 | 10,205 | 3.0 |
 | 5 | Stripe | Minions coding agents | 267 | 162 to 812 | 10,487 | 2.5 |
 | 6 | Shopify | River coding agent. Coauthored by a person and the agent | 170 | 103 to 517 | 7,600 | 2.2 |
@@ -94,7 +96,7 @@ Nine more companies have no rank. The table gives the reason for each. The chart
 
 Coinbase itself says its agents do the coding work of about 1,200 employees. Its mid is lower because its older share of code counts too. That one needs an assumed engineering share. The IBM figure applies a rate for common questions to every conversation, so it is an upper reading.
 
-The weakest input is the time per merged pull request. The mid of 6.85 hours is our division of an estimate by one company, Delivery Hero. Block, Stripe, Shopify and Spotify depend on it. The range runs from 4.163 to 20.865 hours.
+The weakest input is the time per merged pull request. The mid of 6.85 hours is our division of an estimate by one company, Delivery Hero. The range runs from 4.163 to 20.865 hours.
 
 Every statement, date and source sits in one file, [companies/data/statements.json](companies/data/statements.json). Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank. To change a figure, edit that file and rebuild the data, both tables and both charts. The chart step needs Python with Playwright and Chrome.
 

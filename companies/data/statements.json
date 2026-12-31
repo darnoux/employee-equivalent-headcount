@@ -3,14 +3,14 @@
   "updated": "2026-12-31",
   "dropped": [
     "ClickUp (agent count only)",
-    "JPMorgan Chase (assistant time, self reported)",
-    "Bank of America (rules and ML assistant)",
+    "JPMorgan Chase (hours staff think they save with an assistant)",
+    "Bank of America (Erica runs on machine learning, the bank says it uses no large language model)",
     "Amazon (one-off migration, 2024)",
     "Goldman Sachs (a plan only)",
     "Wayfair (40,000 merged pull requests, figure published by its supplier, start date not given)",
     "Westpac (150,000 hours, a second reader could not confirm that this is per year)",
     "Mercado Libre (small in-app actions are counted together with support questions)",
-    "Airtable (work of about 95 agents, figure published by its supplier, no official staff count)"
+    "Airtable (work of about 95 agents, figure published by its supplier, it would have no rank)"
   ],
   "companies": [
     {
@@ -154,6 +154,7 @@
       "id": "kbc",
       "name": "KBC",
       "program": "Kate, customer assistant",
+      "chart_note": "KBC calls this theoretical work",
       "statement": "KBC says Kate does the theoretical work of more than 356 full-time staff (Nov 2025). In Aug 2026 it gave a workload of over 400 full-time commercial employees, with around 75 percent of customer queries solved autonomously.",
       "report": "company",
       "credits_agents": true,

@@ -14,26 +14,26 @@
    "A share of code, or a stated output uplift, is multiplied by the number of engineers. Where no engineer count is published, a registered range for the engineering share sets the band.",
    "Where a company has two or more readings, the mid is the lowest reading and the highest reading sets the top of the band. The scan blend rule does not apply.",
    "R1. A cumulative count is annualised over its own window (count x 365 / days).",
-   "R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.",
+   "R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank. An undated page takes the date of the company's own dated post that links it.",
    "R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. A figure published only by a supplier does not qualify. Without such a statement the row has no rank and the reason is printed.",
    "R4. Code share rows use the registered engineering range only. No hidden factors.",
    "Code shares said at different dates each use the staff of their own date. The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid.",
    "The chart sorts by AI employees in total or per 100 staff. Rank numbers count only the rows without an asterisk."
   ],
   "floors": "Each figure covers one agent program or one function. Other AI work at the company is left out. The range comes from our assumptions.",
-  "unranked_note": "* No rank. The figure rests on an assumption, or the company did not publish it itself.",
+  "unranked_note": "* No rank. The reason is printed under the bar.",
   "input": "companies/data/statements.json",
   "research": "docs/research/agents-famous.md",
   "dropped": [
    "ClickUp (agent count only)",
-   "JPMorgan Chase (assistant time, self reported)",
-   "Bank of America (rules and ML assistant)",
+   "JPMorgan Chase (hours staff think they save with an assistant)",
+   "Bank of America (Erica runs on machine learning, the bank says it uses no large language model)",
    "Amazon (one-off migration, 2024)",
    "Goldman Sachs (a plan only)",
    "Wayfair (40,000 merged pull requests, figure published by its supplier, start date not given)",
    "Westpac (150,000 hours, a second reader could not confirm that this is per year)",
    "Mercado Libre (small in-app actions are counted together with support questions)",
-   "Airtable (work of about 95 agents, figure published by its supplier, no official staff count)"
+   "Airtable (work of about 95 agents, figure published by its supplier, it would have no rank)"
   ]
  },
  "companies": [
@@ -265,6 +265,7 @@
    "confidence": "medium",
    "ranked": true,
    "assumed_engineering_share": false,
+   "chart_note": "KBC calls this theoretical work",
    "src": [
     "https://www.kbc.com/content/dam/kbccom/doc/newsroom/pressreleases/2025/20251124_Vijf%20jaar%20Kate_FR.pdf",
     "https://www.kbc.com/content/dam/kbccom/doc/newsroom/pressreleases/2026/2q2026-pb-en.pdf",

@@ -13,7 +13,9 @@ export const INPUT = 'companies/data/statements.json';
 export const LOW_SHARE = 0.5; // assumption: a company's own figure can be twice the accepted work
 /** Version of the company figures. Scans have their own version in core/params.json. */
 export const COMPANY_METHOD = '1.3.0';
-export const UNRANKED_NOTE = '* No rank. The figure rests on an assumption, or the company did not publish it itself.';
+/** The images print the reason under the company name, the page prints it under the bar. */
+export const UNRANKED_NOTE = '* No rank. The reason is printed under the name.';
+export const UNRANKED_NOTE_PAGE = '* No rank. The reason is printed under the bar.';
 const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 /** A count in words, digits from 21 on. */
 export const word = n => WORDS[n] || String(n);
@@ -28,7 +30,7 @@ export const YEAR_NOTE = '1,736 hours is our convention. A full time figure give
 /** Set on 31 Dec 2026, after the first version of these figures was public. */
 export const SOURCE_RULES = [
   'R1. A cumulative count is annualised over its own window (count x 365 / days).',
-  'R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.',
+  'R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank. An undated page takes the date of the company\'s own dated post that links it.',
   'R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. A figure published only by a supplier does not qualify. Without such a statement the row has no rank and the reason is printed.',
   'R4. Code share rows use the registered engineering range only. No hidden factors.'
 ];
@@ -126,7 +128,7 @@ export function buildAgents(input = readJ(INPUT), params = readJ('core/params.js
         'The chart sorts by AI employees in total or per 100 staff. Rank numbers count only the rows without an asterisk.'
       ],
       floors: FLOORS,
-      unranked_note: UNRANKED_NOTE,
+      unranked_note: UNRANKED_NOTE_PAGE,
       input: INPUT,
       research: 'docs/research/agents-famous.md',
       dropped: input.dropped

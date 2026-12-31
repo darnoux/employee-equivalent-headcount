@@ -36,7 +36,7 @@ EEH is people plus AI employees. The AI part is a quantity based capacity estima
 
 ## Well-known companies
 
-The company figures (Klarna, Stripe, Spotify and others) are outside-in. Nobody scanned these companies. Each figure turns public statements about one agent program or one function into AI employees. They never share an axis with a scan result. AI employees and agent FTE mean the same thing.
+The company figures (Klarna, Stripe, Spotify and others) are outside-in. Nobody scanned these companies. Each figure turns public statements about one agent program or one function into AI employees. A program counts when it ran on a large language model at the date of the statement. They never share an axis with a scan result. AI employees and agent FTE mean the same thing.
 
 Ranked rows follow one rule per type of statement. Unranked code share rows carry an assumed engineering share per company, which is why they have no rank.
 
@@ -58,7 +58,7 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 - The per 100 figure and both ends of its range use one staff count, that of the statement that sets the mid. For Coinbase that is 4,795 at 30 Sep 2025.
 - A stated output uplift (OpenAI, Anthropic) is treated like a share of code.
 - Where no engineer count is published, the engineering share is a registered range (for example 40 to 60 percent of staff).
-- The chart comes in two orders, AI employees in total and AI employees per 100 staff. All companies sit in one list, largest first. Rows that rest on an assumption are hatched, carry an asterisk and have no rank. The rank numbers count only the other rows.
+- The chart comes in two orders, AI employees in total and AI employees per 100 staff. All companies sit in one list, largest first. Rows without a rank are hatched and carry an asterisk. The rank numbers count only the other rows.
 
 ### Dates and scope of single statements
 
@@ -66,7 +66,7 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 - Block. Staff is 10,205 at 31 Dec 2025, the last count before the statement. Block announced a cut to just under 6,000 in Feb 2026. On 6,000 people the figure would be 5.1 per 100 staff.
 - Shopify. A person and the agent write these pull requests together. The figure gives the agent full credit.
 - MVB Bank. The 87,000 hours cover 37 digital workers, 30 of them built on Claude. Older automation (RPA) does the routine steps.
-- KBC. Two statements, 356 in Nov 2025 and 400 in Aug 2026. The lower one sets the mid.
+- KBC. Two statements, 356 in Nov 2025 and 400 in Aug 2026. The lower one sets the mid. Kate has run on a large language model since Oct 2025. In its [release of 24 Nov 2025](https://www.kbc.com/content/dam/kbccom/doc/newsroom/pressreleases/2025/20251124_Vijf%20jaar%20Kate_FR.pdf) KBC calls the 356 theoretical work and says agentic features are still under study.
 - Coinbase. It says its agents do the work of about 1,200 employees. The two readings by share of code need an assumed engineering share, so the row has no rank.
 - Delivery Hero. The three readings come from one company estimate. Its pull request reading matches its hours reading because the 6.85 hours come from those same numbers.
 
@@ -77,10 +77,10 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 | Wayfair | 40,000 merged pull requests, figure published by its supplier, start date not given |
 | Westpac | 150,000 hours, a second reader could not confirm that this is per year |
 | Mercado Libre | Small in-app actions are counted together with support questions |
-| Airtable | Work of about 95 agents, figure published by its supplier, no official staff count |
+| Airtable | Work of about 95 agents, figure published by its supplier. It would have no rank |
 | ClickUp | Agent count only |
-| JPMorgan Chase | Assistant time, self reported |
-| Bank of America | Rules and ML assistant |
+| JPMorgan Chase | Hours staff think they save with an assistant |
+| Bank of America | Erica, the work of 11,000 people a day, [said in Nov 2025](https://finance.yahoo.com/news/revenue-opportunities-everywhere-bofas-tech-185046441.html). The bank [says](https://promotions.bankofamerica.com/digitalbanking/mobilebanking/erica) Erica runs on machine learning, uses no large language model and picks its answers from a pre-defined set. That page has no date, we read it on 31 Dec 2026 |
 | Amazon | One-off migration, 2024 |
 | Goldman Sachs | A plan only |
 
@@ -89,7 +89,7 @@ Ranked rows follow one rule per type of statement. Unranked code share rows carr
 These four rules were set on 31 Dec 2026, after the first version of the company figures was public. Version 1.3.0 made R2 and R3 stricter the same day. They apply to every company.
 
 - R1. A cumulative count is annualised over its own window (count x 365 / days).
-- R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank.
+- R2. Staff is the count closest to the date of the statement, from the cited source. A target is no count. A statement with no date gets no rank. An undated page takes the date of the company's own dated post that links it.
 - R3. A ranked row needs a statement by the company, or a readable direct report of it, that credits agents. A figure published only by a supplier does not qualify. Without such a statement the row has no rank and the reason is printed.
 - R4. Code share rows use the registered engineering range only. No hidden factors.
 

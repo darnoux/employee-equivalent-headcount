@@ -3,7 +3,7 @@ window.COMPANIES = {
  "built": "2026-12-31",
  "subtitle": "Nineteen companies with a public statement about an agent program, 2025 and 2026.",
  "image_rows": 14,
- "unranked_note": "* No rank. The figure rests on an assumption, or the company did not publish it itself.",
+ "unranked_note": "* No rank. The reason is printed under the name.",
  "definition": [
   "One AI employee is 1,736 hours of accepted work a year, the average hours a worker puts in (OECD 2025).",
   "EEH is people plus AI employees."
@@ -295,7 +295,7 @@ window.COMPANIES = {
    "id": "kbc",
    "name": "KBC",
    "program": "Kate, customer assistant",
-   "note": null,
+   "note": "KBC calls this theoretical work",
    "reason": null,
    "fte": {
     "low": 178,
@@ -969,7 +969,7 @@ window.COMPANIES = {
    "id": "kbc",
    "name": "KBC",
    "program": "Kate, customer assistant",
-   "note": null,
+   "note": "KBC calls this theoretical work",
    "reason": null,
    "fte": {
     "low": 178,
